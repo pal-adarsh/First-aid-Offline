@@ -26,8 +26,11 @@ import {
   AlertTriangle,
   ChevronRight,
   Home,
+  Sparkles,
+  Zap,
+  Target,
 } from 'lucide-react';
-import { Navbar, Button, OfflineIndicator } from '@/components/ui';
+import { Navbar, Button, OfflineIndicator, ScrollToTop } from '@/components/ui';
 import { useLanguage, useOffline } from '@/hooks';
 
 interface QuizQuestion {
@@ -347,7 +350,9 @@ function shuffleArray<T>(array: T[]): T[] {
 
 export default function QuizPage() {
   const { t } = useLanguage();
-  const isOffline = useOffline();
+  const { isOnline } = useOffline();
+  const isOffline = !isOnline;
+  const [mounted, setMounted] = useState(false);
 
   const [gameState, setGameState] = useState<'start' | 'playing' | 'result'>('start');
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
@@ -356,6 +361,10 @@ export default function QuizPage() {
   const [showExplanation, setShowExplanation] = useState(false);
   const [score, setScore] = useState(0);
   const [answers, setAnswers] = useState<{ questionId: string; correct: boolean }[]>([]);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   // Initialize questions
   const startQuiz = () => {
@@ -407,14 +416,43 @@ export default function QuizPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-slate-900 via-slate-900 to-slate-800">
+    <div className="min-h-screen bg-linear-to-b from-slate-900 via-slate-900 to-slate-800 relative overflow-hidden">
+      {/* Animated background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          animate={{
+            scale: [1, 1.3, 1],
+            opacity: [0.05, 0.1, 0.05],
+          }}
+          transition={{
+            duration: 12,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-purple-500 rounded-full blur-3xl"
+        />
+        <motion.div
+          animate={{
+            scale: [1.2, 1, 1.2],
+            opacity: [0.05, 0.08, 0.05],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500 rounded-full blur-3xl"
+        />
+      </div>
+
       {/* Offline Indicator */}
       <AnimatePresence>
-        {isOffline && (
+        {isOffline && mounted && (
           <motion.div
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            exit={{ y: -100 }}
+            initial={{ y: -100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -100, opacity: 0 }}
+            transition={{ type: "spring", damping: 20 }}
             className="fixed top-16 left-0 right-0 z-40"
           >
             <OfflineIndicator />
@@ -426,7 +464,7 @@ export default function QuizPage() {
       <Navbar />
 
       {/* Main Content */}
-      <main className="max-w-2xl mx-auto px-4 py-8">
+      <main className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <AnimatePresence mode="wait">
           {/* Start Screen */}
           {gameState === 'start' && (
@@ -438,21 +476,48 @@ export default function QuizPage() {
               className="text-center"
             >
               <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: 'spring', delay: 0.2 }}
+                initial={{ scale: 0, rotate: -180 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.2 }}
                 className="inline-block mb-8"
               >
-                <div className="w-24 h-24 bg-gradient-to-br from-blue-500 to-purple-600 rounded-3xl flex items-center justify-center mx-auto">
-                  <Brain className="w-12 h-12 text-white" />
+                <div className="w-28 h-28 bg-linear-to-br from-blue-500 via-indigo-600 to-purple-600 rounded-3xl flex items-center justify-center mx-auto shadow-2xl">
+                  <motion.div
+                    animate={{
+                      rotate: [0, 10, -10, 0],
+                    }}
+                    transition={{
+                      duration: 3,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  >
+                    <Brain className="w-14 h-14 text-white" />
+                  </motion.div>
                 </div>
               </motion.div>
 
               <h1
-                className="text-3xl md:text-4xl font-bold text-white mb-4"
+                className="text-4xl md:text-5xl font-bold text-white mb-4"
                 style={{ fontFamily: 'var(--font-orbitron)' }}
               >
-                First Aid Quiz
+                <motion.span
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.3 }}
+                  className="inline-block"
+                >
+                  First Aid
+                </motion.span>
+                {' '}
+                <motion.span
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.4 }}
+                  className="inline-block bg-linear-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+                >
+                  Quiz
+                </motion.span>
               </h1>
 
               <p className="text-white/70 mb-8 max-w-md mx-auto">
@@ -463,25 +528,40 @@ export default function QuizPage() {
               {/* Features */}
               <div className="grid grid-cols-3 gap-4 mb-8">
                 {[
-                  { icon: '❓', label: '10 Questions' },
-                  { icon: '📚', label: '8 Categories' },
-                  { icon: '💡', label: 'Explanations' },
-                ].map((item) => (
-                  <div key={item.label} className="p-4 bg-white/5 rounded-xl">
-                    <span className="text-2xl mb-2 block">{item.icon}</span>
-                    <span className="text-white/60 text-sm">{item.label}</span>
-                  </div>
+                  { icon: '❓', label: '10 Questions', color: 'from-blue-500 to-cyan-600' },
+                  { icon: '📚', label: '8 Categories', color: 'from-purple-500 to-pink-600' },
+                  { icon: '💡', label: 'Explanations', color: 'from-amber-500 to-orange-600' },
+                ].map((item, index) => (
+                  <motion.div
+                    key={item.label}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.5 + index * 0.1 }}
+                    whileHover={{ scale: 1.05, y: -5 }}
+                    className={`p-4 bg-linear-to-br ${item.color} rounded-2xl shadow-lg`}
+                  >
+                    <span className="text-3xl mb-2 block">{item.icon}</span>
+                    <span className="text-white font-semibold text-sm">{item.label}</span>
+                  </motion.div>
                 ))}
               </div>
 
-              <Button
-                variant="primary"
-                size="lg"
-                onClick={startQuiz}
-                className="bg-gradient-to-r from-blue-500 to-purple-600"
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.8 }}
               >
-                Start Quiz
-              </Button>
+                <Button
+                  variant="primary"
+                  size="lg"
+                  onClick={startQuiz}
+                  className="bg-linear-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
+                >
+                  <Sparkles className="w-5 h-5" />
+                  Start Quiz
+                  <Zap className="w-5 h-5" />
+                </Button>
+              </motion.div>
 
               <div className="mt-6">
                 <Link href="/home">
@@ -500,44 +580,56 @@ export default function QuizPage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -20 }}
+              className="bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl p-6 md:p-8 border border-white/20"
             >
               {/* Progress Bar */}
-              <div className="mb-6">
-                <div className="flex justify-between text-white/60 text-sm mb-2">
-                  <span>
+              <div className="mb-8">
+                <div className="flex justify-between text-white/70 text-sm font-semibold mb-3">
+                  <span className="flex items-center gap-2">
+                    <Brain className="w-4 h-4" />
                     Question {currentQuestionIndex + 1} of {questions.length}
                   </span>
-                  <span>Score: {score}</span>
+                  <span className="flex items-center gap-2">
+                    <Target className="w-4 h-4" />
+                    Score: {score}
+                  </span>
                 </div>
-                <div className="h-2 bg-white/10 rounded-full overflow-hidden">
+                <div className="h-3 bg-white/10 rounded-full overflow-hidden shadow-inner">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{
                       width: `${((currentQuestionIndex + 1) / questions.length) * 100}%`,
                     }}
-                    className="h-full bg-gradient-to-r from-blue-500 to-purple-600"
+                    transition={{ type: 'spring', stiffness: 100, damping: 15 }}
+                    className="h-full bg-linear-to-r from-blue-500 via-purple-500 to-pink-500 shadow-lg"
                   />
                 </div>
               </div>
 
               {/* Category Badge */}
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-2xl">{currentQuestion.categoryIcon}</span>
-                <span className="text-white/60 font-medium">{currentQuestion.category}</span>
-              </div>
+              <motion.div
+                initial={{ scale: 0, rotate: -180 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 300, delay: 0.1 }}
+                className="flex items-center gap-3 mb-6 px-4 py-2 bg-linear-to-r from-purple-500/20 to-blue-500/20 rounded-2xl border border-purple-500/30 w-fit"
+              >
+                <span className="text-3xl">{currentQuestion.categoryIcon}</span>
+                <span className="text-white font-semibold">{currentQuestion.category}</span>
+              </motion.div>
 
               {/* Question */}
               <motion.h2
                 key={currentQuestion.id}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-                className="text-xl md:text-2xl font-bold text-white mb-8"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.2 }}
+                className="text-2xl md:text-3xl font-bold text-white mb-8 leading-relaxed"
               >
                 {currentQuestion.question}
               </motion.h2>
 
               {/* Options */}
-              <div className="space-y-3 mb-6">
+              <div className="space-y-4 mb-6">
                 {currentQuestion.options.map((option, index) => {
                   const isSelected = selectedAnswer === index;
                   const isCorrect = currentQuestion.correctAnswer === index;
@@ -548,28 +640,60 @@ export default function QuizPage() {
                       key={index}
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: index * 0.1 }}
+                      transition={{ delay: 0.3 + index * 0.1 }}
+                      whileHover={!showExplanation ? { scale: 1.02, x: 8 } : {}}
+                      whileTap={!showExplanation ? { scale: 0.98 } : {}}
                       onClick={() => handleAnswerSelect(index)}
                       disabled={showExplanation}
-                      className={`w-full p-4 rounded-xl text-left transition-all ${
+                      className={`w-full p-5 rounded-2xl text-left transition-all duration-300 border-2 ${
                         showResult
                           ? isCorrect
-                            ? 'bg-green-500/20 border-2 border-green-500 text-white'
+                            ? 'bg-green-500/20 border-green-500 text-white shadow-lg shadow-green-500/20'
                             : isSelected
-                            ? 'bg-red-500/20 border-2 border-red-500 text-white'
-                            : 'bg-white/5 border border-white/10 text-white/50'
+                            ? 'bg-red-500/20 border-red-500 text-white shadow-lg shadow-red-500/20'
+                            : 'bg-white/5 border-white/10 text-white/50'
                           : isSelected
-                          ? 'bg-blue-500/20 border-2 border-blue-500 text-white'
-                          : 'bg-white/5 border border-white/10 text-white hover:bg-white/10 hover:border-white/20'
+                          ? 'bg-blue-500/30 border-blue-500 text-white shadow-lg shadow-blue-500/20'
+                          : 'bg-white/5 border-white/20 text-white hover:bg-white/10 hover:border-white/30 hover:shadow-xl'
                       }`}
                     >
-                      <div className="flex items-center justify-between">
-                        <span className="font-medium">{option}</span>
+                      <div className="flex items-center justify-between gap-4">
+                        <div className="flex items-center gap-4 flex-1">
+                          <motion.div
+                            initial={{ scale: 0 }}
+                            animate={{ scale: 1 }}
+                            transition={{ delay: 0.3 + index * 0.1 + 0.2, type: 'spring', stiffness: 500 }}
+                            className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${
+                              showResult
+                                ? isCorrect
+                                  ? 'bg-green-500 text-white'
+                                  : isSelected
+                                  ? 'bg-red-500 text-white'
+                                  : 'bg-white/10 text-white/40'
+                                : 'bg-blue-500/30 text-white'
+                            }`}
+                          >
+                            {String.fromCharCode(65 + index)}
+                          </motion.div>
+                          <span className="font-medium text-lg">{option}</span>
+                        </div>
                         {showResult && isCorrect && (
-                          <Check className="w-5 h-5 text-green-400" />
+                          <motion.div
+                            initial={{ scale: 0, rotate: -180 }}
+                            animate={{ scale: 1, rotate: 0 }}
+                            transition={{ type: 'spring', stiffness: 500 }}
+                          >
+                            <Check className="w-6 h-6 text-green-400" />
+                          </motion.div>
                         )}
                         {showResult && isSelected && !isCorrect && (
-                          <X className="w-5 h-5 text-red-400" />
+                          <motion.div
+                            initial={{ scale: 0, rotate: 180 }}
+                            animate={{ scale: 1, rotate: 0 }}
+                            transition={{ type: 'spring', stiffness: 500 }}
+                          >
+                            <X className="w-6 h-6 text-red-400" />
+                          </motion.div>
                         )}
                       </div>
                     </motion.button>
@@ -581,21 +705,25 @@ export default function QuizPage() {
               <AnimatePresence>
                 {showExplanation && (
                   <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0 }}
-                    className={`p-4 rounded-xl mb-6 ${
+                    initial={{ opacity: 0, y: 20, scale: 0.95 }}
+                    animate={{ opacity: 1, y: 0, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ type: 'spring', stiffness: 300 }}
+                    className={`p-6 rounded-2xl mb-6 border-2 shadow-lg ${
                       selectedAnswer === currentQuestion.correctAnswer
-                        ? 'bg-green-500/10 border border-green-500/30'
-                        : 'bg-amber-500/10 border border-amber-500/30'
+                        ? 'bg-green-500/10 border-green-500/50 shadow-green-500/20'
+                        : 'bg-amber-500/10 border-amber-500/50 shadow-amber-500/20'
                     }`}
                   >
-                    <div className="flex items-start gap-3">
-                      <div
-                        className={`mt-0.5 ${
+                    <div className="flex items-start gap-4">
+                      <motion.div
+                        initial={{ scale: 0, rotate: -180 }}
+                        animate={{ scale: 1, rotate: 0 }}
+                        transition={{ type: 'spring', stiffness: 500, delay: 0.2 }}
+                        className={`mt-0.5 p-2 rounded-full ${
                           selectedAnswer === currentQuestion.correctAnswer
-                            ? 'text-green-400'
-                            : 'text-amber-400'
+                            ? 'bg-green-500/20 text-green-400'
+                            : 'bg-amber-500/20 text-amber-400'
                         }`}
                       >
                         {selectedAnswer === currentQuestion.correctAnswer ? (
@@ -603,20 +731,30 @@ export default function QuizPage() {
                         ) : (
                           <AlertTriangle className="w-5 h-5" />
                         )}
-                      </div>
-                      <div>
-                        <p
-                          className={`font-bold mb-1 ${
+                      </motion.div>
+                      <div className="flex-1">
+                        <motion.p
+                          initial={{ opacity: 0, x: -10 }}
+                          animate={{ opacity: 1, x: 0 }}
+                          transition={{ delay: 0.3 }}
+                          className={`font-bold text-lg mb-2 ${
                             selectedAnswer === currentQuestion.correctAnswer
                               ? 'text-green-400'
                               : 'text-amber-400'
                           }`}
                         >
                           {selectedAnswer === currentQuestion.correctAnswer
-                            ? 'Correct!'
-                            : 'Not quite right'}
-                        </p>
-                        <p className="text-white/70">{currentQuestion.explanation}</p>
+                            ? '✨ Correct! Well done!'
+                            : '📚 Not quite right'}
+                        </motion.p>
+                        <motion.p
+                          initial={{ opacity: 0 }}
+                          animate={{ opacity: 1 }}
+                          transition={{ delay: 0.4 }}
+                          className="text-white/90 leading-relaxed"
+                        >
+                          {currentQuestion.explanation}
+                        </motion.p>
                       </div>
                     </div>
                   </motion.div>
@@ -625,13 +763,18 @@ export default function QuizPage() {
 
               {/* Next Button */}
               {showExplanation && (
-                <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }}>
+                <motion.div
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.5 }}
+                >
                   <Button
                     variant="primary"
                     size="lg"
                     fullWidth
                     onClick={handleNext}
                     rightIcon={<ChevronRight className="w-5 h-5" />}
+                    className="bg-linear-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 shadow-lg"
                   >
                     {currentQuestionIndex < questions.length - 1 ? 'Next Question' : 'See Results'}
                   </Button>
@@ -644,83 +787,166 @@ export default function QuizPage() {
           {gameState === 'result' && (
             <motion.div
               key="result"
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="text-center"
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              transition={{ type: 'spring', stiffness: 300 }}
+              className="text-center bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl p-8 border border-white/20"
             >
               <motion.div
-                initial={{ scale: 0 }}
-                animate={{ scale: 1 }}
-                transition={{ type: 'spring', delay: 0.2 }}
+                initial={{ scale: 0, rotate: -180 }}
+                animate={{ scale: 1, rotate: 0 }}
+                transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.2 }}
                 className="mb-8"
               >
-                <span className="text-8xl">{getScoreMessage().emoji}</span>
+                <motion.span
+                  animate={{
+                    scale: [1, 1.1, 1],
+                  }}
+                  transition={{
+                    duration: 2,
+                    repeat: Infinity,
+                    ease: "easeInOut",
+                  }}
+                  className="text-8xl md:text-9xl inline-block"
+                >
+                  {getScoreMessage().emoji}
+                </motion.span>
               </motion.div>
 
-              <h1
-                className="text-3xl font-bold text-white mb-4"
+              <motion.h1
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.3 }}
+                className="text-4xl md:text-5xl font-bold text-white mb-4"
                 style={{ fontFamily: 'var(--font-orbitron)' }}
               >
                 Quiz Complete!
-              </h1>
+              </motion.h1>
 
-              <p className="text-white/70 mb-2">{getScoreMessage().message}</p>
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+                className="text-white/80 text-lg mb-8"
+              >
+                {getScoreMessage().message}
+              </motion.p>
 
               {/* Score Display */}
-              <div className="inline-flex items-center gap-4 p-6 bg-white/5 rounded-2xl mb-8">
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: 1 }}
+                transition={{ type: 'spring', stiffness: 200, delay: 0.5 }}
+                className="inline-flex items-center gap-6 p-8 bg-linear-to-br from-blue-500/20 to-purple-500/20 rounded-3xl mb-8 border-2 border-blue-500/30 shadow-xl"
+              >
                 <div className="text-center">
-                  <p className="text-5xl font-bold text-white">{score}</p>
-                  <p className="text-white/60 text-sm">Correct</p>
+                  <motion.p
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.6, type: 'spring', stiffness: 300 }}
+                    className="text-6xl font-bold bg-linear-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
+                  >
+                    {score}
+                  </motion.p>
+                  <p className="text-white/70 text-sm font-semibold mt-2">Correct</p>
                 </div>
-                <div className="w-px h-16 bg-white/20" />
+                <div className="w-px h-20 bg-linear-to-b from-transparent via-white/30 to-transparent" />
                 <div className="text-center">
-                  <p className="text-5xl font-bold text-white">{questions.length}</p>
-                  <p className="text-white/60 text-sm">Total</p>
+                  <motion.p
+                    initial={{ opacity: 0, scale: 0 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: 0.7, type: 'spring', stiffness: 300 }}
+                    className="text-6xl font-bold text-white"
+                  >
+                    {questions.length}
+                  </motion.p>
+                  <p className="text-white/70 text-sm font-semibold mt-2">Total</p>
                 </div>
-              </div>
+              </motion.div>
 
               {/* Score Breakdown */}
-              <div className="grid grid-cols-2 gap-3 mb-8">
-                <div className="p-4 bg-green-500/10 border border-green-500/30 rounded-xl">
-                  <Check className="w-6 h-6 text-green-400 mx-auto mb-2" />
-                  <p className="text-green-400 font-bold">{score} Correct</p>
-                </div>
-                <div className="p-4 bg-red-500/10 border border-red-500/30 rounded-xl">
-                  <X className="w-6 h-6 text-red-400 mx-auto mb-2" />
-                  <p className="text-red-400 font-bold">{questions.length - score} Incorrect</p>
-                </div>
+              <div className="grid grid-cols-2 gap-4 mb-8">
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.8 }}
+                  whileHover={{ scale: 1.05, y: -5 }}
+                  className="p-6 bg-linear-to-br from-green-500/20 to-emerald-600/20 border-2 border-green-500/40 rounded-2xl shadow-lg"
+                >
+                  <motion.div
+                    animate={{ rotate: [0, 10, -10, 0] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    <Check className="w-8 h-8 text-green-400 mx-auto mb-3" />
+                  </motion.div>
+                  <p className="text-green-400 font-bold text-lg">{score} Correct</p>
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ delay: 0.9 }}
+                  whileHover={{ scale: 1.05, y: -5 }}
+                  className="p-6 bg-linear-to-br from-red-500/20 to-rose-600/20 border-2 border-red-500/40 rounded-2xl shadow-lg"
+                >
+                  <motion.div
+                    animate={{ rotate: [0, -10, 10, 0] }}
+                    transition={{ duration: 2, repeat: Infinity }}
+                  >
+                    <X className="w-8 h-8 text-red-400 mx-auto mb-3" />
+                  </motion.div>
+                  <p className="text-red-400 font-bold text-lg">{questions.length - score} Incorrect</p>
+                </motion.div>
               </div>
 
               {/* Actions */}
-              <div className="space-y-3">
-                <Button
-                  variant="primary"
-                  size="lg"
-                  fullWidth
-                  onClick={startQuiz}
-                  leftIcon={<RefreshCw className="w-5 h-5" />}
-                  className="bg-gradient-to-r from-blue-500 to-purple-600"
+              <div className="space-y-4">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.0 }}
                 >
-                  Try Again
-                </Button>
-
-                <Link href="/emergency" className="block">
-                  <Button variant="outline" size="lg" fullWidth>
-                    Practice Emergency Scenarios
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    fullWidth
+                    onClick={startQuiz}
+                    leftIcon={<RefreshCw className="w-5 h-5" />}
+                    className="bg-linear-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 shadow-lg"
+                  >
+                    Try Again
                   </Button>
-                </Link>
+                </motion.div>
 
-                <Link href="/home" className="block">
-                  <Button variant="ghost" size="lg" fullWidth>
-                    <Home className="w-5 h-5 mr-2" /> Back to Home
-                  </Button>
-                </Link>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.1 }}
+                >
+                  <Link href="/emergency" className="block">
+                    <Button variant="outline" size="lg" fullWidth className="border-white/30 hover:bg-white/10">
+                      Practice Emergency Scenarios
+                    </Button>
+                  </Link>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 1.2 }}
+                >
+                  <Link href="/home" className="block">
+                    <Button variant="ghost" size="lg" fullWidth className="hover:bg-white/5">
+                      <Home className="w-5 h-5 mr-2" /> Back to Home
+                    </Button>
+                  </Link>
+                </motion.div>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
       </main>
+      <ScrollToTop />
     </div>
   );
 }

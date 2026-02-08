@@ -17,8 +17,11 @@ interface TrustSectionProps {
 
 export function TrustSection({ t }: TrustSectionProps) {
   return (
-    <section className="py-20 bg-slate-50 dark:bg-slate-900">
-      <div className="max-w-4xl mx-auto px-6">
+    <section className="py-24 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative">
+      {/* Decorative top border */}
+      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-slate-300 dark:via-slate-700 to-transparent" />
+      
+      <div className="relative w-full max-w-7xl mx-auto px-6">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -46,53 +49,69 @@ export function TrustSection({ t }: TrustSectionProps) {
           {[
             {
               icon: Shield,
-              title: 'Privacy First',
-              description: 'All data stored locally. No servers, no tracking.',
+              title: t.landing.trustPrivacy,
+              description: t.landing.trustPrivacyDesc,
             },
             {
               icon: Heart,
-              title: 'Trusted Guidelines',
-              description: 'Based on established first-aid protocols.',
+              title: t.landing.trustGuidelines,
+              description: t.landing.trustGuidelinesDesc,
             },
             {
               icon: AlertCircle,
-              title: 'Not a Replacement',
-              description: 'Always call emergency services for serious situations.',
+              title: t.landing.trustNotReplacement,
+              description: t.landing.trustNotReplacementDesc,
             },
           ].map((item, index) => (
             <motion.div
               key={item.title}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
+              initial={{ opacity: 0, y: 30, scale: 0.9 }}
+              whileInView={{ opacity: 1, y: 0, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: index * 0.1 + 0.3 }}
-              className="text-center"
+              transition={{ 
+                delay: index * 0.15 + 0.3,
+                duration: 0.5,
+                type: 'spring',
+              }}
+              whileHover={{ y: -8, scale: 1.05 }}
+              className="text-center group"
             >
-              <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-100 dark:bg-blue-900 text-blue-600 mb-4">
-                <item.icon className="w-6 h-6" />
-              </div>
-              <h3 className="font-bold text-slate-900 dark:text-white mb-2">
+              <motion.div
+                whileHover={{ rotate: 360, scale: 1.1 }}
+                transition={{ duration: 0.6 }}
+                className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900 dark:to-blue-800 text-blue-600 dark:text-blue-400 mb-5 shadow-lg group-hover:shadow-2xl transition-shadow duration-300"
+              >
+                <item.icon className="w-8 h-8" />
+              </motion.div>
+              <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-3 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors duration-300">
                 {item.title}
               </h3>
-              <p className="text-slate-600 dark:text-slate-400 text-sm">
+              <p className="text-slate-600 dark:text-slate-400 leading-relaxed group-hover:text-slate-700 dark:group-hover:text-slate-300 transition-colors duration-300">
                 {item.description}
               </p>
             </motion.div>
           ))}
         </motion.div>
         
-        {/* Disclaimer box */}
+        {/* Enhanced disclaimer box */}
         <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0, scale: 0.95, y: 20 }}
+          whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="bg-white dark:bg-slate-800 rounded-2xl p-8 shadow-lg border border-slate-200 dark:border-slate-700"
+          transition={{ delay: 0.5, duration: 0.7, type: 'spring' }}
+          className="bg-gradient-to-br from-white to-amber-50/30 dark:from-slate-800 dark:to-amber-900/10 rounded-3xl p-10 shadow-2xl border border-amber-200/50 dark:border-amber-800/50 backdrop-blur-sm relative overflow-hidden"
         >
-          <div className="flex items-start gap-4">
-            <div className="flex-shrink-0 w-12 h-12 rounded-full bg-amber-100 dark:bg-amber-900 flex items-center justify-center">
-              <AlertCircle className="w-6 h-6 text-amber-600" />
-            </div>
+          {/* Decorative corner gradient */}
+          <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-amber-500/10 to-transparent rounded-full blur-3xl" />
+          
+          <div className="relative flex items-start gap-6">
+            <motion.div
+              animate={{ rotate: [0, 5, -5, 0] }}
+              transition={{ duration: 3, repeat: Infinity }}
+              className="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900 dark:to-amber-800 flex items-center justify-center shadow-lg"
+            >
+              <AlertCircle className="w-8 h-8 text-amber-600 dark:text-amber-400" />
+            </motion.div>
             <div>
               <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">
                 Medical Disclaimer

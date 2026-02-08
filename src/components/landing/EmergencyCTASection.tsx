@@ -18,8 +18,8 @@ interface EmergencyCTASectionProps {
 
 export function EmergencyCTASection({ t }: EmergencyCTASectionProps) {
   return (
-    <section className="py-20 bg-gradient-to-br from-red-600 via-red-700 to-red-800 relative overflow-hidden">
-      {/* Background pattern */}
+    <section className="py-28 bg-gradient-to-br from-red-600 via-red-700 to-red-900 relative overflow-hidden">
+      {/* Enhanced background pattern */}
       <div className="absolute inset-0 opacity-10">
         <div className="absolute inset-0" style={{
           backgroundImage: `radial-gradient(circle at 2px 2px, white 1px, transparent 0)`,
@@ -27,18 +27,36 @@ export function EmergencyCTASection({ t }: EmergencyCTASectionProps) {
         }} />
       </div>
       
-      {/* Animated pulse rings */}
+      {/* Animated gradient orbs */}
+      <motion.div
+        animate={{
+          x: [0, 100, 0],
+          y: [0, -50, 0],
+        }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl"
+      />
+      <motion.div
+        animate={{
+          x: [0, -80, 0],
+          y: [0, 60, 0],
+        }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-pink-500/20 rounded-full blur-3xl"
+      />
+      
+      {/* Enhanced animated pulse rings */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-        {[1, 2, 3].map((i) => (
+        {[1, 2, 3, 4].map((i) => (
           <motion.div
             key={i}
-            className="absolute w-96 h-96 border border-white/20 rounded-full"
+            className="absolute w-96 h-96 border-2 border-white/20 rounded-full"
             animate={{
-              scale: [1, 2, 2],
-              opacity: [0.5, 0, 0],
+              scale: [1, 2.5, 2.5],
+              opacity: [0.6, 0, 0],
             }}
             transition={{
-              duration: 3,
+              duration: 4,
               repeat: Infinity,
               delay: i * 0.8,
               ease: 'easeOut',
@@ -47,8 +65,8 @@ export function EmergencyCTASection({ t }: EmergencyCTASectionProps) {
         ))}
       </div>
       
-      {/* Content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      {/* Content with max-width */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 text-center">
         {/* Icon */}
         <motion.div
           initial={{ scale: 0 }}
@@ -84,7 +102,7 @@ export function EmergencyCTASection({ t }: EmergencyCTASectionProps) {
           Our Emergency Mode provides clear, simple instructions when you need them most.
         </motion.p>
         
-        {/* CTA Button */}
+        {/* Enhanced CTA Button */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -93,12 +111,24 @@ export function EmergencyCTASection({ t }: EmergencyCTASectionProps) {
         >
           <Link href="/emergency">
             <motion.button
-              whileHover={{ scale: 1.05 }}
+              whileHover={{ scale: 1.08, y: -4 }}
               whileTap={{ scale: 0.95 }}
-              className="inline-flex items-center gap-3 px-10 py-5 bg-white text-red-700 font-bold text-xl rounded-2xl shadow-2xl hover:bg-slate-100 transition-colors duration-200"
+              className="group inline-flex items-center gap-3 px-12 py-6 bg-white text-red-700 font-bold text-2xl rounded-2xl shadow-2xl hover:shadow-white/20 transition-all duration-300 relative overflow-hidden"
             >
-              <span>Enter Emergency Mode</span>
-              <ArrowRight className="w-6 h-6" />
+              {/* Animated background pulse */}
+              <motion.div
+                animate={{ opacity: [0.5, 1, 0.5] }}
+                transition={{ duration: 2, repeat: Infinity }}
+                className="absolute inset-0 bg-gradient-to-r from-white via-red-50 to-white"
+              />
+              <span className="relative z-10">Enter Emergency Mode</span>
+              <motion.div
+                animate={{ x: [0, 5, 0] }}
+                transition={{ duration: 1.5, repeat: Infinity }}
+                className="relative z-10"
+              >
+                <ArrowRight className="w-7 h-7 group-hover:translate-x-1 transition-transform duration-300" />
+              </motion.div>
             </motion.button>
           </Link>
         </motion.div>

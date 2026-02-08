@@ -23,8 +23,12 @@ export function Footer({
   onLanguageChange,
 }: FooterProps) {
   return (
-    <footer className="bg-slate-900 text-white py-12">
-      <div className="max-w-6xl mx-auto px-6">
+    <footer className="bg-gradient-to-b from-slate-900 via-slate-950 to-black text-white py-16 relative overflow-hidden">
+      {/* Decorative gradient orbs */}
+      <div className="absolute top-0 left-1/4 w-96 h-96 bg-blue-500/5 rounded-full blur-3xl" />
+      <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-purple-500/5 rounded-full blur-3xl" />
+      
+      <div className="relative w-full max-w-7xl mx-auto px-6">
         <div className="grid md:grid-cols-3 gap-8 mb-8">
           {/* Brand */}
           <motion.div

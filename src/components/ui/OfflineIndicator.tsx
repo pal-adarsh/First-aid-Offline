@@ -20,8 +20,8 @@ export function OfflineIndicator({
   isOnline: isOnlineProp,
   showWhenOnline = false,
 }: OfflineIndicatorProps) {
-  const isOffline = useOffline();
-  const isOnline = isOnlineProp ?? !isOffline;
+  const offlineState = useOffline();
+  const isOnline = isOnlineProp ?? offlineState.isOnline;
   
   return (
     <AnimatePresence>
@@ -30,22 +30,28 @@ export function OfflineIndicator({
           initial={{ opacity: 0, y: -50 }}
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -50 }}
-          className={`fixed top-0 left-0 right-0 z-50 px-4 py-2 text-center text-sm font-medium ${
+          transition={{ type: "spring", damping: 20 }}
+          className={`px-4 py-3 text-center text-sm font-medium shadow-lg ${
             isOnline
-              ? 'bg-green-500 text-white'
-              : 'bg-amber-500 text-white'
+              ? 'bg-linear-to-r from-green-500 to-emerald-600 text-white'
+              : 'bg-linear-to-r from-amber-500 to-orange-600 text-white'
           }`}
         >
-          <div className="flex items-center justify-center gap-2">
+          <div className="flex items-center justify-center gap-2 max-w-7xl mx-auto">
             {isOnline ? (
               <>
-                <CheckCircle className="w-4 h-4" />
-                <span>Online - All features available</span>
+                <CheckCircle className="w-5 h-5" />
+                <span className="font-semibold">Online - All features available</span>
               </>
             ) : (
               <>
-                <WifiOff className="w-4 h-4" />
-                <span>Offline - App fully functional</span>
+                <motion.div
+                  animate={{ rotate: [0, -10, 10, -10, 10, 0] }}
+                  transition={{ duration: 0.5 }}
+                >
+                  <WifiOff className="w-5 h-5" />
+                </motion.div>
+                <span className="font-semibold">Offline Mode - App fully functional ✨</span>
               </>
             )}
           </div>

@@ -15,3 +15,4 @@ export { TimerDisplay, TimerList, QuickTimer } from './Timer';
 export { ContactForm } from './ContactForm';
 export { OfflineIndicator, OfflineBadge } from './OfflineIndicator';
 export { Navbar } from './Navbar';
+export { ScrollToTop } from './ScrollToTop';

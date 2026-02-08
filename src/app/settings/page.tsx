@@ -8,7 +8,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -21,8 +21,10 @@ import {
   Shield,
   RefreshCw,
   Check,
+  Settings as SettingsIcon,
+  Sparkles,
 } from "lucide-react";
-import { Button, Card, LanguageSelector, OfflineIndicator, Modal, Navbar } from "@/components/ui";
+import { Button, Card, LanguageSelector, OfflineIndicator, Modal, Navbar, ScrollToTop } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
 import { storageService } from "@/lib/storage";
 import { ttsService } from "@/lib/tts";
@@ -37,7 +39,9 @@ const languageOptions: LanguageOption[] = [
 
 export default function SettingsPage() {
   const { language, setLanguage, t } = useLanguage();
-  const isOffline = useOffline();
+  const { isOnline } = useOffline();
+  const isOffline = !isOnline;
+  const [mounted, setMounted] = useState(false);
 
   const [settings, setSettings] = useState<AppSettings>({
     language: "en",
@@ -54,6 +58,7 @@ export default function SettingsPage() {
   useEffect(() => {
     const loadedSettings = storageService.getSettings();
     setSettings(loadedSettings);
+    setMounted(true);
   }, []);
 
   // Save settings
@@ -90,101 +95,174 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
+    <div className="min-h-screen bg-linear-to-b from-slate-900 via-slate-900 to-slate-800 relative overflow-hidden">
+      {/* Animated background */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.05, 0.1, 0.05],
+          }}
+          transition={{
+            duration: 10,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+          className="absolute -top-48 -right-48 w-96 h-96 bg-purple-500 rounded-full blur-3xl"
+        />
+      </div>
+
       {/* Offline indicator */}
-      {isOffline && (
-        <div className="fixed top-16 left-0 right-0 z-40">
-          <OfflineIndicator />
-        </div>
-      )}
+      <AnimatePresence>
+        {isOffline && mounted && (
+          <motion.div
+            initial={{ y: -100, opacity: 0 }}
+            animate={{ y: 0, opacity: 1 }}
+            exit={{ y: -100, opacity: 0 }}
+            transition={{ type: "spring", damping: 20 }}
+            className="fixed top-16 left-0 right-0 z-40"
+          >
+            <OfflineIndicator />
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* Navbar */}
       <Navbar />
 
       {/* Page Header */}
-      <div className="max-w-2xl mx-auto px-4 py-4">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="max-w-2xl mx-auto px-4 py-8 text-center"
+      >
+        <motion.div
+          initial={{ scale: 0, rotate: -180 }}
+          animate={{ scale: 1, rotate: 0 }}
+          transition={{ type: "spring", stiffness: 260, damping: 20 }}
+          className="inline-block mb-4"
+        >
+          <div className="w-16 h-16 bg-linear-to-br from-blue-500 to-purple-600 rounded-3xl flex items-center justify-center shadow-2xl">
+            <SettingsIcon className="w-8 h-8 text-white" />
+          </div>
+        </motion.div>
         <h1
-          className="text-xl font-bold text-slate-900 dark:text-white text-center"
+          className="text-3xl md:text-4xl font-bold text-white mb-2"
           style={{ fontFamily: "var(--font-orbitron)" }}
         >
-          {t.common.settings}
+          Settings
         </h1>
-      </div>
+        <p className="text-white/70">Customize your first aid experience</p>
+      </motion.div>
 
       {/* Main content */}
-      <main className="max-w-2xl mx-auto px-4 py-6 space-y-6">
+      <main className="relative max-w-2xl mx-auto px-4 py-6 space-y-6">
         {/* Saved indicator */}
-        {saved && (
-          <motion.div
-            initial={{ opacity: 0, y: -10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0 }}
-            className="fixed top-20 left-1/2 -translate-x-1/2 bg-green-500 text-white px-4 py-2 rounded-full flex items-center gap-2 shadow-lg z-50"
-          >
-            <Check className="w-4 h-4" />
-            Settings saved
-          </motion.div>
-        )}
+        <AnimatePresence>
+          {saved && (
+            <motion.div
+              initial={{ opacity: 0, y: -10, scale: 0.8 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.8 }}
+              className="fixed top-20 left-1/2 -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-full flex items-center gap-2 shadow-lg z-50"
+            >
+              <motion.div
+                initial={{ scale: 0 }}
+                animate={{ scale: [0, 1.2, 1] }}
+                transition={{ duration: 0.3 }}
+              >
+                <Check className="w-5 h-5" />
+              </motion.div>
+              <span className="font-semibold">Settings saved</span>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         {/* Language Settings */}
-        <Card className="p-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-blue-100 dark:bg-blue-900 flex items-center justify-center">
-              <Globe className="w-5 h-5 text-blue-600" />
-            </div>
-            <div>
-              <h2 className="font-semibold text-slate-900 dark:text-white">
-                Language
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Select your preferred language
-              </p>
-            </div>
-          </div>
-          <LanguageSelector
-            currentLanguage={language}
-            options={languageOptions}
-            onSelect={handleLanguageChange}
-          />
-        </Card>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+        >
+          <Card className="p-6 bg-white/5 backdrop-blur-sm border-white/10">
+            <motion.div
+              className="flex items-center gap-3 mb-4"
+              whileHover={{ x: 5 }}
+            >
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.5 }}
+                className="w-12 h-12 rounded-2xl bg-linear-to-br from-blue-500 to-cyan-600 flex items-center justify-center shadow-lg"
+              >
+                <Globe className="w-6 h-6 text-white" />
+              </motion.div>
+              <div>
+                <h2 className="font-semibold text-white text-lg">
+                  Language
+                </h2>
+                <p className="text-sm text-white/60">
+                  Select your preferred language
+                </p>
+              </div>
+            </motion.div>
+            <LanguageSelector
+              currentLanguage={language}
+              options={languageOptions}
+              onSelect={handleLanguageChange}
+            />
+          </Card>
+        </motion.div>
 
         {/* Audio Settings */}
-        <Card className="p-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-purple-100 dark:bg-purple-900 flex items-center justify-center">
-              <Volume2 className="w-5 h-5 text-purple-600" />
-            </div>
-            <div>
-              <h2 className="font-semibold text-slate-900 dark:text-white">
-                Audio Settings
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Text-to-speech preferences
-              </p>
-            </div>
-          </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+        >
+          <Card className="p-6 bg-white/5 backdrop-blur-sm border-white/10">
+            <motion.div
+              className="flex items-center gap-3 mb-4"
+              whileHover={{ x: 5 }}
+            >
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.5 }}
+                className="w-12 h-12 rounded-2xl bg-linear-to-br from-purple-500 to-pink-600 flex items-center justify-center shadow-lg"
+              >
+                <Volume2 className="w-6 h-6 text-white" />
+              </motion.div>
+              <div>
+                <h2 className="font-semibold text-white text-lg">
+                  Audio Settings
+                </h2>
+                <p className="text-sm text-white/60">
+                  Text-to-speech preferences
+                </p>
+              </div>
+            </motion.div>
 
           <div className="space-y-4">
             {/* TTS Toggle */}
-            <div className="flex items-center justify-between">
-              <span className="text-slate-700 dark:text-slate-300">
-                Enable Text-to-Speech
-              </span>
-              <button
-                onClick={() => saveSettings({ ttsEnabled: !settings.ttsEnabled })}
-                className={`w-12 h-6 rounded-full transition-colors ${
-                  settings.ttsEnabled ? "bg-blue-500" : "bg-slate-300 dark:bg-slate-700"
-                }`}
+              <motion.div
+                whileHover={{ x: 5 }}
+                className="flex items-center justify-between p-4 bg-white/5 rounded-xl"
               >
-                <motion.div
-                  className="w-5 h-5 bg-white rounded-full shadow-sm"
-                  animate={{ x: settings.ttsEnabled ? 26 : 2 }}
-                  transition={{ type: "spring", stiffness: 500, damping: 30 }}
-                />
-              </button>
-            </div>
-
-            {/* TTS Speed */}
+                <span className="text-white font-medium">
+                  Enable Text-to-Speech
+                </span>
+                <button
+                  onClick={() => saveSettings({ ttsEnabled: !settings.ttsEnabled })}
+                  className={`relative w-14 h-7 rounded-full transition-colors ${
+                    settings.ttsEnabled ? "bg-blue-500" : "bg-white/20"
+                  }`}
+                >
+                  <motion.div
+                    className="absolute top-1 w-5 h-5 bg-white rounded-full shadow-md"
+                    animate={{ x: settings.ttsEnabled ? 32 : 4 }}
+                    transition={{ type: "spring", stiffness: 500, damping: 30 }}
+                  />
+                </button>
+              </motion.div>
             <div>
               <div className="flex items-center justify-between mb-2">
                 <span className="text-slate-700 dark:text-slate-300">
@@ -217,23 +295,36 @@ export default function SettingsPage() {
               Test Voice
             </Button>
           </div>
-        </Card>
+          </Card>
+        </motion.div>
 
         {/* Display Settings */}
-        <Card className="p-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900 flex items-center justify-center">
-              <Sun className="w-5 h-5 text-amber-600" />
-            </div>
-            <div>
-              <h2 className="font-semibold text-slate-900 dark:text-white">
-                Display
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                Visual preferences
-              </p>
-            </div>
-          </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+        >
+          <Card className="p-6 bg-white/5 backdrop-blur-sm border-white/10">
+            <motion.div
+              className="flex items-center gap-3 mb-4"
+              whileHover={{ x: 5 }}
+            >
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.5 }}
+                className="w-12 h-12 rounded-2xl bg-linear-to-br from-amber-500 to-orange-600 flex items-center justify-center shadow-lg"
+              >
+                <Sun className="w-6 h-6 text-white" />
+              </motion.div>
+              <div>
+                <h2 className="font-semibold text-white text-lg">
+                  Display
+                </h2>
+                <p className="text-sm text-white/60">
+                  Visual preferences
+                </p>
+              </div>
+            </motion.div>
 
           <div className="space-y-4">
             {/* High Contrast */}
@@ -277,23 +368,36 @@ export default function SettingsPage() {
               </div>
             </div>
           </div>
-        </Card>
+          </Card>
+        </motion.div>
 
         {/* App Info */}
-        <Card className="p-6">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="w-10 h-10 rounded-xl bg-green-100 dark:bg-green-900 flex items-center justify-center">
-              <Smartphone className="w-5 h-5 text-green-600" />
-            </div>
-            <div>
-              <h2 className="font-semibold text-slate-900 dark:text-white">
-                App Info
-              </h2>
-              <p className="text-sm text-slate-500 dark:text-slate-400">
-                First Aid Help v1.0.0
-              </p>
-            </div>
-          </div>
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+        >
+          <Card className="p-6 bg-white/5 backdrop-blur-sm border-white/10">
+            <motion.div
+              className="flex items-center gap-3 mb-4"
+              whileHover={{ x: 5 }}
+            >
+              <motion.div
+                whileHover={{ rotate: 360 }}
+                transition={{ duration: 0.5 }}
+                className="w-12 h-12 rounded-2xl bg-linear-to-br from-green-500 to-emerald-600 flex items-center justify-center shadow-lg"
+              >
+                <Smartphone className="w-6 h-6 text-white" />
+              </motion.div>
+              <div>
+                <h2 className="font-semibold text-white text-lg">
+                  App Info
+                </h2>
+                <p className="text-sm text-white/60">
+                  First Aid Help v1.0.0
+                </p>
+              </div>
+            </motion.div>
 
           <div className="space-y-3">
             <Button
@@ -323,26 +427,33 @@ export default function SettingsPage() {
               Reset All Data
             </Button>
           </div>
-        </Card>
+          </Card>
+        </motion.div>
       </main>
-
       {/* About Modal */}
       <Modal isOpen={showAbout} onClose={() => setShowAbout(false)} title="About">
         <div className="text-center">
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            className="text-4xl mb-4"
+          >
+            🏥
+          </motion.div>
           <div
-            className="text-3xl font-bold text-blue-600 mb-4"
+            className="text-3xl font-bold text-blue-500 mb-4"
             style={{ fontFamily: "var(--font-orbitron)" }}
           >
             First Aid Help
           </div>
-          <p className="text-slate-600 dark:text-slate-400 mb-4">
+          <p className="text-white/60 mb-4">
             Version 1.0.0
           </p>
-          <p className="text-slate-500 dark:text-slate-400 text-sm mb-6">
+          <p className="text-white/50 text-sm mb-6">
             An offline-first first-aid assistance app designed to provide 
             critical emergency guidance when internet access is unavailable.
           </p>
-          <p className="text-slate-400 text-xs">
+          <p className="text-white/40 text-xs">
             © 2024 First Aid Help. All rights reserved.
           </p>
         </div>
@@ -355,7 +466,7 @@ export default function SettingsPage() {
         title="Reset All Data"
       >
         <div className="text-center">
-          <p className="text-slate-600 dark:text-slate-400 mb-6">
+          <p className="text-white/60 mb-6">
             This will delete all your saved contacts, settings, and preferences.
             This action cannot be undone.
           </p>
@@ -369,6 +480,9 @@ export default function SettingsPage() {
           </div>
         </div>
       </Modal>
+      {/* Scroll to Top */}
+      <ScrollToTop />
     </div>
   );
 }
+  
