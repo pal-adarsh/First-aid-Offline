@@ -25,16 +25,32 @@ export type EmergencyCategory =
   | 'electric-shock';
 
 /**
+ * Multilingual text
+ */
+export type MultilingualText = {
+  en: string;
+  hi: string;
+  mr: string;
+};
+
+/**
  * Individual first-aid step for guidance
+ * Note: Data files use simple strings (English) for now
  */
 export interface FirstAidStep {
   id: number;
-  title: string;
-  description: string;
-  icon: string;
+  title?: string;
+  instruction?: string;
+  description?: string;
+  icon?: string;
   duration?: number; // Time in seconds to spend on this step
   warning?: string;  // Optional warning message
-  audioText?: string; // Text for TTS, if different from description
+  audioText?: string; // Text for TTS, if different from instruction
+  timer?: {
+    id: string;
+    label: string;
+    duration: number;
+  };
 }
 
 /**
@@ -51,9 +67,11 @@ export interface DoDont {
  */
 export interface KitItem {
   name: string;
-  icon: string;
-  required: boolean;
+  icon?: string;
+  required?: boolean;
+  essential?: boolean;
   alternatives?: string[];
+  alternative?: string;
 }
 
 /**
@@ -62,12 +80,14 @@ export interface KitItem {
 export interface EmergencyData {
   id: EmergencyCategory;
   title: string;
-  description: string;
+  description?: string;
   icon: string;
   severity: 'low' | 'medium' | 'high' | 'critical';
-  color: string;
+  color?: string;
   steps: FirstAidStep[];
-  dosDonts: DoDont[];
+  dosDonts?: DoDont[];
+  dos?: string[];
+  donts?: string[];
   kitItems: KitItem[];
   timers?: TimerConfig[];
   quickTip?: string;
@@ -166,6 +186,8 @@ export interface Translations {
   common: {
     appName: string;
     emergency: string;
+    ambulance: string;
+    police: string;
     help: string;
     back: string;
     next: string;
@@ -204,6 +226,14 @@ export interface Translations {
     alternatives: string;
     shareLocation: string;
     callEmergency: string;
+    previous: string;
+    next: string;
+    complete: string;
+    dos: string;
+    donts: string;
+    kit: string;
+    restart: string;
+    tapToSelect: string;
   };
   emergencies: {
     snakeBite: string;
@@ -214,15 +244,24 @@ export interface Translations {
     heartAttack: string;
     drowning: string;
     electricShock: string;
+    [key: string]: string; // Allow dynamic emergency keys
   };
   contacts: {
     title: string;
     addContact: string;
+    addNew: string;
+    editContact: string;
     noContacts: string;
+    addFirst: string;
     name: string;
     phone: string;
     relationship: string;
     primary: string;
+    description: string;
+    quickContacts: string;
+    savedContacts: string;
+    deleteConfirm: string;
+    deleteWarning: string;
   };
   timer: {
     checkBreathing: string;
@@ -246,11 +285,15 @@ export interface Translations {
  */
 export interface AppSettings {
   language: SupportedLanguage;
-  emergencyModeEnabled: boolean;
-  audioEnabled: boolean;
-  hasSeenDisclaimer: boolean;
-  hasCompletedOnboarding: boolean;
-  theme: 'light' | 'dark' | 'system';
+  emergencyModeEnabled?: boolean;
+  audioEnabled?: boolean;
+  ttsEnabled?: boolean;
+  ttsSpeed?: number;
+  highContrast?: boolean;
+  fontSize?: 'small' | 'normal' | 'large';
+  hasSeenDisclaimer?: boolean;
+  hasCompletedOnboarding?: boolean;
+  theme?: 'light' | 'dark' | 'system';
 }
 
 /**

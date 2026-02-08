@@ -1,65 +1,118 @@
-import Image from "next/image";
+/**
+ * Landing Page
+ *
+ * Animated landing page for the First Aid Help PWA.
+ * Sections:
+ * 1. Hero - Main headline and CTAs
+ * 2. Why Offline - Benefits of offline-first approach
+ * 3. Features - Core features overview
+ * 4. Emergency CTA - High-contrast call-to-action
+ * 5. Trust - Medical disclaimer and trust indicators
+ */
+
+"use client";
+
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  HeroSection,
+  WhyOfflineSection,
+  FeaturesSection,
+  EmergencyCTASection,
+  TrustSection,
+  Footer,
+} from "@/components/landing";
+import { DisclaimerModal, OfflineIndicator } from "@/components/ui";
+import { useLanguage, useOffline } from "@/hooks";
+import { storageService } from "@/lib/storage";
+import { SupportedLanguage, LanguageOption } from "@/types";
+
+// Language options for selector
+const languageOptions: LanguageOption[] = [
+  { code: "en", name: "English", nativeName: "English", flag: "🇺🇸" },
+  { code: "hi", name: "Hindi", nativeName: "हिन्दी", flag: "🇮🇳" },
+  { code: "mr", name: "Marathi", nativeName: "मराठी", flag: "🇮🇳" },
+];
 
 export default function Home() {
+  const { language, setLanguage, t } = useLanguage();
+  const isOffline = useOffline();
+  const [showDisclaimer, setShowDisclaimer] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Check if disclaimer has been seen
+  useEffect(() => {
+    const hasSeenDisclaimer = storageService.hasSeenDisclaimer();
+    if (!hasSeenDisclaimer) {
+      // Small delay for better UX
+      const timer = setTimeout(() => setShowDisclaimer(true), 1000);
+      return () => clearTimeout(timer);
+    }
+    setIsLoaded(true);
+  }, []);
+
+  // Handle disclaimer acceptance
+  const handleDisclaimerAccept = () => {
+    storageService.markDisclaimerSeen();
+    setShowDisclaimer(false);
+    setIsLoaded(true);
+  };
+
+  // Handle language change
+  const handleLanguageChange = (lang: SupportedLanguage) => {
+    setLanguage(lang);
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
+    <>
+      {/* Offline indicator */}
+      <AnimatePresence>
+        {isOffline && (
+          <motion.div
+            initial={{ y: -100 }}
+            animate={{ y: 0 }}
+            exit={{ y: -100 }}
+            className="fixed top-0 left-0 right-0 z-50"
+          >
+            <OfflineIndicator />
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      {/* Main content */}
+      <motion.main
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 0.5 }}
+      >
+        {/* Hero Section */}
+        <HeroSection t={t} />
+
+        {/* Why Offline Section */}
+        <WhyOfflineSection t={t} />
+
+        {/* Features Section */}
+        <FeaturesSection t={t} />
+
+        {/* Emergency CTA Section */}
+        <EmergencyCTASection t={t} />
+
+        {/* Trust & Disclaimer Section */}
+        <TrustSection t={t} />
+
+        {/* Footer */}
+        <Footer
+          currentLanguage={language}
+          languageOptions={languageOptions}
+          onLanguageChange={handleLanguageChange}
         />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </motion.main>
+
+      {/* Disclaimer Modal */}
+      <DisclaimerModal
+        isOpen={showDisclaimer}
+        onAccept={handleDisclaimerAccept}
+      />
+    </>
   );
 }
