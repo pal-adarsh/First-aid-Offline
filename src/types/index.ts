@@ -19,10 +19,10 @@ export type EmergencyCategory =
   | 'burns'
   | 'heatstroke'
   | 'fractures'
-  | 'choking'
-  | 'heart-attack'
-  | 'drowning'
-  | 'electric-shock';
+  | 'bleeding'
+  | 'fainting'
+  | 'fatigue'
+  | 'dehydration';
 
 /**
  * Multilingual text
@@ -240,11 +240,23 @@ export interface Translations {
     burns: string;
     heatstroke: string;
     fractures: string;
-    choking: string;
-    heartAttack: string;
-    drowning: string;
-    electricShock: string;
+    bleeding: string;
+    fainting: string;
+    fatigue: string;
+    dehydration: string;
     [key: string]: string; // Allow dynamic emergency keys
+  };
+  quiz: {
+    title: string;
+    startQuiz: string;
+    nextQuestion: string;
+    seeResults: string;
+    tryAgain: string;
+    correct: string;
+    incorrect: string;
+    score: string;
+    question: string;
+    of: string;
   };
   contacts: {
     title: string;

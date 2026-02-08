@@ -22,7 +22,7 @@ import {
   RefreshCw,
   Check,
 } from "lucide-react";
-import { Button, Card, LanguageSelector, OfflineIndicator, Modal } from "@/components/ui";
+import { Button, Card, LanguageSelector, OfflineIndicator, Modal, Navbar } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
 import { storageService } from "@/lib/storage";
 import { ttsService } from "@/lib/tts";
@@ -93,35 +93,23 @@ export default function SettingsPage() {
     <div className="min-h-screen bg-slate-50 dark:bg-slate-900">
       {/* Offline indicator */}
       {isOffline && (
-        <div className="fixed top-0 left-0 right-0 z-50">
+        <div className="fixed top-16 left-0 right-0 z-40">
           <OfflineIndicator />
         </div>
       )}
 
-      {/* Header */}
-      <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
-        <div className="max-w-2xl mx-auto px-4 py-4 flex items-center justify-between">
-          <Link href="/">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              className="flex items-center gap-2 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-            >
-              <ArrowLeft className="w-5 h-5" />
-              <span className="hidden sm:inline">{t.common.back}</span>
-            </motion.button>
-          </Link>
+      {/* Navbar */}
+      <Navbar />
 
-          <h1
-            className="text-xl font-bold text-slate-900 dark:text-white"
-            style={{ fontFamily: "var(--font-orbitron)" }}
-          >
-            {t.common.settings}
-          </h1>
-
-          <div className="w-10" /> {/* Spacer for centering */}
-        </div>
-      </header>
+      {/* Page Header */}
+      <div className="max-w-2xl mx-auto px-4 py-4">
+        <h1
+          className="text-xl font-bold text-slate-900 dark:text-white text-center"
+          style={{ fontFamily: "var(--font-orbitron)" }}
+        >
+          {t.common.settings}
+        </h1>
+      </div>
 
       {/* Main content */}
       <main className="max-w-2xl mx-auto px-4 py-6 space-y-6">
