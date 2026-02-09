@@ -34,7 +34,7 @@ import {
   Download,
   Star,
 } from 'lucide-react';
-import { Navbar, Button, OfflineIndicator, ScrollToTop } from '@/components/ui';
+import { Navbar, Button, OfflineIndicator } from '@/components/ui';
 import { useLanguage, useOffline } from '@/hooks';
 
 interface QuickAccessCard {
@@ -81,11 +81,12 @@ const quickAccessCards: QuickAccessCard[] = [
     gradient: 'from-green-500 via-teal-600 to-cyan-600',
   },
   {
-    href: '#share-location',
+    href: '/share-location',
     title: 'Share Location',
-    description: 'Share your live location via WhatsApp',
+    description: 'One-tap SOS location sharing with emergency contacts',
     icon: <MapPin className="w-8 h-8" />,
     gradient: 'from-pink-500 via-rose-600 to-red-600',
+    badge: 'SOS',
   },
 ];
 
@@ -138,24 +139,6 @@ export default function HomePage() {
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  const handleShareLocation = (e: React.MouseEvent) => {
-    e.preventDefault();
-    if (navigator.geolocation) {
-      navigator.geolocation.getCurrentPosition(
-        (position) => {
-          const { latitude, longitude } = position.coords;
-          const message = `🆘 Emergency! I need help. My location: https://www.google.com/maps?q=${latitude},${longitude}`;
-          window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
-        },
-        (error) => {
-          alert('Unable to get location. Please enable location services.');
-        }
-      );
-    } else {
-      alert('Geolocation is not supported by your browser');
-    }
-  };
 
   return (
     <div className="min-h-screen bg-linear-to-b from-slate-900 via-slate-900 to-slate-800 relative overflow-hidden">
@@ -392,10 +375,7 @@ export default function HomePage() {
           </motion.div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {quickAccessCards.map((card, index) => {
-              const isShareLocation = card.href === '#share-location';
-              
-              return (
+            {quickAccessCards.map((card, index) => (
                 <motion.div
                   key={card.title}
                   initial={{ opacity: 0, y: 50, rotateX: -15 }}
@@ -410,10 +390,7 @@ export default function HomePage() {
                   onHoverStart={() => setActiveCard(index)}
                   onHoverEnd={() => setActiveCard(null)}
                 >
-                  <Link 
-                    href={card.href} 
-                    onClick={isShareLocation ? handleShareLocation : undefined}
-                  >
+                  <Link href={card.href}>
                     <motion.div
                       whileHover={{ scale: 1.03, y: -8 }}
                       whileTap={{ scale: 0.98 }}
@@ -502,8 +479,7 @@ export default function HomePage() {
                     </motion.div>
                   </Link>
                 </motion.div>
-              );
-            })}
+            ))}
           </div>
         </section>
 
@@ -742,9 +718,6 @@ export default function HomePage() {
           </motion.div>
         </div>
       </footer>
-
-      {/* Scroll to Top Button */}
-      <ScrollToTop />
     </div>
   );
 }

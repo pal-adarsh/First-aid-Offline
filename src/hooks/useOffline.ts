@@ -9,6 +9,7 @@
 
 import { useState, useEffect } from 'react';
 import { OfflineState } from '@/types';
+import { analytics } from '@/lib/analytics';
 
 interface UseOfflineReturn extends OfflineState {
   checkConnection: () => boolean;
@@ -38,6 +39,7 @@ export function useOffline(): UseOfflineReturn {
         isOnline: true,
         lastOnline: Date.now(),
       });
+      analytics.trackOfflineMode(false);
     };
     
     const handleOffline = () => {
@@ -45,6 +47,7 @@ export function useOffline(): UseOfflineReturn {
         ...prev,
         isOnline: false,
       }));
+      analytics.trackOfflineMode(true);
     };
     
     window.addEventListener('online', handleOnline);

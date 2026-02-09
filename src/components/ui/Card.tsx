@@ -128,7 +128,7 @@ export function DoDontCard({ type, items, title }: DoDontCardProps) {
             className="flex items-start gap-3"
           >
             <span className={clsx(
-              'flex-shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white',
+              'shrink-0 w-5 h-5 rounded-full flex items-center justify-center text-xs font-bold text-white',
               isDo ? 'bg-green-500' : 'bg-red-500'
             )}>
               {isDo ? '✓' : '✗'}

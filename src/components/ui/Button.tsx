@@ -81,9 +81,9 @@ export function Button({
         <span className="animate-spin h-5 w-5 border-2 border-current border-t-transparent rounded-full" />
       ) : (
         <>
-          {leftIcon && <span className="flex-shrink-0">{leftIcon}</span>}
+          {leftIcon && <span className="shrink-0">{leftIcon}</span>}
           {children}
-          {rightIcon && <span className="flex-shrink-0">{rightIcon}</span>}
+          {rightIcon && <span className="shrink-0">{rightIcon}</span>}
         </>
       )}
     </motion.button>

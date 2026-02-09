@@ -30,7 +30,7 @@ import {
   Zap,
   Target,
 } from 'lucide-react';
-import { Navbar, Button, OfflineIndicator, ScrollToTop } from '@/components/ui';
+import { Navbar, Button, OfflineIndicator } from '@/components/ui';
 import { useLanguage, useOffline } from '@/hooks';
 
 interface QuizQuestion {
@@ -336,6 +336,231 @@ const allQuestions: QuizQuestion[] = [
       'Dark urine indicates dehydration. Well-hydrated urine should be pale yellow to clear.',
     type: 'true-false',
   },
+
+  // Choking
+  {
+    id: 'ch1',
+    category: 'Choking',
+    categoryIcon: '🫁',
+    question: 'What should you do first if someone is choking but can still cough?',
+    options: [
+      'Immediately perform the Heimlich maneuver',
+      'Encourage them to keep coughing',
+      'Slap their back hard',
+      'Give them water to drink',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'If they can cough, their airway is not completely blocked. Encourage coughing - it\'s the most effective way to dislodge the object.',
+    type: 'mcq',
+  },
+  {
+    id: 'ch2',
+    category: 'Choking',
+    categoryIcon: '🫁',
+    question: 'Where should you place your fist for the Heimlich maneuver?',
+    options: [
+      'On the chest',
+      'On the throat',
+      'Just above the navel (belly button)',
+      'Between the shoulder blades',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Place your fist just above the navel and below the ribcage. Give quick upward thrusts.',
+    type: 'mcq',
+  },
+  {
+    id: 'ch3',
+    category: 'Choking',
+    categoryIcon: '🫁',
+    question: 'You should give water to a choking person to help them swallow.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'Never give water to a choking person. It can make the situation worse by forcing the obstruction deeper.',
+    type: 'true-false',
+  },
+
+  // Heart Attack
+  {
+    id: 'ha1',
+    category: 'Heart Attack',
+    categoryIcon: '❤️',
+    question: 'What is the first thing you should do if someone is having a heart attack?',
+    options: [
+      'Give them water',
+      'Call emergency services (112 in India)',
+      'Make them walk around',
+      'Give them food',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Call emergency services immediately! Time is critical in a heart attack. Every minute counts.',
+    type: 'mcq',
+  },
+  {
+    id: 'ha2',
+    category: 'Heart Attack',
+    categoryIcon: '❤️',
+    question: 'What position should a conscious heart attack victim be in?',
+    options: [
+      'Lying flat on their back',
+      'Sitting up in a comfortable position',
+      'Standing',
+      'On their stomach',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Help them sit in a comfortable position, preferably in a W position (knees bent, back supported). This reduces strain on the heart.',
+    type: 'mcq',
+  },
+  {
+    id: 'ha3',
+    category: 'Heart Attack',
+    categoryIcon: '❤️',
+    question: 'Aspirin can be helpful during a heart attack if the person is not allergic.',
+    options: ['True', 'False'],
+    correctAnswer: 0,
+    explanation:
+      'True. Aspirin (300mg chewed) can help by preventing blood clots from getting bigger. Always ask about allergies first.',
+    type: 'true-false',
+  },
+
+  // Drowning
+  {
+    id: 'dr1',
+    category: 'Drowning',
+    categoryIcon: '🌊',
+    question: 'What is the first priority after rescuing a drowning person?',
+    options: [
+      'Check for pulse and breathing',
+      'Dry them off completely',
+      'Give them something to eat',
+      'Make them vomit water',
+    ],
+    correctAnswer: 0,
+    explanation:
+      'Check for breathing and pulse immediately. If absent, start CPR. Time is critical.',
+    type: 'mcq',
+  },
+  {
+    id: 'dr2',
+    category: 'Drowning',
+    categoryIcon: '🌊',
+    question: 'You should try to make a drowning victim vomit the water they swallowed.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'Never try to force vomiting. Focus on breathing and CPR if needed. The body will naturally expel water if necessary.',
+    type: 'true-false',
+  },
+  {
+    id: 'dr3',
+    category: 'Drowning',
+    categoryIcon: '🌊',
+    question: 'What should you do if a drowning person is not breathing?',
+    options: [
+      'Wait for them to cough up water',
+      'Start CPR immediately',
+      'Give them water to drink',
+      'Put them in recovery position',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Begin CPR immediately if not breathing. Give 5 initial rescue breaths before starting chest compressions for drowning victims.',
+    type: 'mcq',
+  },
+
+  // Electric Shock
+  {
+    id: 'es1',
+    category: 'Electric Shock',
+    categoryIcon: '⚡',
+    question: 'What is the FIRST thing you must do before helping an electric shock victim?',
+    options: [
+      'Touch them to check if they are okay',
+      'Switch off the power source',
+      'Pour water on them',
+      'Start CPR immediately',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Never touch the victim until the power source is OFF! You could become a victim too. Safety first!',
+    type: 'mcq',
+  },
+  {
+    id: 'es2',
+    category: 'Electric Shock',
+    categoryIcon: '⚡',
+    question: 'You can use a metal object to move an electric shock victim away from the source.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'Never use metal! Use a non-conductive material like dry wood, plastic, or rubber. Or better yet, turn off the power first.',
+    type: 'true-false',
+  },
+  {
+    id: 'es3',
+    category: 'Electric Shock',
+    categoryIcon: '⚡',
+    question: 'What should you check after an electric shock victim is safe?',
+    options: [
+      'Their wallet for ID',
+      'Breathing and pulse (ABCs)',
+      'Their clothing',
+      'The weather',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Check Airway, Breathing, and Circulation (ABCs). Electric shock can cause cardiac arrest. Be ready to perform CPR.',
+    type: 'mcq',
+  },
+
+  // CPR & Basic Life Support
+  {
+    id: 'cpr1',
+    category: 'CPR',
+    categoryIcon: '🫀',
+    question: 'What is the correct ratio of chest compressions to rescue breaths in CPR?',
+    options: [
+      '15:2',
+      '30:2',
+      '20:1',
+      '10:2',
+    ],
+    correctAnswer: 1,
+    explanation:
+      '30 compressions followed by 2 rescue breaths is the standard ratio for adult CPR.',
+    type: 'mcq',
+  },
+  {
+    id: 'cpr2',
+    category: 'CPR',
+    categoryIcon: '🫀',
+    question: 'How deep should chest compressions be for an adult?',
+    options: [
+      '1-2 inches',
+      '2-3 inches',
+      'At least 2 inches (5cm)',
+      '4-5 inches',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Compressions should be at least 2 inches (5cm) deep for adults. Push hard and fast at 100-120 compressions per minute.',
+    type: 'mcq',
+  },
+  {
+    id: 'cpr3',
+    category: 'CPR',
+    categoryIcon: '🫀',
+    question: 'You should stop CPR once you get tired.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'Continue CPR until: help arrives, the person starts breathing, or you are physically unable to continue. If possible, switch with another rescuer.',
+    type: 'true-false',
+  },
 ];
 
 // Shuffle array function
@@ -583,12 +808,18 @@ export default function QuizPage() {
               className="bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl p-6 md:p-8 border border-white/20"
             >
               {/* Progress Bar */}
-              <div className="mb-8">
-                <div className="flex justify-between text-white/70 text-sm font-semibold mb-3">
+              <div className="mb-6">
+                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-white/70 text-sm font-semibold mb-3">
                   <span className="flex items-center gap-2">
                     <Brain className="w-4 h-4" />
                     Question {currentQuestionIndex + 1} of {questions.length}
                   </span>
+                  <button
+                    onClick={() => setGameState('result')}
+                    className="text-xs sm:text-sm px-4 py-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300 hover:text-red-200 transition-all active:scale-95"
+                  >
+                    End Quiz
+                  </button>
                   <span className="flex items-center gap-2">
                     <Target className="w-4 h-4" />
                     Score: {score}
@@ -623,7 +854,7 @@ export default function QuizPage() {
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: 0.2 }}
-                className="text-2xl md:text-3xl font-bold text-white mb-8 leading-relaxed"
+                className="text-xl sm:text-2xl md:text-3xl font-bold text-white mb-6 sm:mb-8 leading-relaxed"
               >
                 {currentQuestion.question}
               </motion.h2>
@@ -645,7 +876,7 @@ export default function QuizPage() {
                       whileTap={!showExplanation ? { scale: 0.98 } : {}}
                       onClick={() => handleAnswerSelect(index)}
                       disabled={showExplanation}
-                      className={`w-full p-5 rounded-2xl text-left transition-all duration-300 border-2 ${
+                      className={`w-full p-4 sm:p-5 rounded-2xl text-left transition-all duration-300 border-2 touch-manipulation ${
                         showResult
                           ? isCorrect
                             ? 'bg-green-500/20 border-green-500 text-white shadow-lg shadow-green-500/20'
@@ -946,7 +1177,6 @@ export default function QuizPage() {
           )}
         </AnimatePresence>
       </main>
-      <ScrollToTop />
     </div>
   );
 }

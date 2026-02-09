@@ -10,6 +10,7 @@
 import { useState, useEffect, useCallback } from 'react';
 import { EmergencyContact, ContactFormData } from '@/types';
 import * as storage from '@/lib/storage';
+import analytics from '@/lib/analytics';
 
 interface UseContactsReturn {
   contacts: EmergencyContact[];
@@ -29,38 +30,59 @@ export function useContacts(): UseContactsReturn {
   const [contacts, setContacts] = useState<EmergencyContact[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   
-  // Load contacts on mount
+  // Load contacts
   const refreshContacts = useCallback(() => {
     const loadedContacts = storage.getContacts();
     setContacts(loadedContacts);
     setIsLoading(false);
   }, []);
   
+  // Load contacts on mount and sync across tabs
   useEffect(() => {
     refreshContacts();
+    
+    // Support cross-tab synchronization for the PWA
+    const handleStorageChange = (e: StorageEvent) => {
+      if (e.key === 'firstaid_contacts') {
+        refreshContacts();
+      }
+    };
+
+    window.addEventListener('storage', handleStorageChange);
+    return () => window.removeEventListener('storage', handleStorageChange);
   }, [refreshContacts]);
   
   const addContact = useCallback((data: ContactFormData): EmergencyContact => {
     const newContact = storage.saveContact(data);
+    analytics.trackContactAction('add');
     refreshContacts();
     return newContact;
   }, [refreshContacts]);
   
   const updateContact = useCallback((id: string, data: Partial<ContactFormData>): EmergencyContact | null => {
     const updated = storage.updateContact(id, data);
-    refreshContacts();
+    if (updated) {
+      analytics.trackContactAction('edit');
+      refreshContacts();
+    }
     return updated;
   }, [refreshContacts]);
   
   const deleteContact = useCallback((id: string): boolean => {
     const result = storage.deleteContact(id);
-    refreshContacts();
+    if (result) {
+      analytics.trackContactAction('delete');
+      refreshContacts();
+    }
     return result;
   }, [refreshContacts]);
   
   const setPrimaryContact = useCallback((id: string): void => {
-    storage.updateContact(id, { isPrimary: true });
-    refreshContacts();
+    const updated = storage.updateContact(id, { isPrimary: true });
+    if (updated) {
+      analytics.trackContactAction('edit');
+      refreshContacts();
+    }
   }, [refreshContacts]);
   
   const primaryContact = contacts.find(c => c.isPrimary) || contacts[0] || null;

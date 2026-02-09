@@ -6,7 +6,7 @@
 
 "use client";
 
-import { useState, use } from "react";
+import { useState, use, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
@@ -23,6 +23,7 @@ import {
 import { Button, Card, ProgressIndicator } from "@/components/ui";
 import { useLanguage, useTTS, useEmergencyMode, useOffline, useLocation } from "@/hooks";
 import { emergencyData, getEmergencyIcon } from "@/data/emergencies";
+import { analytics } from "@/lib/analytics";
 import { EmergencyCategory } from "@/types";
 
 interface EmergencyGuidancePageProps {
@@ -55,6 +56,13 @@ export default function EmergencyGuidancePage({ params }: EmergencyGuidancePageP
 
   // Active tab for do/don't and kit
   const [activeTab, setActiveTab] = useState<"dos" | "donts" | "kit">("dos");
+
+  // Track page view on mount
+  useEffect(() => {
+    if (emergency) {
+      analytics.trackEmergencyView(emergencyType);
+    }
+  }, [emergency, emergencyType]);
 
   // Handle 404
   if (!emergency) {
@@ -96,12 +104,16 @@ export default function EmergencyGuidancePage({ params }: EmergencyGuidancePageP
   // Handle audio playback
   const handleSpeak = () => {
     const text = currentStepData.audioText || currentStepData.description || currentStepData.title || "";
-    if (text) speak(text);
+    if (text) {
+      speak(text);
+      analytics.trackTTSUsage(language);
+    }
   };
 
   // Handle location sharing
   const handleShareLocation = async () => {
     await shareLocation();
+    analytics.trackLocationShare('whatsapp');
   };
 
   return (
@@ -292,7 +304,7 @@ export default function EmergencyGuidancePage({ params }: EmergencyGuidancePageP
                 .filter((item) => item.type === "do")
                 .map((item, index) => (
                   <Card key={index} variant="do" className="p-4 flex items-center gap-3">
-                    <CheckCircle className="w-5 h-5 text-green-500 flex-shrink-0" />
+                    <CheckCircle className="w-5 h-5 text-green-500 shrink-0" />
                     <span className="text-white">{item.text}</span>
                   </Card>
                 ))}
@@ -311,7 +323,7 @@ export default function EmergencyGuidancePage({ params }: EmergencyGuidancePageP
                 .filter((item) => item.type === "dont")
                 .map((item, index) => (
                   <Card key={index} variant="dont" className="p-4 flex items-center gap-3">
-                    <XCircle className="w-5 h-5 text-red-500 flex-shrink-0" />
+                    <XCircle className="w-5 h-5 text-red-500 shrink-0" />
                     <span className="text-white">{item.text}</span>
                   </Card>
                 ))}

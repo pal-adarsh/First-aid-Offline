@@ -1,0 +1,17 @@
+User-agent: *
+Allow: /
+
+# Disallow service worker and manifest
+Disallow: /sw.js
+Disallow: /workbox-*.js
+Disallow: /worker-*.js
+
+# Allow all static resources
+Allow: /icons/
+Allow: /screenshots/
+
+# Sitemap
+Sitemap: https://first-aid-help.app/sitemap.xml
+
+# Crawl delay
+Crawl-delay: 1

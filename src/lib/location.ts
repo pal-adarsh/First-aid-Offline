@@ -128,8 +128,11 @@ export async function shareLocationViaWhatsApp(phoneNumber?: string): Promise<vo
     const location = await getCurrentLocation();
     const whatsappUrl = generateWhatsAppShareUrl(location, phoneNumber);
     
-    // Open WhatsApp
-    window.open(whatsappUrl, '_blank');
+    // Open WhatsApp securely
+    const win = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+    if (!win) {
+      throw new Error('Popup blocked. Please allow popups for this site.');
+    }
   } catch (error) {
     throw error;
   }

@@ -30,7 +30,6 @@ import {
   Modal,
   OfflineIndicator,
   Navbar,
-  ScrollToTop,
 } from "@/components/ui";
 import { useLanguage, useContacts, useOffline, useLocation } from "@/hooks";
 import { EmergencyContact, ContactFormData } from "@/types";
@@ -71,10 +70,16 @@ export default function ContactsPage() {
     setDeleteConfirm(null);
   };
 
-  // Handle location sharing
+  // Handle location sharing - Direct WhatsApp integration with specific contact
   const handleShareLocation = async (contact: EmergencyContact) => {
-    const message = `Emergency! I need help. Please contact me or send help immediately.`;
-    await shareLocation(message);
+    try {
+      // Share location directly via WhatsApp with this contact's number
+      await shareLocation(contact.phone);
+    } catch (error) {
+      console.error('Failed to share location:', error);
+      // Fallback: Show alert with instructions
+      alert(`Failed to open WhatsApp. Please open WhatsApp manually and share your location with ${contact.name} (${contact.phone}).`);
+    }
   };
 
   return (
@@ -134,7 +139,7 @@ export default function ContactsPage() {
       <motion.div
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6"
+        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6"
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-4">
@@ -179,7 +184,7 @@ export default function ContactsPage() {
       </motion.div>
 
       {/* Main content */}
-      <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Info banner */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -311,17 +316,17 @@ export default function ContactsPage() {
                     className="bg-white/10 backdrop-blur-md rounded-2xl shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/20 overflow-hidden"
                   >
                     <div className="p-6">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center gap-4 flex-1">
+                      <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div className="flex items-center gap-4 flex-1 w-full sm:w-auto">
                           <motion.div
                             whileHover={{ rotate: 360 }}
                             transition={{ duration: 0.5 }}
-                            className="w-14 h-14 rounded-2xl bg-linear-to-br from-blue-500/30 to-emerald-600/30 flex items-center justify-center border-2 border-blue-500/40 shadow-lg"
+                            className="w-16 h-16 sm:w-14 sm:h-14 rounded-2xl bg-linear-to-br from-blue-500/30 to-emerald-600/30 flex items-center justify-center border-2 border-blue-500/40 shadow-lg shrink-0"
                           >
-                            <User className="w-7 h-7 text-blue-300" />
+                            <User className="w-8 h-8 sm:w-7 sm:h-7 text-blue-300" />
                           </motion.div>
-                          <div className="flex-1">
-                            <h3 className="font-bold text-lg text-white mb-1">
+                          <div className="flex-1 min-w-0">
+                            <h3 className="font-bold text-xl sm:text-lg text-white mb-1 truncate">
                               {contact.name}
                               {contact.isPrimary && (
                                 <motion.span
@@ -333,7 +338,7 @@ export default function ContactsPage() {
                                 </motion.span>
                               )}
                             </h3>
-                            <p className="text-blue-200 font-medium">
+                            <p className="text-blue-200 font-medium text-base sm:text-sm">
                               {contact.phone}
                             </p>
                             {contact.relationship && (
@@ -344,54 +349,63 @@ export default function ContactsPage() {
                           </div>
                         </div>
 
-                        <div className="flex items-center gap-2">
+                        {/* Action Buttons - Mobile-First Grid */}
+                        <div className="grid grid-cols-4 sm:flex gap-2 w-full sm:w-auto">
                           <motion.a
                             href={`tel:${contact.phone}`}
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
+                            className="flex items-center justify-center"
+                            title="Call this contact"
                           >
-                            <Button variant="ghost" size="sm" className="text-green-400 hover:bg-green-500/20 border border-green-500/30">
-                              <Phone className="w-5 h-5" />
+                            <Button variant="ghost" size="lg" className="text-green-400 hover:bg-green-500/20 border-2 border-green-500/40 w-full sm:w-auto h-12 sm:h-auto">
+                              <Phone className="w-6 h-6 sm:w-5 sm:h-5" />
                             </Button>
                           </motion.a>
                           <motion.div
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
+                            className="flex items-center justify-center"
                           >
                             <Button
                               variant="ghost"
-                              size="sm"
+                              size="lg"
                               onClick={() => handleShareLocation(contact)}
                               disabled={isSharing}
-                              className="text-blue-400 hover:bg-blue-500/20 border border-blue-500/30"
+                              className="text-blue-400 hover:bg-blue-500/20 border-2 border-blue-500/40 disabled:opacity-50 w-full sm:w-auto h-12 sm:h-auto"
+                              title="Share location via WhatsApp"
                             >
-                              <MapPin className="w-5 h-5" />
+                              <MapPin className="w-6 h-6 sm:w-5 sm:h-5" />
                             </Button>
                           </motion.div>
                           <motion.div
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
+                            className="flex items-center justify-center"
                           >
                             <Button
                               variant="ghost"
-                              size="sm"
+                              size="lg"
                               onClick={() => setEditingContact(contact)}
-                              className="text-amber-400 hover:bg-amber-500/20 border border-amber-500/30"
+                              className="text-amber-400 hover:bg-amber-500/20 border-2 border-amber-500/40 w-full sm:w-auto h-12 sm:h-auto"
+                              title="Edit contact"
                             >
-                              <Edit className="w-5 h-5" />
+                              <Edit className="w-6 h-6 sm:w-5 sm:h-5" />
                             </Button>
                           </motion.div>
                           <motion.div
                             whileHover={{ scale: 1.1 }}
                             whileTap={{ scale: 0.9 }}
+                            className="flex items-center justify-center"
                           >
                             <Button
                               variant="ghost"
-                              size="sm"
+                              size="lg"
                               onClick={() => setDeleteConfirm(contact.id)}
-                              className="text-red-400 hover:bg-red-500/20 border border-red-500/30"
+                              className="text-red-400 hover:bg-red-500/20 border-2 border-red-500/40 w-full sm:w-auto h-12 sm:h-auto"
+                              title="Delete contact"
                             >
-                              <Trash2 className="w-5 h-5" />
+                              <Trash2 className="w-6 h-6 sm:w-5 sm:h-5" />
                             </Button>
                           </motion.div>
                         </div>
@@ -405,8 +419,6 @@ export default function ContactsPage() {
         </motion.div>
       </main>
       </div>
-
-      <ScrollToTop />
 
       {/* Add/Edit Contact Modal */}
       <Modal

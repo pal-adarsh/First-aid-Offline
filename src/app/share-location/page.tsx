@@ -1,0 +1,530 @@
+/**
+ * Location Sharing Page
+ * 
+ * Dedicated emergency location sharing interface for critical situations.
+ * 
+ * Design Philosophy:
+ * - SOS button is the primary action - large, visible, immediate
+ * - One-tap emergency communication
+ * - Clear status indicators and message customization
+ * - Respects user privacy and device permissions
+ * - Works reliably on mobile devices
+ */
+
+'use client';
+
+import React, { useState, useEffect } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import {
+  AlertCircle,
+  MapPin,
+  Send,
+  Copy,
+  Check,
+  RefreshCw,
+  MessageSquare,
+  Shield,
+  Phone,
+  Share2,
+  Clock,
+  Navigation,
+  Info,
+  ChevronDown,
+} from 'lucide-react';
+import { Navbar, Button, OfflineIndicator } from '@/components/ui';
+import { useLocation, useLanguage } from '@/hooks';
+import { clsx } from 'clsx';
+import analytics from '@/lib/analytics';
+
+type ShareMethod = 'whatsapp' | 'sms' | 'copy';
+type EmergencyStatus = 'injury' | 'medical' | 'accident' | 'danger';
+
+interface MessageTemplate {
+  id: string;
+  label: string;
+  message: string;
+  status: EmergencyStatus;
+}
+
+const messageTemplates: MessageTemplate[] = [
+  {
+    id: 'injury',
+    label: 'Injury',
+    message: 'I am injured and need immediate help.',
+    status: 'injury',
+  },
+  {
+    id: 'medical',
+    label: 'Medical Emergency',
+    message: 'Medical emergency – please reach me.',
+    status: 'medical',
+  },
+  {
+    id: 'accident',
+    label: 'Accident',
+    message: 'I have been in an accident. Please contact emergency services.',
+    status: 'accident',
+  },
+  {
+    id: 'danger',
+    label: 'Personal Danger',
+    message: 'I am in danger. Please contact emergency services.',
+    status: 'danger',
+  },
+];
+
+const statusStyles: Record<EmergencyStatus, { bg: string; text: string; border: string }> = {
+  injury: {
+    bg: 'bg-orange-100 dark:bg-orange-900/20',
+    text: 'text-orange-700 dark:text-orange-400',
+    border: 'border-orange-300 dark:border-orange-700',
+  },
+  medical: {
+    bg: 'bg-red-100 dark:bg-red-900/20',
+    text: 'text-red-700 dark:text-red-400',
+    border: 'border-red-300 dark:border-red-700',
+  },
+  accident: {
+    bg: 'bg-amber-100 dark:bg-amber-900/20',
+    text: 'text-amber-700 dark:text-amber-400',
+    border: 'border-amber-300 dark:border-amber-700',
+  },
+  danger: {
+    bg: 'bg-rose-100 dark:bg-rose-900/20',
+    text: 'text-rose-700 dark:text-rose-400',
+    border: 'border-rose-300 dark:border-rose-700',
+  },
+};
+
+export default function ShareLocationPage() {
+  const { t } = useLanguage();
+  const { location, getLocation, isSharing, error, lastShared } = useLocation();
+  const shouldReduceMotion = useReducedMotion();
+
+  const [selectedTemplate, setSelectedTemplate] = useState<MessageTemplate>(messageTemplates[0]);
+  const [customMessage, setCustomMessage] = useState(messageTemplates[0].message);
+  const [shareMethod, setShareMethod] = useState<ShareMethod>('whatsapp');
+  const [copied, setCopied] = useState(false);
+  const [sharing, setSharing] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+    // Prefetch location on mount for faster SOS response
+    getLocation();
+  }, [getLocation]);
+
+  // SOS Button Handler - Primary Emergency Action
+  const handleSOS = async () => {
+    setSharing(true);
+    analytics.trackFeatureUse('sos_location_share', { 
+      method: shareMethod, 
+      status: selectedTemplate.status 
+    });
+
+    try {
+      // Get fresh location
+      const currentLocation = await getLocation();
+      
+      if (!currentLocation) {
+        alert('Unable to get your location. Please check permissions.');
+        setSharing(false);
+        return;
+      }
+
+      // Build emergency message
+      const message = customMessage.trim() || selectedTemplate.message;
+      
+      const locationUrl = `https://www.google.com/maps?q=${currentLocation.latitude},${currentLocation.longitude}`;
+      const fullMessage = `🆘 EMERGENCY\n\nStatus: ${selectedTemplate.label.toUpperCase()}\n\n${message}\n\nMy Location:\n${locationUrl}\n\nCoordinates: ${currentLocation.latitude.toFixed(6)}, ${currentLocation.longitude.toFixed(6)}`;
+
+      // Share based on selected method
+      await shareLocation(fullMessage, locationUrl);
+      
+    } catch (err) {
+      console.error('SOS share failed:', err);
+      alert('Failed to share location. Please try again.');
+    } finally {
+      setSharing(false);
+    }
+  };
+
+  // Share location using selected method
+  const shareLocation = async (message: string, locationUrl: string) => {
+    switch (shareMethod) {
+      case 'whatsapp':
+        const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        const whatsappWin = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
+        if (!whatsappWin) {
+          alert('Popup blocked. Please allow popups or use SMS/Copy method.');
+        }
+        break;
+
+      case 'sms':
+        // SMS intent - works on most mobile devices
+        const smsUrl = `sms:?&body=${encodeURIComponent(message)}`;
+        window.location.href = smsUrl;
+        break;
+
+      case 'copy':
+        await navigator.clipboard.writeText(message);
+        setCopied(true);
+        setTimeout(() => setCopied(false), 3000);
+        alert('Emergency message and location copied! Paste it anywhere to share.');
+        break;
+    }
+  };
+
+  // Update and re-share location
+  const handleUpdateLocation = async () => {
+    await handleSOS(); // Use same SOS flow
+  };
+
+  // Pulse animation for SOS button
+  const sosVariants = {
+    pulse: {
+      scale: [1, 1.05, 1],
+      boxShadow: [
+        '0 0 0 0 rgba(220, 38, 38, 0.5)',
+        '0 0 0 20px rgba(220, 38, 38, 0)',
+        '0 0 0 0 rgba(220, 38, 38, 0)',
+      ],
+      transition: {
+        duration: 2,
+        repeat: Infinity,
+        ease: [0.42, 0, 0.58, 1] as const,
+      },
+    },
+  };
+
+  if (!mounted) {
+    return null; // Prevent hydration issues
+  }
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-slate-900">
+      <Navbar />
+      <OfflineIndicator />
+
+      <main className="container mx-auto px-4 py-8 max-w-6xl">
+        {/* Page Header */}
+        <motion.div
+          initial={{ opacity: 0, y: -20 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="text-center mb-8"
+        >
+          <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-full mb-4">
+            <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
+            <span className="font-rajdhani font-bold text-red-700 dark:text-red-400 uppercase tracking-wide">
+              Emergency Location Sharing
+            </span>
+          </div>
+          <h1 className="font-orbitron text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3 uppercase tracking-tight">
+            Share Your Location
+          </h1>
+          <p className="font-rajdhani text-lg text-slate-600 dark:text-slate-400">
+            Instantly share your exact location with emergency contacts
+          </p>
+        </motion.div>
+
+        {/* SOS Button - Primary Action - Enhanced Visibility */}
+        <motion.div
+          initial={{ opacity: 0, scale: 0.9 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="mb-8"
+        >
+          <motion.button
+            onClick={handleSOS}
+            disabled={sharing || isSharing}
+            animate={!shouldReduceMotion && !sharing ? 'pulse' : undefined}
+            variants={sosVariants}
+            whileTap={{ scale: 0.95 }}
+            className={clsx(
+              'w-full py-10 sm:py-12 rounded-3xl font-orbitron text-3xl sm:text-4xl font-black uppercase tracking-tight',
+              'bg-red-600 hover:bg-red-700 active:bg-red-800 text-white',
+              'shadow-2xl border-4 border-red-400 dark:border-red-900',
+              'transition-all duration-300',
+              'focus:outline-none focus:ring-4 focus:ring-red-400/70',
+              'disabled:opacity-50 disabled:cursor-not-allowed',
+              'flex items-center justify-center gap-4'
+            )}
+          >
+            {sharing || isSharing ? (
+              <>
+                <RefreshCw className="w-10 h-10 animate-spin" />
+                Sharing...
+              </>
+            ) : (
+              <>
+                <Send className="w-10 h-10" />
+                Send SOS
+              </>
+            )}
+          </motion.button>
+        </motion.div>
+
+        {/* Last Shared Indicator */}
+        {lastShared && (
+          <motion.div
+            initial={{ opacity: 0, y: -10 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 p-3 bg-green-50 dark:bg-green-900/20 border border-green-200 dark:border-green-800 rounded-xl flex items-center gap-2 justify-center"
+          >
+            <Check className="w-5 h-5 text-green-600 dark:text-green-400" />
+            <span className="font-rajdhani text-sm text-green-700 dark:text-green-300">
+              Last shared {new Date(lastShared).toLocaleTimeString()}
+            </span>
+          </motion.div>
+        )}
+
+        {/* Location Display */}
+        {location && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-6 p-5 bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-2xl"
+          >
+            <div className="flex items-start gap-4">
+              <div className="p-3 bg-blue-100 dark:bg-blue-900/40 rounded-xl shrink-0">
+                <Navigation className="w-6 h-6 text-blue-600 dark:text-blue-400" />
+              </div>
+              <div className="flex-1 min-w-0">
+                <h3 className="font-rajdhani font-bold text-lg mb-1 text-slate-800 dark:text-slate-200 uppercase tracking-wide">
+                  Current Coordinates
+                </h3>
+                <p className="font-orbitron text-sm font-bold text-blue-700 dark:text-blue-300 break-all">
+                  {location.latitude.toFixed(6)}, {location.longitude.toFixed(6)}
+                </p>
+                {location.accuracy && (
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 font-rajdhani">
+                    Accuracy: ±{Math.round(location.accuracy)}m
+                  </p>
+                )}
+              </div>
+              <button
+                onClick={() => {
+                  navigator.clipboard.writeText(`${location.latitude.toFixed(6)}, ${location.longitude.toFixed(6)}`);
+                  setCopied(true);
+                  setTimeout(() => setCopied(false), 2000);
+                }}
+                className="p-2.5 bg-white dark:bg-slate-700 rounded-lg shadow-sm hover:shadow-md transition-all active:scale-90"
+                title="Copy coordinates"
+              >
+                {copied ? (
+                  <Check className="w-5 h-5 text-green-500" />
+                ) : (
+                  <Copy className="w-5 h-5 text-slate-500 dark:text-slate-300" />
+                )}
+              </button>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Emergency Status Selector */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.1 }}
+          className="mb-6"
+        >
+          <label className="block font-rajdhani font-bold text-slate-700 dark:text-slate-300 mb-3 uppercase tracking-wide">
+            Emergency Status
+          </label>
+          <div className="grid grid-cols-2 gap-3">
+            {messageTemplates.map((template) => (
+              <button
+                key={template.id}
+                onClick={() => {
+                  setSelectedTemplate(template);
+                  setCustomMessage(template.message);
+                }}
+                className={clsx(
+                  'p-4 rounded-xl border-2 font-rajdhani font-bold uppercase tracking-wide transition-all',
+                  selectedTemplate.id === template.id
+                    ? `${statusStyles[template.status].bg} ${statusStyles[template.status].border} ${statusStyles[template.status].text} scale-95`
+                    : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
+                )}
+              >
+                {template.label}
+              </button>
+            ))}
+          </div>
+        </motion.div>
+
+        {/* Message Customization - Direct Edit */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.2 }}
+          className="mb-6"
+        >
+          <label className="font-rajdhani font-bold text-slate-700 dark:text-slate-300 mb-3 uppercase tracking-wide flex items-center gap-2">
+            <MessageSquare className="w-5 h-5" />
+            Emergency Message (Tap to Edit)
+          </label>
+          
+          {/* Direct Editable Message */}
+          <textarea
+            value={customMessage}
+            onChange={(e) => setCustomMessage(e.target.value)}
+            placeholder="Enter your emergency message..."
+            rows={4}
+            className="w-full p-4 bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 rounded-xl font-rajdhani text-base sm:text-lg text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none transition-all"
+          />
+          
+          <p className="mt-2 text-xs text-slate-500 dark:text-slate-400 font-rajdhani">
+            💡 Tip: Edit the message above or select a template to auto-fill
+          </p>
+        </motion.div>
+
+        {/* Share Method Selection */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.3 }}
+          className="mb-6"
+        >
+          <label className="font-rajdhani font-bold text-slate-700 dark:text-slate-300 mb-3 uppercase tracking-wide flex items-center gap-2">
+            <Share2 className="w-5 h-5" />
+            Share Method
+          </label>
+          <div className="grid grid-cols-3 gap-3">
+            <button
+              onClick={() => setShareMethod('whatsapp')}
+              className={clsx(
+                'p-4 rounded-xl border-2 font-rajdhani font-bold transition-all flex flex-col items-center gap-2',
+                shareMethod === 'whatsapp'
+                  ? 'bg-green-50 dark:bg-green-900/20 border-green-500 text-green-700 dark:text-green-400 scale-95'
+                  : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+              )}
+            >
+              <MessageSquare className="w-6 h-6" />
+              <span className="text-xs uppercase">WhatsApp</span>
+            </button>
+            <button
+              onClick={() => setShareMethod('sms')}
+              className={clsx(
+                'p-4 rounded-xl border-2 font-rajdhani font-bold transition-all flex flex-col items-center gap-2',
+                shareMethod === 'sms'
+                  ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-500 text-blue-700 dark:text-blue-400 scale-95'
+                  : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+              )}
+            >
+              <Phone className="w-6 h-6" />
+              <span className="text-xs uppercase">SMS</span>
+            </button>
+            <button
+              onClick={() => setShareMethod('copy')}
+              className={clsx(
+                'p-4 rounded-xl border-2 font-rajdhani font-bold transition-all flex flex-col items-center gap-2',
+                shareMethod === 'copy'
+                  ? 'bg-purple-50 dark:bg-purple-900/20 border-purple-500 text-purple-700 dark:text-purple-400 scale-95'
+                  : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400'
+              )}
+            >
+              <Copy className="w-6 h-6" />
+              <span className="text-xs uppercase">Copy</span>
+            </button>
+          </div>
+        </motion.div>
+
+        {/* Update Location Button */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.4 }}
+          className="mb-8"
+        >
+          <button
+            onClick={handleUpdateLocation}
+            disabled={sharing || isSharing}
+            className={clsx(
+              'w-full py-4 rounded-xl font-rajdhani font-bold uppercase tracking-wide',
+              'bg-slate-100 dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600',
+              'text-slate-700 dark:text-slate-300',
+              'hover:border-blue-500 dark:hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400',
+              'transition-all active:scale-95',
+              'flex items-center justify-center gap-3',
+              'disabled:opacity-50 disabled:cursor-not-allowed'
+            )}
+          >
+            <RefreshCw className="w-5 h-5" />
+            Update & Re-Share Location
+          </button>
+        </motion.div>
+
+        {/* Privacy Note */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.5 }}
+          className="p-5 bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 rounded-2xl"
+        >
+          <div className="flex gap-3">
+            <Shield className="w-6 h-6 text-blue-500 shrink-0 mt-1" />
+            <div>
+              <h3 className="font-rajdhani font-bold text-slate-800 dark:text-slate-200 mb-2 uppercase tracking-wide">
+                Privacy & Safety
+              </h3>
+              <ul className="space-y-2 text-sm font-rajdhani text-slate-600 dark:text-slate-400">
+                <li className="flex gap-2">
+                  <span>•</span>
+                  <span>Your location is shared only with selected contacts</span>
+                </li>
+                <li className="flex gap-2">
+                  <span>•</span>
+                  <span>No location data is stored or tracked by this app</span>
+                </li>
+                <li className="flex gap-2">
+                  <span>•</span>
+                  <span>Location permission is requested only when needed</span>
+                </li>
+                <li className="flex gap-2">
+                  <span>•</span>
+                  <span>You have full control over when and how to share</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Error Display */}
+        {error && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mt-6 p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-xl"
+          >
+            <div className="flex gap-3">
+              <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400 shrink-0" />
+              <p className="font-rajdhani text-red-700 dark:text-red-300">
+                {error}
+              </p>
+            </div>
+          </motion.div>
+        )}
+
+        {/* Emergency Instructions */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.6 }}
+          className="mt-8 p-6 bg-amber-50 dark:bg-amber-900/10 border-l-4 border-amber-500 rounded-r-xl"
+        >
+          <div className="flex gap-3">
+            <Info className="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0" />
+            <div>
+              <h4 className="font-orbitron font-bold text-amber-900 dark:text-amber-300 mb-2 uppercase tracking-wide">
+                Important
+              </h4>
+              <p className="font-rajdhani text-amber-800 dark:text-amber-200 leading-relaxed">
+                For immediate life-threatening emergencies, always call your local emergency number (108 in India) first. 
+                This location sharing feature is meant to supplement emergency calls, not replace them.
+              </p>
+            </div>
+          </div>
+        </motion.div>
+      </main>
+    </div>
+  );
+}

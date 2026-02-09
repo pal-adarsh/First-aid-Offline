@@ -24,7 +24,7 @@ import {
   Settings as SettingsIcon,
   Sparkles,
 } from "lucide-react";
-import { Button, Card, LanguageSelector, OfflineIndicator, Modal, Navbar, ScrollToTop } from "@/components/ui";
+import { Button, Card, LanguageSelector, OfflineIndicator, Modal, Navbar } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
 import { storageService } from "@/lib/storage";
 import { ttsService } from "@/lib/tts";
@@ -412,7 +412,10 @@ export default function SettingsPage() {
             <Button
               variant="ghost"
               className="w-full justify-start"
-              onClick={() => window.open("/manifest.json", "_blank")}
+              onClick={() => {
+                const win = window.open("/manifest.json", "_blank", "noopener,noreferrer");
+                if (!win) alert('Popup blocked. Please allow popups.');
+              }}
             >
               <Shield className="w-5 h-5" />
               Privacy Policy
@@ -480,8 +483,6 @@ export default function SettingsPage() {
           </div>
         </div>
       </Modal>
-      {/* Scroll to Top */}
-      <ScrollToTop />
     </div>
   );
 }

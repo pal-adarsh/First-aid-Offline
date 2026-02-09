@@ -9,6 +9,7 @@
  * 
  * All data is stored locally - no server communication.
  * This ensures 100% offline functionality.
+ * Includes input sanitization for security.
  */
 
 import {
@@ -16,6 +17,7 @@ import {
   AppSettings,
   SupportedLanguage,
 } from '@/types';
+import { sanitizeContactInput, sanitizeStorageKey } from './sanitize';
 
 // Storage keys
 const STORAGE_KEYS = {
@@ -141,8 +143,17 @@ export function getContacts(): EmergencyContact[] {
  * Save a new emergency contact
  */
 export function saveContact(contact: Omit<EmergencyContact, 'id' | 'createdAt' | 'updatedAt'>): EmergencyContact {
+  // Sanitize inputs before saving
+  const sanitized = sanitizeContactInput({
+    name: contact.name,
+    phone: contact.phone,
+    email: contact.email,
+    relationship: contact.relationship,
+  });
+  
   const newContact: EmergencyContact = {
     ...contact,
+    ...sanitized,
     id: generateId(),
     createdAt: Date.now(),
     updatedAt: Date.now(),
@@ -168,10 +179,20 @@ export function saveContact(contact: Omit<EmergencyContact, 'id' | 'createdAt' |
  * Update an existing emergency contact
  */
 export function updateContact(id: string, updates: Partial<EmergencyContact>): EmergencyContact | null {
+  if (!isLocalStorageAvailable()) return null;
+  
   const contacts = getContacts();
   const index = contacts.findIndex(c => c.id === id);
   
   if (index === -1) return null;
+  
+  // Sanitize updated fields if they exist
+  const sanitized = sanitizeContactInput({
+    ...(updates.name && { name: updates.name }),
+    ...(updates.phone && { phone: updates.phone }),
+    ...(updates.email && { email: updates.email }),
+    ...(updates.relationship && { relationship: updates.relationship }),
+  });
   
   // If this is being marked as primary, unmark others
   if (updates.isPrimary) {
@@ -181,12 +202,11 @@ export function updateContact(id: string, updates: Partial<EmergencyContact>): E
   contacts[index] = {
     ...contacts[index],
     ...updates,
+    ...sanitized,
     updatedAt: Date.now(),
   };
   
-  if (isLocalStorageAvailable()) {
-    localStorage.setItem(STORAGE_KEYS.CONTACTS, JSON.stringify(contacts));
-  }
+  localStorage.setItem(STORAGE_KEYS.CONTACTS, JSON.stringify(contacts));
   
   return contacts[index];
 }

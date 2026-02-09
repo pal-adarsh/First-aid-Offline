@@ -17,9 +17,9 @@ interface TrustSectionProps {
 
 export function TrustSection({ t }: TrustSectionProps) {
   return (
-    <section className="py-24 bg-gradient-to-b from-slate-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative">
+    <section className="py-24 bg-linear-to-b from-slate-50 via-white to-slate-50 dark:from-slate-900 dark:via-slate-800 dark:to-slate-900 relative">
       {/* Decorative top border */}
-      <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-slate-300 dark:via-slate-700 to-transparent" />
+      <div className="absolute top-0 left-0 w-full h-1 bg-linear-to-r from-transparent via-slate-300 dark:via-slate-700 to-transparent" />
       
       <div className="relative w-full max-w-7xl mx-auto px-6">
         {/* Section header */}
@@ -79,7 +79,7 @@ export function TrustSection({ t }: TrustSectionProps) {
               <motion.div
                 whileHover={{ rotate: 360, scale: 1.1 }}
                 transition={{ duration: 0.6 }}
-                className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-100 to-blue-200 dark:from-blue-900 dark:to-blue-800 text-blue-600 dark:text-blue-400 mb-5 shadow-lg group-hover:shadow-2xl transition-shadow duration-300"
+                className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-linear-to-br from-blue-100 to-blue-200 dark:from-blue-900 dark:to-blue-800 text-blue-600 dark:text-blue-400 mb-5 shadow-lg group-hover:shadow-2xl transition-shadow duration-300"
               >
                 <item.icon className="w-8 h-8" />
               </motion.div>
@@ -99,16 +99,16 @@ export function TrustSection({ t }: TrustSectionProps) {
           whileInView={{ opacity: 1, scale: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.5, duration: 0.7, type: 'spring' }}
-          className="bg-gradient-to-br from-white to-amber-50/30 dark:from-slate-800 dark:to-amber-900/10 rounded-3xl p-10 shadow-2xl border border-amber-200/50 dark:border-amber-800/50 backdrop-blur-sm relative overflow-hidden"
+          className="bg-linear-to-br from-white to-amber-50/30 dark:from-slate-800 dark:to-amber-900/10 rounded-3xl p-10 shadow-2xl border border-amber-200/50 dark:border-amber-800/50 backdrop-blur-sm relative overflow-hidden"
         >
           {/* Decorative corner gradient */}
-          <div className="absolute top-0 right-0 w-40 h-40 bg-gradient-to-br from-amber-500/10 to-transparent rounded-full blur-3xl" />
+          <div className="absolute top-0 right-0 w-40 h-40 bg-linear-to-br from-amber-500/10 to-transparent rounded-full blur-3xl" />
           
           <div className="relative flex items-start gap-6">
             <motion.div
               animate={{ rotate: [0, 5, -5, 0] }}
               transition={{ duration: 3, repeat: Infinity }}
-              className="flex-shrink-0 w-16 h-16 rounded-2xl bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900 dark:to-amber-800 flex items-center justify-center shadow-lg"
+              className="shrink-0 w-16 h-16 rounded-2xl bg-linear-to-br from-amber-100 to-amber-200 dark:from-amber-900 dark:to-amber-800 flex items-center justify-center shadow-lg"
             >
               <AlertCircle className="w-8 h-8 text-amber-600 dark:text-amber-400" />
             </motion.div>

@@ -40,7 +40,7 @@ const navLinks: NavLink[] = [
   { href: '/emergency', label: 'Emergencies', icon: <AlertTriangle className="w-5 h-5" /> },
   { href: '/quiz', label: 'Quiz', icon: <BookOpen className="w-5 h-5" /> },
   { href: '/contacts', label: 'Contacts', icon: <Users className="w-5 h-5" /> },
-  { href: '#share-location', label: 'Share Location', icon: <MapPin className="w-5 h-5" /> },
+  { href: '/share-location', label: 'Share Location', icon: <MapPin className="w-5 h-5" /> },
   { href: '/settings', label: 'Settings', icon: <Settings className="w-5 h-5" /> },
 ];
 
@@ -107,46 +107,24 @@ export function Navbar() {
 
             {/* Desktop Navigation */}
             <div className="hidden md:flex items-center gap-1">
-              {navLinks.map((link) => {
-                const handleClick = (e: React.MouseEvent) => {
-                  if (link.href === '#share-location') {
-                    e.preventDefault();
-                    if (navigator.geolocation) {
-                      navigator.geolocation.getCurrentPosition(
-                        (position) => {
-                          const { latitude, longitude } = position.coords;
-                          const message = `Emergency! I need help. My location: https://www.google.com/maps?q=${latitude},${longitude}`;
-                          window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
-                        },
-                        (error) => {
-                          alert('Unable to get location. Please enable location services.');
-                        }
-                      );
-                    } else {
-                      alert('Geolocation is not supported by your browser');
-                    }
-                  }
-                };
-
-                return (
-                  <Link key={link.href} href={link.href} onClick={handleClick}>
-                    <motion.span
-                      whileHover={{ scale: 1.05 }}
-                      whileTap={{ scale: 0.95 }}
-                      className={clsx(
-                        'flex items-center gap-2 px-4 py-2 rounded-lg',
-                        'transition-colors duration-200',
-                        isActive(link.href)
-                          ? 'bg-red-500/20 text-red-400'
-                          : 'text-white/70 hover:text-white hover:bg-white/10'
-                      )}
-                    >
-                      {link.icon}
-                      <span className="font-medium">{link.label}</span>
-                    </motion.span>
-                  </Link>
-                );
-              })}
+              {navLinks.map((link) => (
+                <Link key={link.href} href={link.href}>
+                  <motion.span
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={clsx(
+                      'flex items-center gap-2 px-4 py-2 rounded-lg',
+                      'transition-colors duration-200',
+                      isActive(link.href)
+                        ? 'bg-red-500/20 text-red-400'
+                        : 'text-white/70 hover:text-white hover:bg-white/10'
+                    )}
+                  >
+                    {link.icon}
+                    <span className="font-medium">{link.label}</span>
+                  </motion.span>
+                </Link>
+              ))}
 
               {/* Emergency Call Button */}
               <a
@@ -222,52 +200,29 @@ export function Navbar() {
 
                 {/* Navigation Links */}
                 <div className="flex-1 space-y-2">
-                  {navLinks.map((link, index) => {
-                    const handleClick = (e: React.MouseEvent) => {
-                      if (link.href === '#share-location') {
-                        e.preventDefault();
-                        setIsOpen(false);
-                        if (navigator.geolocation) {
-                          navigator.geolocation.getCurrentPosition(
-                            (position) => {
-                              const { latitude, longitude } = position.coords;
-                              const message = `Emergency! I need help. My location: https://www.google.com/maps?q=${latitude},${longitude}`;
-                              window.open(`https://wa.me/?text=${encodeURIComponent(message)}`, '_blank');
-                            },
-                            (error) => {
-                              alert('Unable to get location. Please enable location services.');
-                            }
-                          );
-                        } else {
-                          alert('Geolocation is not supported by your browser');
-                        }
-                      }
-                    };
-
-                    return (
-                      <motion.div
-                        key={link.href}
-                        initial={{ opacity: 0, x: 20 }}
-                        animate={{ opacity: 1, x: 0 }}
-                        transition={{ delay: index * 0.05 }}
-                      >
-                        <Link href={link.href} onClick={handleClick}>
-                          <span
-                            className={clsx(
-                              'flex items-center gap-3 px-4 py-3 rounded-xl',
-                              'transition-colors duration-200',
-                              isActive(link.href)
-                                ? 'bg-red-500/20 text-red-400 border border-red-500/30'
-                                : 'text-white/70 hover:text-white hover:bg-white/10'
-                            )}
-                          >
-                            {link.icon}
-                            <span className="font-medium text-lg">{link.label}</span>
-                          </span>
-                        </Link>
-                      </motion.div>
-                    );
-                  })}
+                  {navLinks.map((link, index) => (
+                    <motion.div
+                      key={link.href}
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      transition={{ delay: index * 0.05 }}
+                    >
+                      <Link href={link.href}>
+                        <span
+                          className={clsx(
+                            'flex items-center gap-3 px-4 py-3 rounded-xl',
+                            'transition-colors duration-200',
+                            isActive(link.href)
+                              ? 'bg-red-500/20 text-red-400 border border-red-500/30'
+                              : 'text-white/70 hover:text-white hover:bg-white/10'
+                          )}
+                        >
+                          {link.icon}
+                          <span className="font-medium text-lg">{link.label}</span>
+                        </span>
+                      </Link>
+                    </motion.div>
+                  ))}
                 </div>
 
                 {/* Footer */}

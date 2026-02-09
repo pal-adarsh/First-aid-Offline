@@ -22,9 +22,16 @@ import {
   TrustSection,
   Footer,
 } from "@/components/landing";
-import { DisclaimerModal, OfflineIndicator } from "@/components/ui";
+import { DisclaimerModal, OfflineIndicator, PWAUpdateNotification } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
 import { storageService } from "@/lib/storage";
+import { analytics } from "@/lib/analytics";
+import { 
+  generateWebAppSchema, 
+  generateMedicalWebPageSchema, 
+  generateOrganizationSchema,
+  generateFAQSchema 
+} from "@/lib/structured-data";
 import { SupportedLanguage, LanguageOption } from "@/types";
 
 // Language options for selector
@@ -49,6 +56,9 @@ export default function Home() {
       return () => clearTimeout(timer);
     }
     setIsLoaded(true);
+    
+    // Track page view
+    analytics.trackPageView('landing');
   }, []);
 
   // Handle disclaimer acceptance
@@ -61,10 +71,29 @@ export default function Home() {
   // Handle language change
   const handleLanguageChange = (lang: SupportedLanguage) => {
     setLanguage(lang);
+    analytics.trackFeatureUse('language_change', { language: lang });
   };
 
   return (
     <>
+      {/* Structured Data for SEO */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateWebAppSchema()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateMedicalWebPageSchema()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateOrganizationSchema()) }}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema()) }}
+      />
+
       {/* Offline indicator */}
       <AnimatePresence>
         {isOffline && (
@@ -113,6 +142,9 @@ export default function Home() {
         isOpen={showDisclaimer}
         onAccept={handleDisclaimerAccept}
       />
+      
+      {/* PWA Update Notification */}
+      <PWAUpdateNotification />
     </>
   );
 }
