@@ -30,13 +30,19 @@ export function InstallBanner() {
     const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
     setIsStandalone(isStandaloneMode);
 
+    // Check if user has already dismissed or seen the banner in this session
+    const hasSeenBanner = sessionStorage.getItem('hasSeenInstallBanner');
+
     // Listen for install prompt
     const handleBeforeInstallPrompt = (e: any) => {
       e.preventDefault();
       setDeferredPrompt(e);
-      // Show banner after a short delay
-      if (!isStandaloneMode) {
-        const timer = setTimeout(() => setIsVisible(true), 3000);
+      // Show banner after a short delay, but only if not seen in session
+      if (!isStandaloneMode && !hasSeenBanner) {
+        const timer = setTimeout(() => {
+          setIsVisible(true);
+          sessionStorage.setItem('hasSeenInstallBanner', 'true');
+        }, 3000);
         return () => clearTimeout(timer);
       }
     };
@@ -45,9 +51,12 @@ export function InstallBanner() {
 
     // For iOS and other browsers where prompt doesn't fire, 
     // we can still show a banner after some time if not installed
-    if (!isStandaloneMode && !deferredPrompt) {
+    if (!isStandaloneMode && !deferredPrompt && !hasSeenBanner) {
       const timer = setTimeout(() => {
-        if (!isStandaloneMode) setIsVisible(true);
+        if (!isStandaloneMode) {
+          setIsVisible(true);
+          sessionStorage.setItem('hasSeenInstallBanner', 'true');
+        }
       }, 5000);
       return () => clearTimeout(timer);
     }

@@ -28,6 +28,7 @@ import {
   BookOpen,
   MapPin,
   Download,
+  ShoppingBag
 } from 'lucide-react';
 
 interface NavLink {
@@ -41,6 +42,7 @@ const navLinks: NavLink[] = [
   { href: '/emergency', label: 'Emergencies', icon: <AlertTriangle className="w-5 h-5" /> },
   { href: '/learn', label: 'Learn', icon: <BookOpen className="w-5 h-5" /> },
   { href: '/quiz', label: 'Quiz', icon: <HelpCircle className="w-5 h-5" /> },
+  { href: '/kit', label: 'First Aid Kit', icon: <ShoppingBag className="w-5 h-5" /> },
   { href: '/contacts', label: 'Contacts', icon: <Users className="w-5 h-5" /> },
   { href: '/share-location', label: 'Share Location', icon: <MapPin className="w-5 h-5" /> },
   { href: '/settings', label: 'Settings', icon: <Settings className="w-5 h-5" /> },
@@ -129,7 +131,7 @@ export function Navbar() {
             : 'bg-slate-900/80 backdrop-blur-sm'
         )}
       >
-        <div className="max-w-7xl mx-auto px-4">
+        <div className="max-w-8xl mx-auto px-4">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link href="/home" className="flex items-center gap-2 group">

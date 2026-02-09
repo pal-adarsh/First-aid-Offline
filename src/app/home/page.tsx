@@ -34,6 +34,7 @@ import {
   Award,
   Download,
   Star,
+  ShoppingBag,
 } from 'lucide-react';
 import { Navbar, Button, OfflineIndicator } from '@/components/ui';
 import { useLanguage, useOffline } from '@/hooks';
@@ -52,7 +53,7 @@ const quickAccessCards: QuickAccessCard[] = [
   {
     href: '/emergency',
     title: 'Emergency Scenarios',
-    description: 'Step-by-step first aid guidance for 8 emergency types',
+    description: 'Step-by-step first aid guidance for 14 emergency types',
     icon: <AlertTriangle className="w-8 h-8" />,
     gradient: 'from-red-500 via-red-600 to-orange-600',
     priority: true,
@@ -73,6 +74,14 @@ const quickAccessCards: QuickAccessCard[] = [
     icon: <Brain className="w-8 h-8" />,
     gradient: 'from-purple-500 via-violet-600 to-fuchsia-600',
     badge: 'QUIZ',
+  },
+  {
+    href: '/kit',
+    title: 'First Aid Kit',
+    description: 'Essential medical supplies with Amazon purchase links',
+    icon: <ShoppingBag className="w-8 h-8" />,
+    gradient: 'from-amber-500 via-orange-600 to-yellow-600',
+    badge: 'SHOP',
   },
   {
     href: '/contacts',
@@ -119,7 +128,7 @@ const trustIndicators = [
 ];
 
 const stats = [
-  { label: 'Emergency Types', value: '8+', icon: <Activity className="w-5 h-5" /> },
+  { label: 'Emergency Types', value: '14+', icon: <Activity className="w-5 h-5" /> },
   { label: 'Minutes to Learn', value: '<5', icon: <Clock className="w-5 h-5" /> },
   { label: 'Offline Access', value: '100%', icon: <Download className="w-5 h-5" /> },
   { label: 'User Rating', value: '4.9', icon: <Star className="w-5 h-5" /> },

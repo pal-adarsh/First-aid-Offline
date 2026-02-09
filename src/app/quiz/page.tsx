@@ -30,7 +30,7 @@ import {
   Zap,
   Target,
 } from 'lucide-react';
-import { Navbar, Button, OfflineIndicator } from '@/components/ui';
+import { Navbar, Button, OfflineIndicator, QuizScenarioCard, QuizFullStartCard } from '@/components/ui';
 import { useLanguage, useOffline } from '@/hooks';
 
 interface QuizQuestion {
@@ -711,134 +711,122 @@ export default function QuizPage() {
           {gameState === 'start' && (
             <motion.div
               key="start"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="text-center"
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="max-w-5xl mx-auto"
             >
-              <motion.div
-                initial={{ scale: 0, rotate: -180 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.2 }}
-                className="inline-block mb-8"
-              >
-                <div className="w-28 h-28 bg-linear-to-br from-blue-500 via-indigo-600 to-purple-600 rounded-3xl flex items-center justify-center mx-auto shadow-2xl">
-                  <motion.div
-                    animate={{
-                      rotate: [0, 10, -10, 0],
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      ease: "easeInOut",
-                    }}
-                  >
-                    <Brain className="w-14 h-14 text-white" />
-                  </motion.div>
-                </div>
-              </motion.div>
-
-              <h1
-                className="text-4xl md:text-5xl font-bold text-white mb-4"
-                style={{ fontFamily: 'var(--font-orbitron)' }}
-              >
-                <motion.span
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.3 }}
-                  className="inline-block"
+              {/* Header Section */}
+              <div className="text-center mb-12">
+                <motion.div
+                  initial={{ scale: 0, rotate: -180 }}
+                  animate={{ scale: 1, rotate: 0 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.2 }}
+                  className="relative inline-block mb-10"
                 >
-                  First Aid
-                </motion.span>
-                {' '}
-                <motion.span
-                  initial={{ opacity: 0, x: 20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: 0.4 }}
-                  className="inline-block bg-linear-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent"
-                >
-                  Quiz
-                </motion.span>
-              </h1>
-
-              <p className="text-white/70 mb-8 max-w-md mx-auto">
-                Test your first-aid knowledge with questions based on real emergency scenarios.
-                Learn life-saving skills while you play!
-              </p>
-
-              {/* Scenario Selection Cards */}
-              <div className="mb-8">
-                <h3 className="text-white font-bold text-lg mb-4 font-rajdhani uppercase tracking-wide">
-                  Choose a Topic or Take Full Quiz
-                </h3>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-6">
-                  {scenarios.map((scenario, index) => (
-                    <motion.button
-                      key={scenario.name}
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      transition={{ delay: 0.5 + index * 0.05 }}
-                      whileHover={{ scale: 1.05, y: -5 }}
-                      whileTap={{ scale: 0.95 }}
-                      onClick={() => startQuiz(scenario.name)}
-                      className="p-4 bg-white/10 hover:bg-white/20 border-2 border-white/20 hover:border-white/40 rounded-2xl transition-all backdrop-blur-sm"
+                  <div className="absolute inset-0 bg-blue-500 rounded-4xl blur-2xl opacity-20 animate-pulse" />
+                  <div className="relative w-32 h-32 bg-linear-to-br from-blue-600 via-indigo-600 to-purple-700 rounded-4xl flex items-center justify-center mx-auto shadow-2xl border-2 border-white/20">
+                    <motion.div
+                      animate={{
+                        rotate: [0, 10, -10, 0],
+                        scale: [1, 1.1, 0.9, 1],
+                      }}
+                      transition={{
+                        duration: 5,
+                        repeat: Infinity,
+                        ease: "easeInOut",
+                      }}
                     >
-                      <span className="text-4xl mb-2 block">{scenario.icon}</span>
-                      <span className="text-white font-semibold text-sm block mb-1 font-rajdhani">
-                        {scenario.name}
-                      </span>
-                      <span className="text-white/50 text-xs">
-                        {scenario.count} questions
-                      </span>
-                    </motion.button>
+                      <Brain className="w-16 h-16 text-white" />
+                    </motion.div>
+                  </div>
+                </motion.div>
+
+                <h1
+                  className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight"
+                  style={{ fontFamily: 'var(--font-orbitron)' }}
+                >
+                  <motion.span
+                    initial={{ opacity: 0, x: -30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.3 }}
+                    className="inline-block"
+                  >
+                    KNOWLEDGE
+                  </motion.span>
+                  {' '}
+                  <motion.span
+                    initial={{ opacity: 0, x: 30 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: 0.4 }}
+                    className="inline-block bg-linear-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent"
+                  >
+                    FORGE
+                  </motion.span>
+                </h1>
+
+                <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto font-rajdhani leading-relaxed">
+                  Sharpen your life-saving instincts. Practice emergency response with 
+                  scenario-based challenges designed to prepare you for the unexpected.
+                </p>
+
+                {/* Hero Feature Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16 px-4">
+                  {[
+                    { icon: '🎯', label: '15 SCENARIOS', sub: 'Focused Training', color: 'border-blue-500/30' },
+                    { icon: '⚡', label: 'TEN STRETCH', sub: 'Rapid Rounds', color: 'border-purple-500/30' },
+                    { icon: '📜', label: 'EXPLANATIONS', sub: 'Evidence Based', color: 'border-indigo-500/30' },
+                  ].map((item, index) => (
+                    <motion.div
+                      key={item.label}
+                      initial={{ opacity: 0, y: 20 }}
+                      animate={{ opacity: 1, y: 0 }}
+                      transition={{ delay: 0.6 + index * 0.1 }}
+                      className={`p-6 bg-white/5 backdrop-blur-md rounded-3xl border-2 ${item.color} flex flex-col items-center text-center`}
+                    >
+                      <span className="text-3xl mb-3">{item.icon}</span>
+                      <span className="text-white font-bold font-orbitron text-sm tracking-wider">{item.label}</span>
+                      <span className="text-slate-400 text-xs font-rajdhani uppercase tracking-widest mt-1">{item.sub}</span>
+                    </motion.div>
                   ))}
                 </div>
-
-                {/* All Topics Button */}
-                <motion.div
-                  initial={{ opacity: 0, y: 20 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ delay: 0.8 }}
-                >
-                  <Button
-                    variant="primary"
-                    size="lg"
-                    onClick={() => startQuiz()}
-                    className="bg-linear-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
-                  >
-                    <Sparkles className="w-5 h-5" />
-                    Start Full Quiz (Mix Questions)
-                    <Zap className="w-5 h-5" />
-                  </Button>
-                </motion.div>
               </div>
 
-              {/* Features */}
-              <div className="grid grid-cols-3 gap-4 mb-6">
-                {[
-                  { icon: '❓', label: '10 Questions', color: 'from-blue-500 to-cyan-600' },
-                  { icon: '📚', label: '8 Categories', color: 'from-purple-500 to-pink-600' },
-                  { icon: '💡', label: 'Explanations', color: 'from-amber-500 to-orange-600' },
-                ].map((item, index) => (
-                  <motion.div
-                    key={item.label}
-                    initial={{ opacity: 0, scale: 0.8 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.9 + index * 0.1 }}
-                    whileHover={{ scale: 1.05, y: -5 }}
-                    className={`p-4 bg-linear-to-br ${item.color} rounded-2xl shadow-lg`}
-                  >
-                    <span className="text-3xl mb-2 block">{item.icon}</span>
-                    <span className="text-white font-semibold text-sm">{item.label}</span>
-                  </motion.div>
-                ))}
+              {/* Main Selection Area */}
+              <div className="space-y-12">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-white/10 mx-4">
+                  <div>
+                    <h2 className="text-3xl font-bold text-white font-orbitron">THE CHALLENGES</h2>
+                    <p className="text-slate-400 font-rajdhani">Select a specific field of expertise</p>
+                  </div>
+                  <div className="flex items-center gap-2 text-blue-400 font-rajdhani text-sm uppercase tracking-widest font-bold">
+                    <Sparkles className="w-4 h-4" />
+                    <span>15 Expert Level Scenarios</span>
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 p-4">
+                  {/* Mastery Challenge Card - Spans Multiple Columns on Desktop */}
+                  <QuizFullStartCard onClick={() => startQuiz()} />
+                  
+                  {/* Topic specific cards */}
+                  {scenarios.map((scenario, index) => (
+                    <QuizScenarioCard
+                      key={scenario.name}
+                      name={scenario.name}
+                      icon={scenario.icon}
+                      count={scenario.count}
+                      index={index}
+                      onClick={() => startQuiz(scenario.name)}
+                    />
+                  ))}
+                </div>
               </div>
 
-              <div className="mt-6">
-                <Link href="/home">
-                  <span className="text-white/50 hover:text-white/70 transition-colors inline-flex items-center gap-1">
-                    <Home className="w-4 h-4" /> Back to Home
-                  </span>
+              <div className="mt-20 text-center pb-12">
+                <Link href="/home" className="inline-flex items-center gap-2 px-8 py-4 bg-white/5 hover:bg-white/10 rounded-2xl text-slate-400 hover:text-white transition-all border border-white/10 group">
+                  <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
+                  <span className="font-rajdhani font-bold uppercase tracking-widest">Return to Operational Hub</span>
                 </Link>
               </div>
             </motion.div>

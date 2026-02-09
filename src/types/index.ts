@@ -22,7 +22,13 @@ export type EmergencyCategory =
   | 'bleeding'
   | 'fainting'
   | 'fatigue'
-  | 'dehydration';
+  | 'dehydration'
+  | 'heart-attack'
+  | 'choking'
+  | 'electric-shock'
+  | 'drowning'
+  | 'stroke'
+  | 'seizures';
 
 /**
  * Multilingual text
@@ -72,6 +78,20 @@ export interface KitItem {
   essential?: boolean;
   alternatives?: string[];
   alternative?: string;
+}
+
+/**
+ * Product structure for the First Aid Kit page
+ */
+export interface KitProduct {
+  id: string;
+  name: string;
+  description: string;
+  category: 'Essentials' | 'Tools' | 'Trauma' | 'Diagnostic' | 'Sanitation';
+  image: string;
+  amazonUrl: string;
+  isEssential: boolean;
+  tags: string[];
 }
 
 /**
