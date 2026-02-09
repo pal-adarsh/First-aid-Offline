@@ -10,7 +10,7 @@
 import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { clsx } from 'clsx';
-import { User, Phone, Heart, Star } from 'lucide-react';
+import { User, Phone, Heart, Star, Mail } from 'lucide-react';
 import { ContactFormData, ValidationError } from '@/types';
 import { Button } from './Button';
 
@@ -40,6 +40,7 @@ export function ContactForm({
     initialData || {
       name: '',
       phone: '',
+      email: '',
       relationship: 'Family',
       isPrimary: false,
     }
@@ -133,7 +134,30 @@ export function ContactForm({
           <p className="mt-1 text-sm text-red-500">{getError('phone')}</p>
         )}
       </div>
-      
+      {/* Email Field (Optional) */}
+      <div>
+        <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">
+          Email Address (Optional)
+        </label>
+        <div className="relative">
+          <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400" />
+          <input
+            type="email"
+            value={formData.email}
+            onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+            placeholder="email@example.com"
+            className={clsx(
+              'w-full pl-12 pr-4 py-3 rounded-xl',
+              'bg-slate-100 dark:bg-slate-800',
+              'text-slate-900 dark:text-white',
+              'placeholder-slate-400',
+              'border-2 transition-colors duration-200',
+              'focus:outline-none focus:ring-0',
+              'border-transparent focus:border-blue-500'
+            )}
+          />
+        </div>
+      </div>      
       {/* Relationship Field */}
       <div>
         <label className="block text-sm font-semibold text-slate-700 dark:text-slate-300 mb-2">

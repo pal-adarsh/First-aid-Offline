@@ -130,6 +130,7 @@ export interface EmergencyContact {
   id: string;
   name: string;
   phone: string;
+  email?: string;
   relationship: string;
   isPrimary: boolean;
   createdAt: number;
@@ -434,6 +435,7 @@ export type CardVariant = 'default' | 'emergency' | 'do' | 'dont' | 'glass';
 export interface ContactFormData {
   name: string;
   phone: string;
+  email?: string;
   relationship: string;
   isPrimary: boolean;
 }

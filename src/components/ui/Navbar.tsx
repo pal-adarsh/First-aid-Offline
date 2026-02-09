@@ -27,6 +27,7 @@ import {
   Users,
   BookOpen,
   MapPin,
+  Download,
 } from 'lucide-react';
 
 interface NavLink {
@@ -38,7 +39,8 @@ interface NavLink {
 const navLinks: NavLink[] = [
   { href: '/home', label: 'Home', icon: <Home className="w-5 h-5" /> },
   { href: '/emergency', label: 'Emergencies', icon: <AlertTriangle className="w-5 h-5" /> },
-  { href: '/quiz', label: 'Quiz', icon: <BookOpen className="w-5 h-5" /> },
+  { href: '/learn', label: 'Learn', icon: <BookOpen className="w-5 h-5" /> },
+  { href: '/quiz', label: 'Quiz', icon: <HelpCircle className="w-5 h-5" /> },
   { href: '/contacts', label: 'Contacts', icon: <Users className="w-5 h-5" /> },
   { href: '/share-location', label: 'Share Location', icon: <MapPin className="w-5 h-5" /> },
   { href: '/settings', label: 'Settings', icon: <Settings className="w-5 h-5" /> },
@@ -48,6 +50,8 @@ export function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
+  const [showInstall, setShowInstall] = useState(false);
 
   // Handle scroll effect
   useEffect(() => {
@@ -58,6 +62,44 @@ export function Navbar() {
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
+
+  // PWA Install logic
+  useEffect(() => {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
+    
+    const handleBeforeInstallPrompt = (e: any) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+      if (!isStandalone) setShowInstall(true);
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+
+    // If it's iOS, we can show install button even without the event 
+    // because we can show instructions manually
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream;
+    if (isIOS && !isStandalone) {
+      setShowInstall(true);
+    }
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    };
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        setDeferredPrompt(null);
+        setShowInstall(false);
+      }
+    } else {
+      // Fallback for iOS or if prompt is missing
+      alert("To install: Tap your browser's share or menu button and select 'Add to Home Screen' or 'Install App'.");
+    }
+  };
 
   // Close menu when route changes
   useEffect(() => {
@@ -125,6 +167,19 @@ export function Navbar() {
                   </motion.span>
                 </Link>
               ))}
+
+              {/* Install Button (Desktop) */}
+              {showInstall && (
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={handleInstallClick}
+                  className="flex items-center gap-2 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg transition-colors font-bold shadow-lg"
+                >
+                  <Download className="w-4 h-4" />
+                  Install App
+                </motion.button>
+              )}
 
               {/* Emergency Call Button */}
               <a
@@ -200,6 +255,19 @@ export function Navbar() {
 
                 {/* Navigation Links */}
                 <div className="flex-1 space-y-2">
+                  {/* Install Button (Mobile) */}
+                  {showInstall && (
+                    <motion.button
+                      initial={{ opacity: 0, x: 20 }}
+                      animate={{ opacity: 1, x: 0 }}
+                      onClick={handleInstallClick}
+                      className="w-full flex items-center gap-3 px-4 py-3 bg-green-500/20 text-green-400 border border-green-500/30 rounded-xl mb-4"
+                    >
+                      <Download className="w-6 h-6" />
+                      <span className="font-bold text-lg">Install App</span>
+                    </motion.button>
+                  )}
+
                   {navLinks.map((link, index) => (
                     <motion.div
                       key={link.href}

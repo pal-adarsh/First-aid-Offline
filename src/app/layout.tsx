@@ -5,7 +5,8 @@ import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { 
   Navbar, 
   PWAUpdateNotification,
-  EmergencyAssistance
+  EmergencyAssistance,
+  InstallBanner
 } from "@/components/ui";
 
 /**
@@ -133,9 +134,10 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
-        <link rel="apple-touch-icon" sizes="180x180" href="/icons/apple-touch-icon.png" />
-        <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32x32.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/icons/favicon-16x16.png" />
+        <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192.png" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-192.png" />
+        <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-192.png" />
+        <link rel="shortcut icon" href="/icons/icon.png" />
         <link rel="canonical" href="https://first-aid-help.app" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -157,8 +159,9 @@ export default function RootLayout({
       >
         <ErrorBoundary>
           {children}
-          <EmergencyAssistance />
         </ErrorBoundary>
+        <EmergencyAssistance />
+        <InstallBanner />
       </body>
     </html>
   );

@@ -580,6 +580,7 @@ export default function QuizPage() {
   const [mounted, setMounted] = useState(false);
 
   const [gameState, setGameState] = useState<'start' | 'playing' | 'result'>('start');
+  const [selectedScenario, setSelectedScenario] = useState<string | null>(null);
   const [questions, setQuestions] = useState<QuizQuestion[]>([]);
   const [currentQuestionIndex, setCurrentQuestionIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -591,10 +592,25 @@ export default function QuizPage() {
     setMounted(true);
   }, []);
 
+  // Get unique scenarios
+  const scenarios = Array.from(new Set(allQuestions.map(q => q.category))).map(category => {
+    const question = allQuestions.find(q => q.category === category)!;
+    return {
+      name: category,
+      icon: question.categoryIcon,
+      count: allQuestions.filter(q => q.category === category).length,
+    };
+  });
+
   // Initialize questions
-  const startQuiz = () => {
-    const shuffled = shuffleArray(allQuestions).slice(0, 10);
+  const startQuiz = (scenario?: string) => {
+    let questionsToUse = scenario 
+      ? allQuestions.filter(q => q.category === scenario)
+      : allQuestions;
+    
+    const shuffled = shuffleArray(questionsToUse).slice(0, 10);
     setQuestions(shuffled);
+    setSelectedScenario(scenario || null);
     setCurrentQuestionIndex(0);
     setSelectedAnswer(null);
     setShowExplanation(false);
@@ -689,7 +705,7 @@ export default function QuizPage() {
       <Navbar />
 
       {/* Main Content */}
-      <main className="relative max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <AnimatePresence mode="wait">
           {/* Start Screen */}
           {gameState === 'start' && (
@@ -750,8 +766,55 @@ export default function QuizPage() {
                 Learn life-saving skills while you play!
               </p>
 
+              {/* Scenario Selection Cards */}
+              <div className="mb-8">
+                <h3 className="text-white font-bold text-lg mb-4 font-rajdhani uppercase tracking-wide">
+                  Choose a Topic or Take Full Quiz
+                </h3>
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 mb-6">
+                  {scenarios.map((scenario, index) => (
+                    <motion.button
+                      key={scenario.name}
+                      initial={{ opacity: 0, scale: 0.8 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      transition={{ delay: 0.5 + index * 0.05 }}
+                      whileHover={{ scale: 1.05, y: -5 }}
+                      whileTap={{ scale: 0.95 }}
+                      onClick={() => startQuiz(scenario.name)}
+                      className="p-4 bg-white/10 hover:bg-white/20 border-2 border-white/20 hover:border-white/40 rounded-2xl transition-all backdrop-blur-sm"
+                    >
+                      <span className="text-4xl mb-2 block">{scenario.icon}</span>
+                      <span className="text-white font-semibold text-sm block mb-1 font-rajdhani">
+                        {scenario.name}
+                      </span>
+                      <span className="text-white/50 text-xs">
+                        {scenario.count} questions
+                      </span>
+                    </motion.button>
+                  ))}
+                </div>
+
+                {/* All Topics Button */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.8 }}
+                >
+                  <Button
+                    variant="primary"
+                    size="lg"
+                    onClick={() => startQuiz()}
+                    className="bg-linear-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
+                  >
+                    <Sparkles className="w-5 h-5" />
+                    Start Full Quiz (Mix Questions)
+                    <Zap className="w-5 h-5" />
+                  </Button>
+                </motion.div>
+              </div>
+
               {/* Features */}
-              <div className="grid grid-cols-3 gap-4 mb-8">
+              <div className="grid grid-cols-3 gap-4 mb-6">
                 {[
                   { icon: '❓', label: '10 Questions', color: 'from-blue-500 to-cyan-600' },
                   { icon: '📚', label: '8 Categories', color: 'from-purple-500 to-pink-600' },
@@ -761,7 +824,7 @@ export default function QuizPage() {
                     key={item.label}
                     initial={{ opacity: 0, scale: 0.8 }}
                     animate={{ opacity: 1, scale: 1 }}
-                    transition={{ delay: 0.5 + index * 0.1 }}
+                    transition={{ delay: 0.9 + index * 0.1 }}
                     whileHover={{ scale: 1.05, y: -5 }}
                     className={`p-4 bg-linear-to-br ${item.color} rounded-2xl shadow-lg`}
                   >
@@ -770,23 +833,6 @@ export default function QuizPage() {
                   </motion.div>
                 ))}
               </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.8 }}
-              >
-                <Button
-                  variant="primary"
-                  size="lg"
-                  onClick={startQuiz}
-                  className="bg-linear-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700"
-                >
-                  <Sparkles className="w-5 h-5" />
-                  Start Quiz
-                  <Zap className="w-5 h-5" />
-                </Button>
-              </motion.div>
 
               <div className="mt-6">
                 <Link href="/home">
@@ -1141,7 +1187,7 @@ export default function QuizPage() {
                     variant="primary"
                     size="lg"
                     fullWidth
-                    onClick={startQuiz}
+                    onClick={() => startQuiz()}
                     leftIcon={<RefreshCw className="w-5 h-5" />}
                     className="bg-linear-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 shadow-lg"
                   >

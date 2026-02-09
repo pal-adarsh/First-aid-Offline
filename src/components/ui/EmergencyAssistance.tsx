@@ -1,16 +1,3 @@
-/**
- * Emergency Assistance Component
- * 
- * Provides a floating emergency button that opens a panel with critical 
- * emergency numbers and instructions.
- * 
- * Design Philosophy:
- * - High visibility for panic situations (pulsing red button)
- * - Calm, structured information in the panel
- * - Offline-first (tel: links work without data)
- * - Accessible touch targets
- */
-
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -28,7 +15,9 @@ import {
   Zap,
   MapPin,
   Copy,
-  Check
+  Check,
+  ChevronRight,
+  Siren
 } from 'lucide-react';
 import { Modal } from './Modal';
 import { clsx } from 'clsx';
@@ -43,50 +32,58 @@ interface ServiceProps {
 }
 
 const typeStyles: Record<string, string> = {
-  medical: 'border-red-100 dark:border-red-900/40 bg-red-50/50 dark:bg-red-950/20 text-red-600 dark:text-red-400',
-  police: 'border-blue-100 dark:border-blue-900/40 bg-blue-50/50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400',
-  fire: 'border-orange-100 dark:border-orange-900/40 bg-orange-50/50 dark:bg-orange-950/20 text-orange-600 dark:text-orange-400',
-  'mental-health': 'border-purple-100 dark:border-purple-900/40 bg-purple-50/50 dark:bg-purple-950/20 text-purple-600 dark:text-purple-400',
-  danger: 'border-amber-100 dark:border-amber-900/40 bg-amber-50/50 dark:bg-amber-950/20 text-amber-600 dark:text-amber-400',
+  medical: 'from-red-50 to-white dark:from-red-950/30 dark:to-slate-800 border-red-100 dark:border-red-900/50 text-red-700 dark:text-red-400',
+  police: 'from-blue-50 to-white dark:from-blue-950/30 dark:to-slate-800 border-blue-100 dark:border-blue-900/50 text-blue-700 dark:text-blue-400',
+  fire: 'from-orange-50 to-white dark:from-orange-950/30 dark:to-slate-800 border-orange-100 dark:border-orange-900/50 text-orange-700 dark:text-orange-400',
+  'mental-health': 'from-purple-50 to-white dark:from-purple-950/30 dark:to-slate-800 border-purple-100 dark:border-purple-900/50 text-purple-700 dark:text-purple-400',
+  danger: 'from-amber-50 to-white dark:from-amber-950/30 dark:to-slate-800 border-amber-100 dark:border-amber-900/50 text-amber-700 dark:text-amber-400',
+};
+
+const iconStyles: Record<string, string> = {
+  medical: 'bg-red-100 text-red-600 dark:bg-red-900/50 dark:text-red-300',
+  police: 'bg-blue-100 text-blue-600 dark:bg-blue-900/50 dark:text-blue-300',
+  fire: 'bg-orange-100 text-orange-600 dark:bg-orange-900/50 dark:text-orange-300',
+  'mental-health': 'bg-purple-100 text-purple-600 dark:bg-purple-900/50 dark:text-purple-300',
+  danger: 'bg-amber-100 text-amber-600 dark:bg-amber-900/50 dark:text-amber-300',
 };
 
 const EmergencyService = ({ name, number, icon: Icon, className, type = 'medical' }: ServiceProps) => (
   <motion.div 
     variants={{
-      hidden: { opacity: 0, y: 20 },
-      visible: { opacity: 1, y: 0 }
+      hidden: { opacity: 0, y: 10, scale: 0.98 },
+      visible: { opacity: 1, y: 0, scale: 1 }
     }}
-    whileHover={{ scale: 1.02 }}
+    whileHover={{ scale: 1.02, transition: { duration: 0.2 } }}
     whileTap={{ scale: 0.98 }}
     className={clsx(
-      "flex flex-col sm:flex-row items-center justify-between p-4 rounded-2xl border transition-all duration-300 shadow-sm",
+      "group relative flex items-center justify-between p-4 rounded-2xl border transition-all duration-300 shadow-sm hover:shadow-md bg-gradient-to-br",
       typeStyles[type] || typeStyles.medical,
       className
     )}
   >
-    <div className="flex items-center gap-4 mb-4 sm:mb-0 w-full sm:w-auto">
-      <div className="p-3 bg-white dark:bg-slate-800 rounded-xl shadow-sm shrink-0">
+    <div className="flex items-center gap-4">
+      <div className={clsx("p-3 rounded-xl shadow-inner", iconStyles[type] || iconStyles.medical)}>
         <Icon className="w-6 h-6" />
       </div>
-      <div className="flex-1 min-w-0">
-        <h4 className="font-rajdhani font-bold text-lg leading-tight uppercase tracking-wider truncate">
+      <div>
+        <h4 className="font-rajdhani font-bold text-sm uppercase tracking-wider opacity-70 mb-0.5">
           {name}
         </h4>
-        <p className="font-orbitron text-xl font-black tracking-tight">
+        <p className="font-orbitron text-2xl font-black tracking-tight leading-none">
           {number}
         </p>
       </div>
     </div>
+    
     <a
       href={`tel:${number.replace(/\D/g, '')}`}
       className={clsx(
-        "flex items-center justify-center gap-2 px-6 py-2.5 rounded-xl font-bold uppercase tracking-widest transition-all w-full sm:w-auto",
-        "bg-(--color-emergency) hover:bg-(--color-emergency-dark) text-white shadow-md active:scale-95",
-        "font-rajdhani"
+        "flex items-center justify-center w-12 h-12 rounded-full transition-all",
+        "bg-white dark:bg-slate-700 shadow-sm group-hover:bg-slate-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-slate-900",
       )}
+      aria-label={`Call ${name}`}
     >
-      <Phone className="w-4 h-4 fill-current" />
-      Call Now
+      <Phone className="w-5 h-5 fill-current" />
     </a>
   </motion.div>
 );
@@ -95,7 +92,7 @@ export function EmergencyAssistance() {
   const [isOpen, setIsOpen] = useState(false);
   const [copied, setCopied] = useState(false);
   const shouldReduceMotion = useReducedMotion();
-  const { location, getLocation, isSharing } = useLocation();
+  const { location, getLocation } = useLocation();
 
   useEffect(() => {
     if (isOpen) {
@@ -112,191 +109,177 @@ export function EmergencyAssistance() {
     }
   };
 
-  // Enhanced pulse animation for maximum visibility
-  const pulseVariants: Variants = {
-    pulse: {
-      scale: [1, 1.15, 1],
-      boxShadow: [
-        "0 0 0 0 rgba(239, 68, 68, 0.7)",
-        "0 0 0 20px rgba(239, 68, 68, 0)",
-        "0 0 0 0 rgba(239, 68, 68, 0)"
-      ],
-      transition: {
-        duration: 1.5,
-        repeat: Infinity,
-        ease: "easeInOut" as const
-      }
-    }
-  };
-
   const listVariants: Variants = {
     hidden: { opacity: 0 },
     visible: {
       opacity: 1,
-      transition: {
-        staggerChildren: 0.1
-      }
+      transition: { staggerChildren: 0.05, delayChildren: 0.1 }
     }
   };
 
   return (
     <>
-      {/* Floating Emergency Button - Enhanced Visibility */}
-      <motion.button
-        onClick={() => setIsOpen(true)}
-        initial={{ opacity: 0, y: 100, scale: 0.3 }}
-        animate={!shouldReduceMotion ? "pulse" : { opacity: 1, y: 0, scale: 1 }}
-        variants={pulseVariants}
-        whileHover={{ scale: 1.2 }}
-        whileTap={{ scale: 0.85 }}
-        className={clsx(
-          "fixed bottom-6 right-6 w-16 h-16 sm:w-20 sm:h-20 rounded-full",
-          "bg-red-600 hover:bg-red-700 active:bg-red-800 text-white shadow-2xl flex items-center justify-center",
-          "border-4 border-white dark:border-white/90",
-          "focus:outline-none focus:ring-4 focus:ring-red-400/70",
-          "transition-all duration-200 cursor-pointer",
-          "backdrop-blur-sm"
-        )}
-        style={{
-          zIndex: 9999,
-          willChange: 'transform',
-          backfaceVisibility: 'hidden',
-          WebkitBackfaceVisibility: 'hidden'
-        }}
-        aria-label="Emergency Assistance"
-        title="Emergency Assistance - Click for help"
-      >
-        <Ambulance className="w-8 h-8 sm:w-10 sm:h-10 drop-shadow-lg" />
-      </motion.button>
-
-      {/* Emergency Assistance Panel */}
-      <Modal 
-        isOpen={isOpen} 
-        onClose={() => setIsOpen(false)}
-        size="lg"
-      >
-        <div className="p-0 overflow-hidden bg-white dark:bg-slate-800">
-          {/* Header */}
-          <div className="bg-(--color-emergency) p-6 text-white flex justify-between items-center relative overflow-hidden">
+      {/* Floating Emergency Button - Radar Effect */}
+      <div className="fixed bottom-6 right-6 z-[9999]">
+        {/* Radar Rings */}
+        {!shouldReduceMotion && (
+          <>
             <motion.div 
-              initial={{ x: -100, opacity: 0 }}
-              animate={{ x: 0, opacity: 1 }}
-              className="flex items-center gap-4 relative z-10"
-            >
-              <Ambulance className="w-8 h-8" />
-              <h2 className="font-orbitron text-2xl font-black uppercase tracking-tighter">
-                Emergency Assistance
-              </h2>
-            </motion.div>
-            <button 
-              onClick={() => setIsOpen(false)}
-              className="p-2 hover:bg-white/20 rounded-full transition-colors relative z-10"
-              aria-label="Close"
-            >
-              <X className="w-6 h-6" />
-            </button>
-            <div className="absolute top-0 right-0 w-32 h-32 bg-white/5 rounded-full -mr-16 -mt-16 pointer-events-none" />
+              animate={{ scale: [1, 2], opacity: [0.5, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
+              className="absolute inset-0 bg-red-500 rounded-full"
+            />
+            <motion.div 
+              animate={{ scale: [1, 1.5], opacity: [0.5, 0] }}
+              transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut", delay: 0.5 }}
+              className="absolute inset-0 bg-red-500 rounded-full"
+            />
+          </>
+        )}
+        
+        <motion.button
+          onClick={() => setIsOpen(true)}
+          whileHover={{ scale: 1.1 }}
+          whileTap={{ scale: 0.9 }}
+          className={clsx(
+            "relative w-16 h-16 sm:w-20 sm:h-20 rounded-full",
+            "bg-gradient-to-br from-red-500 to-rose-700 text-white",
+            "shadow-xl shadow-red-900/40 flex items-center justify-center",
+            "border-4 border-white dark:border-slate-800 ring-2 ring-red-500/50",
+            "transition-all duration-200 cursor-pointer"
+          )}
+          aria-label="Emergency Assistance"
+        >
+          <Ambulance className="w-8 h-8 sm:w-9 sm:h-9 drop-shadow-md" />
+        </motion.button>
+      </div>
+
+      {/* Emergency Panel */}
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} size="xl">
+        <div className="bg-white dark:bg-slate-900 overflow-hidden flex flex-col max-h-[85vh]">
+          
+          {/* Header - Medical Dashboard Style */}
+          <div className="relative bg-slate-900 text-white p-6 shrink-0 overflow-hidden">
+            <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
+            <div className="absolute top-0 right-0 p-32 bg-red-600/20 blur-[60px] rounded-full pointer-events-none" />
+            
+            <div className="relative z-10 flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                 <div className="p-2 bg-red-600 rounded-lg">
+                    <Siren className="w-6 h-6 animate-pulse" />
+                 </div>
+                 <div>
+                    <h2 className="font-orbitron text-xl font-bold uppercase tracking-wider leading-none mb-1">
+                      Emergency Mode
+                    </h2>
+                    <p className="text-slate-400 text-xs font-rajdhani uppercase tracking-widest">
+                      System Active • {new Date().toLocaleTimeString()}
+                    </p>
+                 </div>
+              </div>
+              
+              <button 
+                onClick={() => setIsOpen(false)}
+                className="p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors backdrop-blur-sm"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
           </div>
 
-          <div className="p-6 max-h-[75vh] overflow-y-auto custom-scrollbar">
-            {/* Location Section */}
+          <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6">
+            
+            {/* Location Module */}
             {location && (
               <motion.div 
-                initial={{ opacity: 0, scale: 0.95 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="mb-6 p-4 bg-slate-100 dark:bg-slate-700/50 rounded-2xl border border-slate-200 dark:border-slate-600 flex items-center justify-between gap-4"
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 p-1"
               >
-                <div className="flex items-center gap-3">
-                  <div className="p-2 bg-blue-100 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 rounded-lg">
-                    <MapPin className="w-5 h-5" />
+                <div className="flex items-center justify-between p-4 bg-white dark:bg-slate-800 rounded-xl shadow-sm">
+                  <div className="flex items-center gap-4">
+                    <div className="relative">
+                      <div className="w-3 h-3 bg-green-500 rounded-full animate-ping absolute inset-0 opacity-75" />
+                      <div className="w-3 h-3 bg-green-500 rounded-full relative border-2 border-white dark:border-slate-800" />
+                    </div>
+                    <div>
+                      <h5 className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-1">
+                        Current Location
+                      </h5>
+                      <div className="font-mono text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 tabular-nums">
+                        {location.latitude.toFixed(6)}° N, {location.longitude.toFixed(6)}° E
+                      </div>
+                    </div>
                   </div>
-                  <div>
-                    <h5 className="font-rajdhani font-bold text-sm uppercase tracking-wide text-slate-500 dark:text-slate-400">
-                      Your Coordinates
-                    </h5>
-                    <p className="font-orbitron text-sm font-bold text-slate-700 dark:text-slate-200">
-                      {location.latitude.toFixed(6)}, {location.longitude.toFixed(6)}
-                    </p>
-                  </div>
+                  <button
+                    onClick={copyCoords}
+                    className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 dark:bg-slate-700 hover:bg-slate-200 dark:hover:bg-slate-600 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 transition-colors"
+                  >
+                    {copied ? <Check className="w-3.5 h-3.5 text-green-500" /> : <Copy className="w-3.5 h-3.5" />}
+                    {copied ? 'Copied' : 'Copy'}
+                  </button>
                 </div>
-                <button
-                  onClick={copyCoords}
-                  className="p-2.5 bg-white dark:bg-slate-600 rounded-xl shadow-sm hover:shadow-md transition-all active:scale-90"
-                  title="Copy location"
-                >
-                  {copied ? <Check className="w-5 h-5 text-green-500" /> : <Copy className="w-5 h-5 text-slate-500 dark:text-slate-300" />}
-                </button>
               </motion.div>
             )}
 
-            {/* Local Services Section */}
-            <motion.div 
-              variants={listVariants}
-              initial="hidden"
-              animate="visible"
-              className="grid grid-cols-1 gap-3 mb-8"
-            >
-              <EmergencyService 
-                name="Local Emergency" 
-                number="108" 
-                icon={ShieldAlert} 
-                type="medical"
-                className="ring-2 ring-red-500/20"
-              />
-              <EmergencyService name="Poison Control" number="1800116117" icon={Zap} type="medical" />
-              <EmergencyService name="Suicide Prevention" number="9152987821" icon={HeartPulse} type="mental-health" />
-              <EmergencyService name="Fire Department" number="101" icon={Flame} type="fire" />
-              <EmergencyService name="Police" number="100" icon={ShieldAlert} type="police" />
-              <EmergencyService name="Mental Health Crisis" number="080-4611-0007" icon={LifeBuoy} type="mental-health" />
-            </motion.div>
+            {/* Quick Dial Grid */}
+            <div>
+               <h3 className="flex items-center gap-2 text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">
+                 <Zap className="w-4 h-4 text-amber-500" />
+                 Quick Dial
+               </h3>
+               <motion.div 
+                 variants={listVariants}
+                 initial="hidden"
+                 animate="visible"
+                 className="grid grid-cols-1 md:grid-cols-2 gap-3"
+               >
+                 <EmergencyService name="Ambulance" number="108" icon={Ambulance} type="medical" className="md:col-span-2" />
+                 <EmergencyService name="Police" number="100" icon={ShieldAlert} type="police" />
+                 <EmergencyService name="Fire" number="101" icon={Flame} type="fire" />
+                 <EmergencyService name="Poison Control" number="1800-11-6117" icon={ShieldAlert} type="danger" />
+                 <EmergencyService name="Suicide Prevention" number="9152-987-821" icon={LifeBuoy} type="mental-health" />
+               </motion.div>
+            </div>
 
-            {/* Emergency Instructions Section */}
-            <motion.div 
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              viewport={{ once: true }}
-              className="bg-slate-50 dark:bg-slate-700/30 p-6 rounded-3xl border border-slate-200 dark:border-slate-700"
-            >
-              <div className="flex items-center gap-2 mb-4">
-                <Info className="w-5 h-5 text-blue-500" />
-                <h3 className="font-orbitron text-lg font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wide">
-                  Emergency Steps
-                </h3>
-              </div>
-              <ul className="space-y-4 font-rajdhani text-lg text-slate-700 dark:text-slate-300">
-                {[
-                  "Stay calm and assess the situation",
-                  "Call emergency services if needed",
-                  "Provide clear location info",
-                  "Describe the emergency clearly",
-                  "Follow dispatcher instructions",
-                  "Provide first aid if it's safe",
-                  "Stay on line until help arrives"
-                ].map((step, i) => (
-                  <li key={i} className="flex gap-4 items-start">
-                    <span className="shrink-0 w-7 h-7 bg-white dark:bg-slate-600 border border-slate-200 dark:border-slate-500 rounded-full flex items-center justify-center text-xs font-bold shadow-sm">
-                      {i + 1}
-                    </span>
-                    <span className="leading-tight pt-0.5">{step}</span>
-                  </li>
-                ))}
-              </ul>
-            </motion.div>
+            {/* Emergency Protocol - Stepper UI */}
+            <div className="pt-2">
+               <h3 className="flex items-center gap-2 text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">
+                 <Info className="w-4 h-4 text-blue-500" />
+                 Action Protocol
+               </h3>
+               
+               <div className="bg-slate-50 dark:bg-slate-800/30 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 relative overflow-hidden">
+                 <div className="absolute top-0 left-9 bottom-0 w-px bg-slate-200 dark:bg-slate-700" />
+                 
+                 <div className="space-y-6 relative z-10">
+                   {[
+                     "Stay calm. Assess safety.",
+                     "Call relevant emergency service.",
+                     "Share location coordinates above.",
+                     "Do not hang up until instructed."
+                   ].map((step, i) => (
+                     <div key={i} className="flex gap-4 items-center">
+                       <div className="w-7 h-7 rounded-full bg-white dark:bg-slate-700 border-2 border-slate-200 dark:border-slate-600 flex items-center justify-center shrink-0 text-xs font-bold text-slate-500 shadow-sm z-10">
+                         {i + 1}
+                       </div>
+                       <p className="font-rajdhani font-medium text-lg text-slate-700 dark:text-slate-300">
+                         {step}
+                       </p>
+                     </div>
+                   ))}
+                 </div>
+               </div>
+            </div>
 
-            {/* Highlighted Warning Note */}
-            <motion.div 
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="mt-8 p-6 bg-red-50 dark:bg-red-900/20 border-l-4 border-(--color-emergency) rounded-r-2xl"
-            >
-              <div className="flex gap-4 items-center">
-                <AlertCircle className="w-8 h-8 text-(--color-emergency) shrink-0" />
-                <p className="font-rajdhani text-lg font-bold text-red-900 dark:text-red-200 leading-tight">
-                  For immediate life-threatening emergencies, call your local emergency number.
-                </p>
-              </div>
-            </motion.div>
+            {/* Disclaimer */}
+            <div className="p-4 bg-red-50 dark:bg-red-950/20 rounded-xl border border-red-100 dark:border-red-900/30 flex gap-3">
+               <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+               <p className="text-xs text-red-800 dark:text-red-200 leading-relaxed">
+                 <span className="font-bold">Disclaimer:</span> This app is a tool. In life-threatening situations, prioritize calling local authorities immediately over using app features.
+               </p>
+            </div>
+          
           </div>
         </div>
       </Modal>

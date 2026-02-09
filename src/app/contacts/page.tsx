@@ -341,6 +341,11 @@ export default function ContactsPage() {
                             <p className="text-blue-200 font-medium text-base sm:text-sm">
                               {contact.phone}
                             </p>
+                            {contact.email && (
+                              <p className="text-white/60 text-sm truncate max-w-[200px]">
+                                {contact.email}
+                              </p>
+                            )}
                             {contact.relationship && (
                               <p className="text-sm text-white/50 mt-1">
                                 {contact.relationship}
@@ -438,6 +443,7 @@ export default function ContactsPage() {
           initialData={editingContact ? {
             name: editingContact.name,
             phone: editingContact.phone,
+            email: editingContact.email,
             relationship: editingContact.relationship || '',
             isPrimary: editingContact.isPrimary,
           } : undefined}

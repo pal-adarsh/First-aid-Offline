@@ -17,3 +17,4 @@ export { OfflineIndicator, OfflineBadge } from './OfflineIndicator';
 export { Navbar } from './Navbar';
 export { PWAUpdateNotification } from './PWAUpdateNotification';
 export { EmergencyAssistance } from './EmergencyAssistance';
+export { InstallBanner } from './InstallBanner';
