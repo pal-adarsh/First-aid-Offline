@@ -30,7 +30,7 @@ import {
   Zap,
   Target,
 } from 'lucide-react';
-import { Navbar, Button, OfflineIndicator, QuizScenarioCard, QuizFullStartCard } from '@/components/ui';
+import { Button, OfflineIndicator, QuizScenarioCard, QuizFullStartCard } from '@/components/ui';
 import { useLanguage, useOffline } from '@/hooks';
 
 interface QuizQuestion {
@@ -702,7 +702,7 @@ export default function QuizPage() {
       </AnimatePresence>
 
       {/* Navbar */}
-      <Navbar />
+      
 
       {/* Main Content */}
       <main className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

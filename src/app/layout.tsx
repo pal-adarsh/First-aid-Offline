@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Orbitron, Rajdhani } from "next/font/google";
 import "./globals.css";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
+import { ClientProviders } from "@/components/ClientProviders";
 import { 
   Navbar, 
   PWAUpdateNotification,
@@ -157,11 +158,15 @@ export default function RootLayout({
       <body
         className={`${orbitron.variable} ${rajdhani.variable} antialiased font-body bg-white dark:bg-slate-900`}
       >
-        <ErrorBoundary>
-          {children}
-        </ErrorBoundary>
-        <EmergencyAssistance />
-        <InstallBanner />
+        <ClientProviders>
+          <ErrorBoundary>
+            <Navbar />
+            {children}
+          </ErrorBoundary>
+          <PWAUpdateNotification />
+          <EmergencyAssistance />
+          <InstallBanner />
+        </ClientProviders>
       </body>
     </html>
   );

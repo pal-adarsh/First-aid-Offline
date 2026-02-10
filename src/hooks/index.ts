@@ -10,3 +10,4 @@ export { useEmergencyMode } from './useEmergencyMode';
 export { useContacts } from './useContacts';
 export { useLocation } from './useLocation';
 export { useOffline } from './useOffline';
+export { usePagePreload } from './usePagePreload';

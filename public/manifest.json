@@ -2,7 +2,7 @@
   "name": "First Aid Help",
   "short_name": "First Aid",
   "description": "Offline-first first-aid assistance for emergencies. Step-by-step guidance when you need it most.",
-  "start_url": "/",
+  "start_url": "/home",
   "display": "standalone",
   "background_color": "#0f172a",
   "theme_color": "#3b82f6",

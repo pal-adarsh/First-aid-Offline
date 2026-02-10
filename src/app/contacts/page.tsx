@@ -29,7 +29,6 @@ import {
   ContactForm,
   Modal,
   OfflineIndicator,
-  Navbar,
 } from "@/components/ui";
 import { useLanguage, useContacts, useOffline, useLocation } from "@/hooks";
 import { EmergencyContact, ContactFormData } from "@/types";
@@ -132,8 +131,7 @@ export default function ContactsPage() {
         )}
       </AnimatePresence>
 
-      {/* Navbar */}
-      <Navbar />
+      
 
       {/* Page Header */}
       <motion.div

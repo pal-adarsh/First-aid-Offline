@@ -11,7 +11,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, Phone, AlertTriangle, Activity, Zap, Search, ShieldAlert } from "lucide-react";
-import { EmergencyCategoryGrid, OfflineIndicator, Button, Navbar } from "@/components/ui";
+import { EmergencyCategoryGrid, OfflineIndicator, Button } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
 import { emergencyData } from "@/data/emergencies";
 import { EmergencyCategory, EmergencyData } from "@/types";
@@ -64,7 +64,6 @@ export default function EmergencyPage() {
         />
       </div>
 
-      <Navbar />
       <OfflineIndicator />
 
       {/* Main content */}

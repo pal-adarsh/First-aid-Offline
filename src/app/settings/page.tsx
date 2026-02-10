@@ -24,7 +24,7 @@ import {
   Settings as SettingsIcon,
   Sparkles,
 } from "lucide-react";
-import { Button, Card, LanguageSelector, OfflineIndicator, Modal, Navbar } from "@/components/ui";
+import { Button, Card, LanguageSelector, OfflineIndicator, Modal } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
 import { storageService } from "@/lib/storage";
 import { ttsService } from "@/lib/tts";
@@ -127,8 +127,7 @@ export default function SettingsPage() {
         )}
       </AnimatePresence>
 
-      {/* Navbar */}
-      <Navbar />
+      
 
       {/* Page Header */}
       <motion.div

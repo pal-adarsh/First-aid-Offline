@@ -37,7 +37,7 @@ import {
   Brain,
   Activity,
 } from 'lucide-react';
-import { Navbar, OfflineIndicator, Button } from '@/components/ui';
+import { OfflineIndicator, Button } from '@/components/ui';
 import { useLanguage, useOffline } from '@/hooks';
 import { clsx } from 'clsx';
 
@@ -824,7 +824,7 @@ export default function LearnPage() {
         </div>
       )}
 
-      <Navbar />
+      
       <OfflineIndicator />
 
       {/* Main Content */}

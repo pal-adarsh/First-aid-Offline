@@ -25,7 +25,7 @@ import {
   Clock,
   Navigation,
 } from "lucide-react";
-import { Button, Card, ProgressIndicator, Navbar } from "@/components/ui";
+import { Button, Card, ProgressIndicator } from "@/components/ui";
 import { useLanguage, useTTS, useEmergencyMode, useOffline, useLocation } from "@/hooks";
 import { emergencyData, getEmergencyIcon } from "@/data/emergencies";
 import { analytics } from "@/lib/analytics";
@@ -150,7 +150,7 @@ export default function EmergencyGuidancePage({ params }: EmergencyGuidancePageP
         />
       </div>
 
-      <Navbar />
+      
 
       {/* Offline indicator */}
       <AnimatePresence>

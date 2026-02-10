@@ -6,7 +6,7 @@ import { kitProducts } from '@/data/kit-items';
 import { KitProduct } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Navbar } from '@/components/ui/Navbar';
+// Navbar provided by layout; do not render here
 import { 
   ShoppingBag, 
   Search, 
@@ -43,7 +43,6 @@ export default function KitPage() {
 
   return (
     <div className="min-h-screen bg-slate-900 pb-20 overflow-hidden relative">
-      <Navbar />
       
       {/* Animated background gradient orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
