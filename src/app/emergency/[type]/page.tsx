@@ -109,7 +109,7 @@ export default function EmergencyGuidancePage({ params }: EmergencyGuidancePageP
 
   // Handle audio playback
   const handleSpeak = () => {
-    const text = currentStepData.audioText || currentStepData.description || currentStepData.title || "";
+    const text = currentStepData.description || currentStepData.title || "";
     if (text) {
       speak(text);
       analytics.trackTTSUsage(language);
@@ -278,7 +278,7 @@ export default function EmergencyGuidancePage({ params }: EmergencyGuidancePageP
                   </span>
                 </div>
 
-                <div className="w-24 h-24 md:w-32 md:h-32 bg-white/5 rounded-4xl flex items-center justify-center text-5xl md:text-6xl mb-8 shadow-inner border border-white/5 group-hover:scale-110 transition-transform duration-500">
+                <div className="w-14 h-14 md:w-16 md:h-16 bg-white/5 rounded-4xl flex items-center justify-center text-5xl md:text-6xl mb-8 shadow-inner border border-white/5 group-hover:scale-110 transition-transform duration-500">
                   {currentStepData.icon || "🛡️"}
                 </div>
 
@@ -286,7 +286,7 @@ export default function EmergencyGuidancePage({ params }: EmergencyGuidancePageP
                   {currentStepData.title || currentStepData.description}
                 </h2>
 
-                <p className="text-lg text-slate-400 font-rajdhani leading-relaxed max-w-xl mb-10">
+                <p className="text-lg text-slate-400 font-rajdhani leading-relaxed max-w-6xl mb-10">
                   {currentStepData.description}
                 </p>
 

@@ -45,7 +45,7 @@ const navLinks: NavLink[] = [
   { href: '/kit', label: 'First Aid Kit', icon: <ShoppingBag className="w-5 h-5" /> },
   { href: '/contacts', label: 'Contacts', icon: <Users className="w-5 h-5" /> },
   { href: '/share-location', label: 'Share Location', icon: <MapPin className="w-5 h-5" /> },
-  { href: '/settings', label: 'Settings', icon: <Settings className="w-5 h-5" /> },
+  // { href: '/settings', label: 'Settings', icon: <Settings className="w-5 h-5" /> },
 ];
 
 export function Navbar() {
