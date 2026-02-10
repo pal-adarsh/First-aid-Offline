@@ -6,13 +6,6 @@ const withPWA = withPWAInit({
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === "development",
-  // Offline fallback configuration
-  fallbacks: {
-    document: '/_offline',
-  },
-  // Ensure all pages are cached for offline use
-  buildExcludes: [/middleware-manifest\.json$/],
-  maximumFileSizeToCacheInBytes: 5000000, // 5MB
   runtimeCaching: [
     {
       urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
