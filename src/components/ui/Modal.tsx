@@ -46,12 +46,19 @@ export function Modal({
   useEffect(() => {
     if (isOpen) {
       document.addEventListener('keydown', handleEscape);
+      // Prevent body scroll but allow modal content to scroll
       document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
+      document.body.style.touchAction = 'none';
     }
     
     return () => {
       document.removeEventListener('keydown', handleEscape);
       document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+      document.body.style.touchAction = '';
     };
   }, [isOpen, handleEscape]);
   
@@ -111,7 +118,7 @@ export function Modal({
             )}
             
             {/* Content */}
-            <div className="p-4 max-h-[80vh] overflow-y-auto">
+            <div className="p-4 max-h-[80vh] overflow-y-auto overscroll-contain touch-action-pan-y">
               {children}
             </div>
           </motion.div>
@@ -130,6 +137,23 @@ interface DisclaimerModalProps {
 }
 
 export function DisclaimerModal({ isOpen, onAccept }: DisclaimerModalProps) {
+  // Prevent body scroll when modal is open
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = 'hidden';
+      document.body.style.position = 'fixed';
+      document.body.style.width = '100%';
+      document.body.style.touchAction = 'none';
+    }
+    
+    return () => {
+      document.body.style.overflow = '';
+      document.body.style.position = '';
+      document.body.style.width = '';
+      document.body.style.touchAction = '';
+    };
+  }, [isOpen]);
+
   return (
     <AnimatePresence>
       {isOpen && (
@@ -148,7 +172,7 @@ export function DisclaimerModal({ isOpen, onAccept }: DisclaimerModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.9, y: 30 }}
             transition={{ type: 'spring', stiffness: 300, damping: 25 }}
-            className="relative w-full max-w-lg bg-white dark:bg-slate-800 rounded-2xl shadow-2xl overflow-hidden"
+            className="relative w-full max-w-lg bg-white dark:bg-slate-800 rounded-2xl shadow-2xl overflow-hidden max-h-[90vh] flex flex-col"
           >
             {/* Icon */}
             <div className="flex justify-center pt-8">
@@ -160,7 +184,7 @@ export function DisclaimerModal({ isOpen, onAccept }: DisclaimerModalProps) {
             </div>
             
             {/* Content */}
-            <div className="p-6 text-center">
+            <div className="p-6 text-center overflow-y-auto overscroll-contain" style={{ WebkitOverflowScrolling: 'touch' }}>
               <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-4">
                 Medical Disclaimer
               </h2>

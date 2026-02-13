@@ -19,7 +19,7 @@ export default function OfflinePage() {
   };
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
+    <div className="min-h-screen bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
       <div className="max-w-md w-full text-center">
         {/* Icon */}
         <div className="mb-8">
@@ -44,7 +44,7 @@ export default function OfflinePage() {
           </p>
           
           <div className="flex items-start gap-3 text-left text-sm text-slate-400">
-            <AlertTriangle className="w-5 h-5 text-yellow-500 flex-shrink-0 mt-0.5" />
+            <AlertTriangle className="w-5 h-5 text-yellow-500 shrink-0 mt-0.5" />
             <p>
               When you're back online, visit the pages you need most so they'll 
               be cached for offline use.

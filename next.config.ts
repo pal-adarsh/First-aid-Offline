@@ -6,6 +6,13 @@ const withPWA = withPWAInit({
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === "development",
+  fallbacks: {
+    document: "/_offline",
+  },
+  // Add buildExcludes to prevent service worker caching of build artifacts
+  buildExcludes: [/middleware-manifest\.json$/],
+  // Precache important pages
+  publicExcludes: ['!robots.txt'],
   runtimeCaching: [
     {
       urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
@@ -65,14 +72,48 @@ const withPWA = withPWAInit({
     },
     // Cache HTML pages with network-first strategy but short timeout
     {
-      urlPattern: /^https?:\/\/[^/]+\/(?:home|emergency|learn|quiz|kit|contacts|share-location|settings)(?:\/.*)?$/i,
+      urlPattern: /^https?:\/\/[^/]+\/(?:home|emergency|learn|quiz|kit|contacts|share-location|settings|_offline)(?:\/.*)?$/i,
       handler: "NetworkFirst",
       options: {
         cacheName: "pages",
-        networkTimeoutSeconds: 3, // Faster fallback to cache
+        networkTimeoutSeconds: 2, // Faster fallback to cache
+        expiration: {
+          maxEntries: 100,
+          maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days for offline persistence
+        },
+        cacheableResponse: {
+          statuses: [0, 200],
+        },
+      },
+    },
+    // Cache dynamic emergency type pages
+    {
+      urlPattern: /^https?:\/\/[^/]+\/emergency\/[^/]+$/i,
+      handler: "CacheFirst",
+      options: {
+        cacheName: "emergency-pages",
         expiration: {
           maxEntries: 50,
+          maxAgeSeconds: 90 * 24 * 60 * 60, // 90 days - critical offline content
+        },
+        cacheableResponse: {
+          statuses: [0, 200],
+        },
+      },
+    },
+    // Cache root and home page
+    {
+      urlPattern: /^https?:\/\/[^/]+\/?$/i,
+      handler: "NetworkFirst",
+      options: {
+        cacheName: "root-page",
+        networkTimeoutSeconds: 2,
+        expiration: {
+          maxEntries: 10,
           maxAgeSeconds: 7 * 24 * 60 * 60, // 7 days
+        },
+        cacheableResponse: {
+          statuses: [0, 200],
         },
       },
     },
@@ -95,10 +136,13 @@ const withPWA = withPWAInit({
       handler: "NetworkFirst",
       options: {
         cacheName: "others",
-        networkTimeoutSeconds: 3, // Faster fallback to cache for better offline experience
+        networkTimeoutSeconds: 2, // Faster fallback to cache for better offline experience
         expiration: {
-          maxEntries: 100,
-          maxAgeSeconds: 24 * 60 * 60, // 24 hours
+          maxEntries: 200,
+          maxAgeSeconds: 7 * 24 * 60 * 60, // 7 days
+        },
+        cacheableResponse: {
+          statuses: [0, 200],
         },
       },
     },

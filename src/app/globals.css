@@ -21,40 +21,48 @@
   /* Font Family Variables */
   --font-orbitron: 'Orbitron', sans-serif;
   --font-rajdhani: 'Rajdhani', sans-serif;
-  
+
   /* Primary Color Palette - Emergency Ready */
-  --color-primary: #1E40AF;          /* Deep blue - Trust, Safety */
-  --color-primary-light: #3B82F6;    /* Light blue */
-  --color-primary-dark: #1E3A8A;     /* Dark blue */
-  
+  --color-primary: #1E40AF;
+  /* Deep blue - Trust, Safety */
+  --color-primary-light: #3B82F6;
+  /* Light blue */
+  --color-primary-dark: #1E3A8A;
+  /* Dark blue */
+
   /* Emergency Colors - High Contrast */
-  --color-emergency: #DC2626;        /* Emergency red */
-  --color-emergency-light: #EF4444;  /* Light emergency */
-  --color-emergency-dark: #B91C1C;   /* Dark emergency */
-  
+  --color-emergency: #DC2626;
+  /* Emergency red */
+  --color-emergency-light: #EF4444;
+  /* Light emergency */
+  --color-emergency-dark: #B91C1C;
+  /* Dark emergency */
+
   /* Success/Safety Colors */
-  --color-success: #16A34A;          /* Green - Safe actions */
+  --color-success: #16A34A;
+  /* Green - Safe actions */
   --color-success-light: #22C55E;
   --color-success-dark: #15803D;
-  
+
   /* Warning Colors */
-  --color-warning: #F59E0B;          /* Amber - Caution */
+  --color-warning: #F59E0B;
+  /* Amber - Caution */
   --color-warning-light: #FBBF24;
   --color-warning-dark: #D97706;
-  
+
   /* Neutral Colors */
   --color-background: #FFFFFF;
   --color-foreground: #0F172A;
   --color-muted: #64748B;
   --color-border: #E2E8F0;
   --color-surface: #F8FAFC;
-  
+
   /* Shadows for depth */
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
   --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  
+
   /* Border radius tokens */
   --radius-sm: 0.375rem;
   --radius-md: 0.5rem;
@@ -62,7 +70,7 @@
   --radius-xl: 1rem;
   --radius-2xl: 1.5rem;
   --radius-full: 9999px;
-  
+
   /* Transition timing */
   --transition-fast: 150ms;
   --transition-normal: 300ms;
@@ -99,6 +107,10 @@ html {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  /* Ensure html allows scrolling on all devices */
+  overflow-y: auto;
+  overflow-x: hidden;
+  height: 100%;
 }
 
 body {
@@ -109,15 +121,46 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Prevent text selection during panic - reduces accidental interactions */
-  -webkit-user-select: none;
-  user-select: none;
+  /* Enable scrolling on mobile devices */
+  overflow-y: auto;
+  overflow-x: hidden;
+  min-height: 100%;
+  height: auto;
+  /* Allow vertical scrolling gestures on touch devices */
+  touch-action: pan-y pinch-zoom;
+  /* Smooth scrolling on iOS */
+  -webkit-overflow-scrolling: touch;
+  /* Prevent bounce effect */
+  overscroll-behavior-y: contain;
+  /* Ensure proper positioning */
+  position: relative;
 }
 
-/* Allow text selection for specific elements */
-p, span, .selectable {
+/* Allow text selection for readable content */
+p,
+span,
+.selectable,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+li {
   -webkit-user-select: text;
   user-select: text;
+}
+
+/* Prevent text selection on interactive elements to avoid accidental selection during panic */
+button,
+a,
+input,
+select,
+textarea,
+[role="button"],
+.btn {
+  -webkit-user-select: none;
+  user-select: none;
 }
 
 /* ========================================
@@ -135,7 +178,12 @@ p, span, .selectable {
 }
 
 /* Heading styles with Orbitron */
-h1, h2, h3, h4, h5, h6 {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
   font-family: var(--font-orbitron);
   font-weight: 700;
   letter-spacing: 0.025em;
@@ -195,7 +243,8 @@ h1, h2, h3, h4, h5, h6 {
   cursor: pointer;
   border: none;
   outline: none;
-  min-height: 48px; /* Accessibility: Minimum touch target */
+  min-height: 48px;
+  /* Accessibility: Minimum touch target */
 }
 
 .btn:focus-visible {
@@ -304,10 +353,13 @@ h1, h2, h3, h4, h5, h6 {
    Animation Utilities
    ======================================== */
 @keyframes pulse-emergency {
-  0%, 100% {
+
+  0%,
+  100% {
     opacity: 1;
     transform: scale(1);
   }
+
   50% {
     opacity: 0.8;
     transform: scale(1.05);
@@ -319,6 +371,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateY(10px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -330,6 +383,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -375,6 +429,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -388,17 +443,59 @@ h1, h2, h3, h4, h5, h6 {
    Mobile Optimizations
    ======================================== */
 @media (max-width: 640px) {
-  body {
-    font-size: 18px; /* Larger base font for mobile */
+  html {
+    /* Ensure html also allows scrolling */
+    overflow-y: auto !important;
+    /* Prevent horizontal overflow on mobile */
+    overflow-x: hidden !important;
+    height: 100%;
   }
-  
+
+  body {
+    font-size: 18px;
+    /* Larger base font for mobile */
+    /* Ensure scrolling works on mobile */
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    /* Add safe area padding for notched devices */
+    padding-top: env(safe-area-inset-top);
+    padding-bottom: env(safe-area-inset-bottom);
+    /* Better touch scrolling */
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain;
+    /* Prevent layout issues */
+    min-height: 100vh;
+    height: auto !important;
+  }
+
   .btn {
     min-height: 52px;
     padding: 1rem 1.25rem;
+    /* Ensure buttons don't interfere with scrolling */
+    touch-action: manipulation;
   }
-  
+
   .card {
     padding: 1rem;
+  }
+
+  /* Ensure main content areas are scrollable */
+  main,
+  .main-content,
+  [data-main-content] {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    overscroll-behavior-y: contain;
+    /* Ensure proper height calculation */
+    min-height: fit-content;
+  }
+
+  /* Ensure scrollable containers work properly */
+  .scrollable,
+  [role="main"],
+  article {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch !important;
   }
 }
 
@@ -477,18 +574,24 @@ h1, h2, h3, h4, h5, h6 {
    Custom Animations & Keyframes
    ======================================== */
 @keyframes pulse-glow {
-  0%, 100% {
+
+  0%,
+  100% {
     box-shadow: 0 0 5px rgba(59, 130, 246, 0.5);
   }
+
   50% {
     box-shadow: 0 0 20px rgba(59, 130, 246, 0.8);
   }
 }
 
 @keyframes float {
-  0%, 100% {
+
+  0%,
+  100% {
     transform: translateY(0px);
   }
+
   50% {
     transform: translateY(-10px);
   }
@@ -498,6 +601,7 @@ h1, h2, h3, h4, h5, h6 {
   0% {
     background-position: -1000px 0;
   }
+
   100% {
     background-position: 1000px 0;
   }
@@ -508,6 +612,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateY(20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -519,6 +624,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateY(-20px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
@@ -530,6 +636,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: scale(0.9);
   }
+
   to {
     opacity: 1;
     transform: scale(1);
@@ -541,6 +648,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateX(100px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -552,6 +660,7 @@ h1, h2, h3, h4, h5, h6 {
     opacity: 0;
     transform: translateX(-100px);
   }
+
   to {
     opacity: 1;
     transform: translateX(0);
@@ -568,12 +677,10 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .animate-shimmer {
-  background: linear-gradient(
-    90deg,
-    transparent 0%,
-    rgba(255, 255, 255, 0.1) 50%,
-    transparent 100%
-  );
+  background: linear-gradient(90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.1) 50%,
+      transparent 100%);
   background-size: 1000px 100%;
   animation: shimmer 2s infinite;
 }
@@ -601,7 +708,7 @@ h1, h2, h3, h4, h5, h6 {
 /* Hover effects */
 .hover-lift {
   transition: transform var(--transition-normal) ease,
-              box-shadow var(--transition-normal) ease;
+    box-shadow var(--transition-normal) ease;
 }
 
 .hover-lift:hover {
@@ -683,10 +790,11 @@ h1, h2, h3, h4, h5, h6 {
 .aspect-ratio-container::before {
   content: "";
   display: block;
-  padding-top: 56.25%; /* 16:9 aspect ratio */
+  padding-top: 56.25%;
+  /* 16:9 aspect ratio */
 }
 
-.aspect-ratio-container > * {
+.aspect-ratio-container>* {
   position: absolute;
   top: 0;
   left: 0;
@@ -706,6 +814,7 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Reduce motion for users who prefer it */
 @media (prefers-reduced-motion: reduce) {
+
   *,
   *::before,
   *::after {
@@ -718,26 +827,49 @@ h1, h2, h3, h4, h5, h6 {
 
 /* PWA-specific optimizations */
 @media (display-mode: standalone) {
-  /* Remove any top padding when running as PWA */
-  body {
-    padding-top: env(safe-area-inset-top);
-    padding-bottom: env(safe-area-inset-bottom);
+
+  /* Add safe area padding when running as PWA */
+  html {
+    height: 100%;
+    overflow-y: auto !important;
   }
-  
+
+  body {
+    padding-top: max(env(safe-area-inset-top), 1rem);
+    padding-bottom: env(safe-area-inset-bottom);
+    padding-left: env(safe-area-inset-left);
+    padding-right: env(safe-area-inset-right);
+    /* Ensure scrolling works in PWA mode */
+    overflow-y: auto !important;
+    min-height: 100vh;
+    height: auto !important;
+    position: relative !important;
+    -webkit-overflow-scrolling: touch;
+  }
+
   /* Optimize for standalone mode */
   .pwa-optimized {
-    user-select: none;
-    -webkit-user-select: none;
     -webkit-touch-callout: none;
+  }
+
+  /* Ensure content is scrollable in PWA */
+  main,
+  .main-content {
+    overflow-y: auto !important;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
   }
 }
 
 /* Improve tap responsiveness on mobile */
 @media (hover: none) and (pointer: coarse) {
-  button, a, [role="button"] {
+
+  button,
+  a,
+  [role="button"] {
     cursor: default;
   }
-  
+
   /* Remove hover effects on touch devices */
   .hover-lift:hover,
   .hover-glow:hover {
@@ -748,12 +880,10 @@ h1, h2, h3, h4, h5, h6 {
 
 /* Loading skeleton for better perceived performance */
 .skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(226, 232, 240, 0.2) 25%,
-    rgba(226, 232, 240, 0.4) 50%,
-    rgba(226, 232, 240, 0.2) 75%
-  );
+  background: linear-gradient(90deg,
+      rgba(226, 232, 240, 0.2) 25%,
+      rgba(226, 232, 240, 0.4) 50%,
+      rgba(226, 232, 240, 0.2) 75%);
   background-size: 200% 100%;
   animation: loading 1.5s ease-in-out infinite;
 }
@@ -762,18 +892,17 @@ h1, h2, h3, h4, h5, h6 {
   0% {
     background-position: 200% 0;
   }
+
   100% {
     background-position: -200% 0;
   }
 }
 
 .dark .skeleton {
-  background: linear-gradient(
-    90deg,
-    rgba(51, 65, 85, 0.2) 25%,
-    rgba(51, 65, 85, 0.4) 50%,
-    rgba(51, 65, 85, 0.2) 75%
-  );
+  background: linear-gradient(90deg,
+      rgba(51, 65, 85, 0.2) 25%,
+      rgba(51, 65, 85, 0.4) 50%,
+      rgba(51, 65, 85, 0.2) 75%);
   background-size: 200% 100%;
 }
 

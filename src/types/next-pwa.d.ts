@@ -9,6 +9,15 @@ declare module 'next-pwa' {
     scope?: string;
     sw?: string;
     runtimeCaching?: RuntimeCachingEntry[];
+    fallbacks?: {
+      document?: string;
+      image?: string;
+      audio?: string;
+      video?: string;
+      font?: string;
+    };
+    buildExcludes?: (string | RegExp)[];
+    publicExcludes?: string[];
   }
   
   interface RuntimeCachingEntry {

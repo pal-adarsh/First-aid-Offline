@@ -36,14 +36,32 @@ const CRITICAL_ROUTES = [
 
 export function usePagePreload() {
   useEffect(() => {
-    // Only run in browser and when online
-    if (typeof window === 'undefined' || !navigator.onLine) {
+    // Only run in browser
+    if (typeof window === 'undefined') {
       return;
     }
 
     // Wait a bit to avoid blocking initial page load
     const timer = setTimeout(() => {
-      // Check if the browser supports prefetching
+      // Check if we're online to preload
+      const isOnline = navigator.onLine;
+      
+      // Preload using Next.js router prefetch
+      if (isOnline) {
+        CRITICAL_ROUTES.forEach((route) => {
+          // Use fetch to ensure service worker caches these routes
+          fetch(route, {
+            method: 'GET',
+            credentials: 'same-origin',
+            cache: 'force-cache',
+          }).catch(() => {
+            // Silently fail - it's just a cache optimization
+            console.log(`Failed to preload: ${route}`);
+          });
+        });
+      }
+      
+      // Also preload using link prefetch for better browser support
       const link = document.createElement('link');
       const supportsPreload = link.relList && link.relList.supports && link.relList.supports('prefetch');
 
@@ -55,18 +73,8 @@ export function usePagePreload() {
           prefetchLink.as = 'document';
           document.head.appendChild(prefetchLink);
         });
-      } else {
-        // Fallback: Use fetch to cache the pages
-        CRITICAL_ROUTES.forEach((route) => {
-          fetch(route, {
-            method: 'GET',
-            mode: 'no-cors',
-          }).catch(() => {
-            // Silently fail - it's just a cache optimization
-          });
-        });
       }
-    }, 3000); // Wait 3 seconds after page load
+    }, 2000); // Wait 2 seconds after page load
 
     return () => clearTimeout(timer);
   }, []);

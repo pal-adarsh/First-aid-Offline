@@ -11,10 +11,16 @@
 
 import { useEffect } from 'react';
 import { usePagePreload } from '@/hooks';
+import { offlineCache } from '@/lib/offline-cache';
 
 export function ClientProviders({ children }: { children: React.ReactNode }) {
   // Preload critical pages for offline use
   usePagePreload();
+
+  // Initialize offline data cache
+  useEffect(() => {
+    offlineCache.initialize();
+  }, []);
 
   // Add smooth scrolling behavior
   useEffect(() => {
@@ -22,24 +28,46 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
     document.documentElement.style.scrollBehavior = 'smooth';
 
     // Prevent pull-to-refresh on mobile for better PWA experience
+    // This helps prevent accidental page reloads
     let lastTouchY = 0;
-    const preventPullToRefresh = (e: TouchEvent) => {
-      const touch = e.touches[0];
-      const currentY = touch.clientY;
+    let preventPull = false;
 
-      if (currentY > lastTouchY && window.scrollY === 0) {
-        e.preventDefault();
-      }
-
-      lastTouchY = currentY;
+    const handleTouchStart = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      lastTouchY = e.touches[0].clientY;
+      // Only prevent if we're at the top of the page
+      preventPull = window.scrollY === 0;
     };
 
-    document.addEventListener('touchstart', preventPullToRefresh, { passive: false });
-    document.addEventListener('touchmove', preventPullToRefresh, { passive: false });
+    const handleTouchMove = (e: TouchEvent) => {
+      if (e.touches.length !== 1) return;
+      const touchY = e.touches[0].clientY;
+      const touchYDelta = touchY - lastTouchY;
+      lastTouchY = touchY;
+
+      // If trying to scroll down when already at top, prevent pull-to-refresh
+      if (preventPull && touchYDelta > 0 && window.scrollY === 0) {
+        e.preventDefault();
+        return;
+      }
+    };
+
+    const handleTouchEnd = () => {
+      preventPull = false;
+    };
+
+    document.addEventListener('touchstart', handleTouchStart, { passive: true });
+    document.addEventListener('touchmove', handleTouchMove, { passive: false });
+    document.addEventListener('touchend', handleTouchEnd, { passive: true });
+
+    // Ensure body can scroll
+    document.body.style.overflow = 'auto';
+    document.body.style.overflowX = 'hidden';
 
     return () => {
-      document.removeEventListener('touchstart', preventPullToRefresh);
-      document.removeEventListener('touchmove', preventPullToRefresh);
+      document.removeEventListener('touchstart', handleTouchStart);
+      document.removeEventListener('touchmove', handleTouchMove);
+      document.removeEventListener('touchend', handleTouchEnd);
     };
   }, []);
 
