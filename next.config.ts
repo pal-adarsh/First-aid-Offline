@@ -105,6 +105,45 @@ const withPWA = withPWAInit({
           cacheableResponse: {
             statuses: [0, 200],
           },
+          // CRITICAL for mobile: Ensure pages are cached even on slow connections
+          plugins: [
+            {
+              cacheWillUpdate: async ({ response }) => {
+                // Cache any successful response, even if it's partial
+                if (response && (response.status === 200 || response.status === 0)) {
+                  return response;
+                }
+                return null;
+              },
+            },
+          ],
+        },
+      },
+      // MOBILE FIX: Explicitly cache all app routes for offline access
+      {
+        urlPattern: ({ url }) => {
+          const pathsToCache = [
+            '/emergency',
+            '/quiz',
+            '/learn',
+            '/kit',
+            '/contacts',
+            '/share-location',
+            '/settings',
+          ];
+          return pathsToCache.some(path => url.pathname.startsWith(path));
+        },
+        handler: "NetworkFirst",
+        options: {
+          cacheName: "app-pages",
+          networkTimeoutSeconds: 3,
+          expiration: {
+            maxEntries: 50,
+            maxAgeSeconds: 30 * 24 * 60 * 60,
+          },
+          cacheableResponse: {
+            statuses: [0, 200],
+          },
         },
       },
       // Cache API calls briefly

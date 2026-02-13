@@ -10,6 +10,7 @@
 import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { ArrowLeft, Phone, AlertTriangle, Activity, Zap, Search, ShieldAlert } from "lucide-react";
 import { EmergencyCategoryGrid, Button } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
@@ -20,6 +21,7 @@ export default function EmergencyPage() {
   const { t } = useLanguage();
   const { isOnline } = useOffline();
   const isOffline = !isOnline;
+  const router = useRouter();
   const [mounted, setMounted] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
 
@@ -39,8 +41,8 @@ export default function EmergencyPage() {
 
   // Handle emergency selection - use client-side navigation for offline support
   const handleEmergencySelect = (id: string) => {
-    // Don't use window.location.href - it causes full page reload
-    // Instead rely on Link component for client-side navigation
+    // Use Next.js router for client-side navigation to preserve offline functionality
+    router.push(`/emergency/${id}`);
   };
 
   return (

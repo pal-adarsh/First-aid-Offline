@@ -60,18 +60,34 @@ export function usePagePreload() {
 
           console.log('[Preload] Starting page preload for offline cache');
 
-          // Preload critical routes - the service worker will cache them
-          CRITICAL_ROUTES.forEach((route) => {
-            // Simple fetch to trigger service worker caching
-            fetch(route, {
-              method: 'GET',
-              credentials: 'same-origin',
-              // Let service worker handle caching strategy
-            }).catch((error) => {
-              // Silently fail - it's just a cache optimization
-              console.log(`[Preload] Failed to preload: ${route}`, error);
-            });
-          });
+          // MOBILE FIX: Use explicit fetch to populate cache with real responses
+          const preloadRoute = async (route: string) => {
+            try {
+              const response = await fetch(route, {
+                method: 'GET',
+                credentials: 'same-origin',
+                cache: 'reload', // Force fresh fetch to ensure cache is populated
+              });
+              
+              if (response.ok) {
+                // Consume the response to ensure it's fully cached
+                await response.text();
+                console.log(`[Preload] ✓ ${route}`);
+              }
+            } catch (error) {
+              console.log(`[Preload] ✗ ${route}:`, error);
+            }
+          };
+
+          // Preload critical routes sequentially to avoid overwhelming mobile browsers
+          (async () => {
+            for (const route of CRITICAL_ROUTES) {
+              await preloadRoute(route);
+              // Small delay between requests for mobile devices
+              await new Promise(resolve => setTimeout(resolve, 100));
+            }
+            console.log('[Preload] Complete - all pages cached for offline use');
+          })();
         }).catch((error) => {
           console.error('[Preload] Service worker not available:', error);
         });

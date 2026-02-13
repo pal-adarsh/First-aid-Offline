@@ -26,8 +26,31 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
     if (typeof window !== 'undefined' && 'serviceWorker' in navigator) {
       navigator.serviceWorker.ready.then((registration) => {
         console.log('[PWA] Service Worker ready:', registration.scope);
+        
+        // MOBILE DEBUG: Log cache status
+        if ('caches' in window) {
+          caches.keys().then(cacheNames => {
+            console.log('[PWA] Available caches:', cacheNames);
+            cacheNames.forEach(cacheName => {
+              if (cacheName.includes('pages') || cacheName.includes('app-pages')) {
+                caches.open(cacheName).then(cache => {
+                  cache.keys().then(keys => {
+                    console.log(`[PWA] ${cacheName} contains ${keys.length} entries:`, 
+                      keys.map(k => k.url).filter(u => !u.includes('_next/static')).slice(0, 10)
+                    );
+                  });
+                });
+              }
+            });
+          });
+        }
       }).catch((error) => {
         console.error('[PWA] Service Worker registration failed:', error);
+      });
+      
+      // MOBILE DEBUG: Monitor SW controller changes
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        console.log('[PWA] Service Worker controller changed - new SW activated');
       });
     }
   }, []);
