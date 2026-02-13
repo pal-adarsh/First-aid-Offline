@@ -37,7 +37,7 @@ import {
   Brain,
   Activity,
 } from 'lucide-react';
-import { OfflineIndicator, Button } from '@/components/ui';
+import { Button } from '@/components/ui';
 import { useLanguage, useOffline } from '@/hooks';
 import { clsx } from 'clsx';
 
@@ -799,7 +799,7 @@ export default function LearnPage() {
   const currentScenario = scenarios.find((s) => s.id === activeScenario) || scenarios[0];
 
   return (
-    <div className="min-h-screen bg-slate-900 relative overflow-hidden pb-20">
+    <div className="min-h-screen bg-slate-900 relative pb-20">
       {/* Animated Background Orbs */}
       {mounted && (
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -823,9 +823,6 @@ export default function LearnPage() {
           />
         </div>
       )}
-
-      
-      <OfflineIndicator />
 
       {/* Main Content */}
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">

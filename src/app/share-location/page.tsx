@@ -31,7 +31,7 @@ import {
   Info,
   ChevronDown,
 } from 'lucide-react';
-import { Button, OfflineIndicator } from '@/components/ui';
+import { Button } from '@/components/ui';
 import { useLocation, useLanguage } from '@/hooks';
 import { clsx } from 'clsx';
 import analytics from '@/lib/analytics';
@@ -203,7 +203,6 @@ export default function ShareLocationPage() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-slate-900">
-      <OfflineIndicator />
 
       <main className="container mx-auto px-4 py-8 max-w-6xl">
         {/* Page Header */}

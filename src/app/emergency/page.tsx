@@ -11,7 +11,7 @@ import { useState, useEffect, useMemo } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ArrowLeft, Phone, AlertTriangle, Activity, Zap, Search, ShieldAlert } from "lucide-react";
-import { EmergencyCategoryGrid, OfflineIndicator, Button } from "@/components/ui";
+import { EmergencyCategoryGrid, Button } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
 import { emergencyData } from "@/data/emergencies";
 import { EmergencyCategory, EmergencyData } from "@/types";
@@ -43,7 +43,7 @@ export default function EmergencyPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 relative overflow-hidden pb-20">
+    <div className="min-h-screen bg-slate-900 relative pb-20">
       {/* Animated Background Orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -63,8 +63,6 @@ export default function EmergencyPage() {
           className="absolute -bottom-24 -right-24 w-125 h-125 bg-orange-600/20 rounded-full blur-[120px]"
         />
       </div>
-
-      <OfflineIndicator />
 
       {/* Main content */}
       <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">

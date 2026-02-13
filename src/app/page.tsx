@@ -22,7 +22,7 @@ import {
   TrustSection,
   Footer,
 } from "@/components/landing";
-import { DisclaimerModal, OfflineIndicator, PWAUpdateNotification } from "@/components/ui";
+import { DisclaimerModal, PWAUpdateNotification } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
 import { storageService } from "@/lib/storage";
 import { analytics } from "@/lib/analytics";
@@ -43,7 +43,6 @@ const languageOptions: LanguageOption[] = [
 
 export default function Home() {
   const { language, setLanguage, t } = useLanguage();
-  const isOffline = useOffline();
   const [showDisclaimer, setShowDisclaimer] = useState(false);
   const [isLoaded, setIsLoaded] = useState(false);
 
@@ -93,20 +92,6 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(generateFAQSchema()) }}
       />
-
-      {/* Offline indicator */}
-      <AnimatePresence>
-        {isOffline && (
-          <motion.div
-            initial={{ y: -100 }}
-            animate={{ y: 0 }}
-            exit={{ y: -100 }}
-            className="fixed top-0 left-0 right-0 z-50"
-          >
-            <OfflineIndicator />
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Main content */}
       <motion.main

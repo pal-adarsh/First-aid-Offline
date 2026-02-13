@@ -36,7 +36,7 @@ import {
   Star,
   ShoppingBag,
 } from 'lucide-react';
-import { Button, OfflineIndicator } from '@/components/ui';
+import { Button } from '@/components/ui';
 import { useLanguage, useOffline } from '@/hooks';
 
 interface QuickAccessCard {
@@ -151,7 +151,7 @@ export default function HomePage() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-slate-900 via-slate-900 to-slate-800 relative overflow-hidden">
+    <div className="min-h-screen bg-linear-to-b from-slate-900 via-slate-900 to-slate-800 relative">
       {/* Animated background gradient orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -191,21 +191,6 @@ export default function HomePage() {
           className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-red-500 rounded-full blur-3xl"
         />
       </div>
-
-      {/* Offline Indicator */}
-      <AnimatePresence>
-        {isOffline && mounted && (
-          <motion.div
-            initial={{ y: -100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -100, opacity: 0 }}
-            transition={{ type: "spring", damping: 20 }}
-            className="fixed top-16 left-0 right-0 z-40"
-          >
-            <OfflineIndicator />
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       {/* Main Content */}
       <main className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">

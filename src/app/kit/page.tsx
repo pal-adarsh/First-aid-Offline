@@ -42,7 +42,7 @@ export default function KitPage() {
   });
 
   return (
-    <div className="min-h-screen bg-slate-900 pb-20 overflow-hidden relative">
+    <div className="min-h-screen bg-slate-900 pb-20 relative">
       
       {/* Animated background gradient orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">

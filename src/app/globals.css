@@ -107,10 +107,8 @@ html {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Ensure html allows scrolling on all devices */
-  overflow-y: auto;
+  /* Allow natural scrolling */
   overflow-x: hidden;
-  height: 100%;
 }
 
 body {
@@ -121,17 +119,13 @@ body {
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  /* Enable scrolling on mobile devices */
-  overflow-y: auto;
+  /* Enable scrolling on all devices */
   overflow-x: hidden;
-  min-height: 100%;
-  height: auto;
+  min-height: 100vh;
   /* Allow vertical scrolling gestures on touch devices */
   touch-action: pan-y pinch-zoom;
   /* Smooth scrolling on iOS */
   -webkit-overflow-scrolling: touch;
-  /* Prevent bounce effect */
-  overscroll-behavior-y: contain;
   /* Ensure proper positioning */
   position: relative;
 }
@@ -444,28 +438,23 @@ h6 {
    ======================================== */
 @media (max-width: 640px) {
   html {
-    /* Ensure html also allows scrolling */
-    overflow-y: auto !important;
     /* Prevent horizontal overflow on mobile */
-    overflow-x: hidden !important;
-    height: 100%;
+    overflow-x: hidden;
   }
 
   body {
     font-size: 18px;
     /* Larger base font for mobile */
     /* Ensure scrolling works on mobile */
-    overflow-y: auto !important;
-    overflow-x: hidden !important;
+    overflow-x: hidden;
     /* Add safe area padding for notched devices */
     padding-top: env(safe-area-inset-top);
     padding-bottom: env(safe-area-inset-bottom);
     /* Better touch scrolling */
-    -webkit-overflow-scrolling: touch !important;
-    overscroll-behavior-y: contain;
-    /* Prevent layout issues */
+    -webkit-overflow-scrolling: touch;
+    /* Standard scroll behavior */
+    overscroll-behavior-y: auto;
     min-height: 100vh;
-    height: auto !important;
   }
 
   .btn {
@@ -479,14 +468,11 @@ h6 {
     padding: 1rem;
   }
 
-  /* Ensure main content areas are scrollable */
+  /* Ensure main content areas behave normally */
   main,
   .main-content,
   [data-main-content] {
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    overscroll-behavior-y: contain;
-    /* Ensure proper height calculation */
+    /* No artificial overflow auto here */
     min-height: fit-content;
   }
 
@@ -494,8 +480,8 @@ h6 {
   .scrollable,
   [role="main"],
   article {
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }
 
@@ -827,11 +813,9 @@ h6 {
 
 /* PWA-specific optimizations */
 @media (display-mode: standalone) {
-
   /* Add safe area padding when running as PWA */
   html {
-    height: 100%;
-    overflow-y: auto !important;
+    overflow-x: hidden;
   }
 
   body {
@@ -839,11 +823,8 @@ h6 {
     padding-bottom: env(safe-area-inset-bottom);
     padding-left: env(safe-area-inset-left);
     padding-right: env(safe-area-inset-right);
-    /* Ensure scrolling works in PWA mode */
-    overflow-y: auto !important;
+    /* Standard scrolling */
     min-height: 100vh;
-    height: auto !important;
-    position: relative !important;
     -webkit-overflow-scrolling: touch;
   }
 
@@ -855,9 +836,7 @@ h6 {
   /* Ensure content is scrollable in PWA */
   main,
   .main-content {
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch;
-    overscroll-behavior-y: contain;
+    min-height: fit-content;
   }
 }
 

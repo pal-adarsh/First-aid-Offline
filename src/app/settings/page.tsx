@@ -24,7 +24,7 @@ import {
   Settings as SettingsIcon,
   Sparkles,
 } from "lucide-react";
-import { Button, Card, LanguageSelector, OfflineIndicator, Modal } from "@/components/ui";
+import { Button, Card, LanguageSelector, Modal } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
 import { storageService } from "@/lib/storage";
 import { ttsService } from "@/lib/tts";
@@ -95,7 +95,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-slate-900 via-slate-900 to-slate-800 relative overflow-hidden">
+    <div className="min-h-screen bg-linear-to-b from-slate-900 via-slate-900 to-slate-800 relative">
       {/* Animated background */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
@@ -111,21 +111,6 @@ export default function SettingsPage() {
           className="absolute -top-48 -right-48 w-96 h-96 bg-purple-500 rounded-full blur-3xl"
         />
       </div>
-
-      {/* Offline indicator */}
-      <AnimatePresence>
-        {isOffline && mounted && (
-          <motion.div
-            initial={{ y: -100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -100, opacity: 0 }}
-            transition={{ type: "spring", damping: 20 }}
-            className="fixed top-16 left-0 right-0 z-40"
-          >
-            <OfflineIndicator />
-          </motion.div>
-        )}
-      </AnimatePresence>
 
       
 

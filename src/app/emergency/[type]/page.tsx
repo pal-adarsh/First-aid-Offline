@@ -123,7 +123,7 @@ export default function EmergencyGuidancePage({ params }: EmergencyGuidancePageP
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 relative overflow-hidden flex flex-col">
+    <div className="min-h-screen bg-slate-950 relative flex flex-col">
       {/* Animated background orbs */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div

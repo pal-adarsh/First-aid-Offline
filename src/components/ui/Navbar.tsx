@@ -28,8 +28,10 @@ import {
   BookOpen,
   MapPin,
   Download,
-  ShoppingBag
+  ShoppingBag,
+  WifiOff
 } from 'lucide-react';
+import { useOffline } from '@/hooks';
 
 interface NavLink {
   href: string;
@@ -54,6 +56,7 @@ export function Navbar() {
   const [scrolled, setScrolled] = useState(false);
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstall, setShowInstall] = useState(false);
+  const { isOnline } = useOffline();
 
   // Handle scroll effect
   useEffect(() => {
@@ -184,17 +187,41 @@ export function Navbar() {
               )}
 
               {/* Emergency Call Button */}
-              <a
-                href="tel:112"
-                className="ml-4 flex items-center gap-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors font-bold"
-              >
-                <Phone className="w-4 h-4" />
-                112
-              </a>
+              <div className="ml-4 flex items-center gap-2">
+                {!isOnline && (
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    className="flex items-center gap-1 px-2 py-1 bg-amber-500/20 text-amber-400 rounded-lg text-xs font-bold"
+                  >
+                    <WifiOff className="w-3 h-3" />
+                    <span className="hidden lg:inline">Offline</span>
+                  </motion.div>
+                )}
+                <a
+                  href="tel:112"
+                  className="flex items-center gap-2 px-4 py-2 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors font-bold"
+                >
+                  <Phone className="w-4 h-4" />
+                  112
+                </a>
+              </div>
             </div>
 
             {/* Mobile Menu Button */}
-            <div className="flex items-center gap-3 md:hidden">
+            <div className="flex items-center gap-2 md:hidden">
+              {/* Offline indicator on mobile */}
+              {!isOnline && (
+                <motion.div
+                  initial={{ scale: 0 }}
+                  animate={{ scale: 1 }}
+                  className="flex items-center gap-1 px-2 py-1 bg-amber-500/20 text-amber-400 rounded-lg"
+                  title="Offline Mode"
+                >
+                  <WifiOff className="w-3 h-3" />
+                </motion.div>
+              )}
+              
               {/* Emergency Call Button - Always visible on mobile */}
               <a
                 href="tel:112"

@@ -48,17 +48,11 @@ export function Modal({
       document.addEventListener('keydown', handleEscape);
       // Prevent body scroll but allow modal content to scroll
       document.body.style.overflow = 'hidden';
-      document.body.style.position = 'fixed';
-      document.body.style.width = '100%';
-      document.body.style.touchAction = 'none';
     }
     
     return () => {
       document.removeEventListener('keydown', handleEscape);
       document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-      document.body.style.touchAction = '';
     };
   }, [isOpen, handleEscape]);
   
@@ -141,16 +135,10 @@ export function DisclaimerModal({ isOpen, onAccept }: DisclaimerModalProps) {
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = 'hidden';
-      document.body.style.position = 'fixed';
-      document.body.style.width = '100%';
-      document.body.style.touchAction = 'none';
     }
     
     return () => {
       document.body.style.overflow = '';
-      document.body.style.position = '';
-      document.body.style.width = '';
-      document.body.style.touchAction = '';
     };
   }, [isOpen]);
 

@@ -22,6 +22,10 @@ export function InstallBanner() {
   const [isStandalone, setIsStandalone] = useState(false);
 
   useEffect(() => {
+    // Only show on landing page
+    const isLandingPage = window.location.pathname === '/' || window.location.pathname === '';
+    if (!isLandingPage) return;
+
     // Detect iOS
     const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream;
     setIsIOS(isIOSDevice);
@@ -30,18 +34,18 @@ export function InstallBanner() {
     const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
     setIsStandalone(isStandaloneMode);
 
-    // Check if user has already dismissed or seen the banner in this session
-    const hasSeenBanner = sessionStorage.getItem('hasSeenInstallBanner');
+    // Check if user has already dismissed or seen the banner
+    const hasSeenBanner = localStorage.getItem('hasSeenInstallBanner');
 
     // Listen for install prompt
     const handleBeforeInstallPrompt = (e: any) => {
       e.preventDefault();
       setDeferredPrompt(e);
-      // Show banner after a short delay, but only if not seen in session
+      // Show banner after a short delay, but only if not seen before
       if (!isStandaloneMode && !hasSeenBanner) {
         const timer = setTimeout(() => {
           setIsVisible(true);
-          sessionStorage.setItem('hasSeenInstallBanner', 'true');
+          localStorage.setItem('hasSeenInstallBanner', 'true');
         }, 3000);
         return () => clearTimeout(timer);
       }
@@ -55,7 +59,7 @@ export function InstallBanner() {
       const timer = setTimeout(() => {
         if (!isStandaloneMode) {
           setIsVisible(true);
-          sessionStorage.setItem('hasSeenInstallBanner', 'true');
+          localStorage.setItem('hasSeenInstallBanner', 'true');
         }
       }, 5000);
       return () => clearTimeout(timer);

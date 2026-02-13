@@ -28,7 +28,6 @@ import {
   Card,
   ContactForm,
   Modal,
-  OfflineIndicator,
 } from "@/components/ui";
 import { useLanguage, useContacts, useOffline, useLocation } from "@/hooks";
 import { EmergencyContact, ContactFormData } from "@/types";
@@ -82,7 +81,7 @@ export default function ContactsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 relative overflow-hidden">
+    <div className="min-h-screen bg-slate-900 relative">
       {/* Animated Background */}
       {mounted && (
         <>
@@ -117,20 +116,6 @@ export default function ContactsPage() {
       {/* Content */}
       <div className="relative z-10">
       {/* Offline indicator */}
-      <AnimatePresence>
-        {isOffline && mounted && (
-          <motion.div
-            initial={{ y: -100, opacity: 0 }}
-            animate={{ y: 0, opacity: 1 }}
-            exit={{ y: -100, opacity: 0 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="fixed top-16 left-0 right-0 z-40"
-          >
-            <OfflineIndicator />
-          </motion.div>
-        )}
-      </AnimatePresence>
-
       
 
       {/* Page Header */}

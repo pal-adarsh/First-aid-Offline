@@ -86,9 +86,9 @@ const withPWA = withPWAInit({
         },
       },
     },
-    // Cache dynamic emergency type pages
+    // Cache dynamic emergency type pages - critical for offline
     {
-      urlPattern: /^https?:\/\/[^/]+\/emergency\/[^/]+$/i,
+      urlPattern: /^https?:\/\/[^/]+\/emergency\/[^/?]+$/i,
       handler: "CacheFirst",
       options: {
         cacheName: "emergency-pages",
