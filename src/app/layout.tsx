@@ -3,6 +3,7 @@ import { Orbitron, Rajdhani } from "next/font/google";
 import "./globals.css";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ClientProviders } from "@/components/ClientProviders";
+import { ServiceWorkerMonitor } from "@/components/ServiceWorkerMonitor";
 import { 
   Navbar, 
   PWAUpdateNotification,
@@ -166,6 +167,7 @@ export default function RootLayout({
           <PWAUpdateNotification />
           <EmergencyAssistance />
           <InstallBanner />
+          <ServiceWorkerMonitor />
         </ClientProviders>
       </body>
     </html>

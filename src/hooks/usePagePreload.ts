@@ -43,38 +43,42 @@ export function usePagePreload() {
 
     // Wait a bit to avoid blocking initial page load
     const timer = setTimeout(() => {
-      // Check if we're online to preload
+      // Check if we're online and service worker is ready
       const isOnline = navigator.onLine;
       
-      // Preload using Next.js router prefetch
-      if (isOnline) {
-        CRITICAL_ROUTES.forEach((route) => {
-          // Use fetch to ensure service worker caches these routes
-          fetch(route, {
-            method: 'GET',
-            credentials: 'same-origin',
-            cache: 'force-cache',
-          }).catch(() => {
-            // Silently fail - it's just a cache optimization
-            console.log(`Failed to preload: ${route}`);
-          });
-        });
+      if (!isOnline) {
+        return; // Don't try to preload if offline
       }
-      
-      // Also preload using link prefetch for better browser support
-      const link = document.createElement('link');
-      const supportsPreload = link.relList && link.relList.supports && link.relList.supports('prefetch');
 
-      if (supportsPreload) {
-        CRITICAL_ROUTES.forEach((route) => {
-          const prefetchLink = document.createElement('link');
-          prefetchLink.rel = 'prefetch';
-          prefetchLink.href = route;
-          prefetchLink.as = 'document';
-          document.head.appendChild(prefetchLink);
+      // Wait for service worker to be ready before preloading
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.ready.then((registration) => {
+          if (!registration || !registration.active) {
+            console.log('[Preload] Service worker not active yet');
+            return;
+          }
+
+          console.log('[Preload] Starting page preload for offline cache');
+
+          // Preload critical routes - the service worker will cache them
+          CRITICAL_ROUTES.forEach((route) => {
+            // Simple fetch to trigger service worker caching
+            fetch(route, {
+              method: 'GET',
+              credentials: 'same-origin',
+              // Let service worker handle caching strategy
+            }).catch((error) => {
+              // Silently fail - it's just a cache optimization
+              console.log(`[Preload] Failed to preload: ${route}`, error);
+            });
+          });
+        }).catch((error) => {
+          console.error('[Preload] Service worker not available:', error);
         });
+      } else {
+        console.log('[Preload] Service workers not supported');
       }
-    }, 2000); // Wait 2 seconds after page load
+    }, 3000); // Wait 3 seconds after page load to avoid blocking
 
     return () => clearTimeout(timer);
   }, []);

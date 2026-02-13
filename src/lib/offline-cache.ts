@@ -119,13 +119,20 @@ export function getCachedKitItems() {
 export function initializeOfflineCache(): void {
   if (typeof window === 'undefined') return;
   
-  // Check if cache needs update (once per day)
+  // Always cache data on first load for offline reliability
   const lastUpdated = localStorage.getItem(CACHE_KEYS.LAST_UPDATED);
-  const oneDayAgo = Date.now() - 24 * 60 * 60 * 1000;
   
-  if (!lastUpdated || parseInt(lastUpdated) < oneDayAgo) {
+  if (!lastUpdated) {
+    // First time - cache everything immediately
     cacheEmergencyData();
     cacheKitItems();
+  } else {
+    // Update cache once per day
+    const oneDayAgo = Date.now() - 24 * 60 * 60 * 1000;
+    if (parseInt(lastUpdated) < oneDayAgo) {
+      cacheEmergencyData();
+      cacheKitItems();
+    }
   }
 }
 

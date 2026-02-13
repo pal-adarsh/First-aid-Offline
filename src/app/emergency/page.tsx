@@ -37,9 +37,10 @@ export default function EmergencyPage() {
     );
   }, [searchQuery]);
 
-  // Handle emergency selection
+  // Handle emergency selection - use client-side navigation for offline support
   const handleEmergencySelect = (id: string) => {
-    window.location.href = `/emergency/${id}`;
+    // Don't use window.location.href - it causes full page reload
+    // Instead rely on Link component for client-side navigation
   };
 
   return (

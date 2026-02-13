@@ -20,8 +20,27 @@ export function PWAUpdateNotification() {
       return;
     }
 
+    // Check for updates periodically
+    const checkForUpdates = () => {
+      navigator.serviceWorker.getRegistration().then((registration) => {
+        if (registration) {
+          registration.update();
+        }
+      });
+    };
+
+    // Check for updates every 60 seconds when page is visible
+    const interval = setInterval(() => {
+      if (!document.hidden) {
+        checkForUpdates();
+      }
+    }, 60000);
+
     // Listen for service worker updates
     navigator.serviceWorker.ready.then((registration) => {
+      // Check for updates on load
+      registration.update();
+
       registration.addEventListener('updatefound', () => {
         const newWorker = registration.installing;
         if (!newWorker) return;
@@ -47,6 +66,8 @@ export function PWAUpdateNotification() {
         window.location.reload();
       }
     });
+
+    return () => clearInterval(interval);
   }, []);
 
   const handleUpdate = () => {

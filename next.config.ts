@@ -1,152 +1,127 @@
 import type { NextConfig } from "next";
-import withPWAInit from "next-pwa";
+import withPWAInit from "@ducanh2912/next-pwa";
 
 const withPWA = withPWAInit({
   dest: "public",
   register: true,
-  skipWaiting: true,
   disable: process.env.NODE_ENV === "development",
+  cacheOnFrontEndNav: true,
+  cacheStartUrl: true,
+  dynamicStartUrl: false,
+  reloadOnOnline: false,
   fallbacks: {
     document: "/_offline",
   },
-  // Add buildExcludes to prevent service worker caching of build artifacts
-  buildExcludes: [/middleware-manifest\.json$/],
-  // Precache important pages
-  publicExcludes: ['!robots.txt'],
-  runtimeCaching: [
-    {
-      urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
-      handler: "CacheFirst",
-      options: {
-        cacheName: "google-fonts",
-        expiration: {
-          maxEntries: 10,
-          maxAgeSeconds: 365 * 24 * 60 * 60, // 1 year
+  workboxOptions: {
+    disableDevLogs: true,
+    cleanupOutdatedCaches: true,
+    skipWaiting: true,
+    clientsClaim: true,
+    // Runtime caching strategies
+    runtimeCaching: [
+      {
+        urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
+        handler: "CacheFirst",
+        options: {
+          cacheName: "google-fonts",
+          expiration: {
+            maxEntries: 10,
+            maxAgeSeconds: 365 * 24 * 60 * 60, // 1 year
+          },
         },
       },
-    },
-    {
-      urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp|ico|avif)$/i,
-      handler: "CacheFirst",
-      options: {
-        cacheName: "images",
-        expiration: {
-          maxEntries: 100,
-          maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
+      {
+        urlPattern: /\.(?:png|jpg|jpeg|svg|gif|webp|ico|avif)$/i,
+        handler: "CacheFirst",
+        options: {
+          cacheName: "images",
+          expiration: {
+            maxEntries: 100,
+            maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
+          },
         },
       },
-    },
-    {
-      urlPattern: /\.(?:js|css|woff|woff2|ttf|otf|eot)$/i,
-      handler: "StaleWhileRevalidate",
-      options: {
-        cacheName: "static-resources",
-        expiration: {
-          maxEntries: 100,
-          maxAgeSeconds: 7 * 24 * 60 * 60, // 7 days
+      {
+        urlPattern: /\.(?:js|css|woff|woff2|ttf|otf|eot)$/i,
+        handler: "StaleWhileRevalidate",
+        options: {
+          cacheName: "static-resources",
+          expiration: {
+            maxEntries: 100,
+            maxAgeSeconds: 7 * 24 * 60 * 60, // 7 days
+          },
         },
       },
-    },
-    // Cache Next.js data and build files
-    {
-      urlPattern: /\/_next\/data\/.*/i,
-      handler: "StaleWhileRevalidate",
-      options: {
-        cacheName: "next-data",
-        expiration: {
-          maxEntries: 50,
-          maxAgeSeconds: 24 * 60 * 60, // 24 hours
+      {
+        urlPattern: /\/_next\/data\/.*/i,
+        handler: "StaleWhileRevalidate",
+        options: {
+          cacheName: "next-data",
+          expiration: {
+            maxEntries: 50,
+            maxAgeSeconds: 24 * 60 * 60, // 24 hours
+          },
         },
       },
-    },
-    {
-      urlPattern: /\/_next\/static\/.*/i,
-      handler: "CacheFirst",
-      options: {
-        cacheName: "next-static",
-        expiration: {
-          maxEntries: 100,
-          maxAgeSeconds: 365 * 24 * 60 * 60, // 1 year
+      {
+        urlPattern: /\/_next\/static\/.*/i,
+        handler: "CacheFirst",
+        options: {
+          cacheName: "next-static",
+          expiration: {
+            maxEntries: 100,
+            maxAgeSeconds: 365 * 24 * 60 * 60, // 1 year
+          },
         },
       },
-    },
-    // Cache HTML pages with network-first strategy but short timeout
-    {
-      urlPattern: /^https?:\/\/[^/]+\/(?:home|emergency|learn|quiz|kit|contacts|share-location|settings|_offline)(?:\/.*)?$/i,
-      handler: "NetworkFirst",
-      options: {
-        cacheName: "pages",
-        networkTimeoutSeconds: 2, // Faster fallback to cache
-        expiration: {
-          maxEntries: 100,
-          maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days for offline persistence
+      // CRITICAL: Cache emergency pages with CacheFirst for instant offline access
+      {
+        urlPattern: ({ url }) => {
+          return url.pathname.startsWith('/emergency/') && !url.pathname.includes('.');
         },
-        cacheableResponse: {
-          statuses: [0, 200],
-        },
-      },
-    },
-    // Cache dynamic emergency type pages - critical for offline
-    {
-      urlPattern: /^https?:\/\/[^/]+\/emergency\/[^/?]+$/i,
-      handler: "CacheFirst",
-      options: {
-        cacheName: "emergency-pages",
-        expiration: {
-          maxEntries: 50,
-          maxAgeSeconds: 90 * 24 * 60 * 60, // 90 days - critical offline content
-        },
-        cacheableResponse: {
-          statuses: [0, 200],
+        handler: "CacheFirst",
+        options: {
+          cacheName: "emergency-pages",
+          expiration: {
+            maxEntries: 50,
+            maxAgeSeconds: 90 * 24 * 60 * 60, // 90 days
+          },
+          cacheableResponse: {
+            statuses: [0, 200],
+          },
         },
       },
-    },
-    // Cache root and home page
-    {
-      urlPattern: /^https?:\/\/[^/]+\/?$/i,
-      handler: "NetworkFirst",
-      options: {
-        cacheName: "root-page",
-        networkTimeoutSeconds: 2,
-        expiration: {
-          maxEntries: 10,
-          maxAgeSeconds: 7 * 24 * 60 * 60, // 7 days
-        },
-        cacheableResponse: {
-          statuses: [0, 200],
-        },
-      },
-    },
-    // Cache API routes and dynamic content
-    {
-      urlPattern: /\/api\/.*/i,
-      handler: "NetworkFirst",
-      options: {
-        cacheName: "api-cache",
-        networkTimeoutSeconds: 5,
-        expiration: {
-          maxEntries: 50,
-          maxAgeSeconds: 5 * 60, // 5 minutes
+      // Cache all pages with NetworkFirst for offline fallback
+      {
+        urlPattern: ({ request }) => request.mode === 'navigate',
+        handler: "NetworkFirst",
+        options: {
+          cacheName: "pages",
+          networkTimeoutSeconds: 2,
+          expiration: {
+            maxEntries: 100,
+            maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
+          },
+          cacheableResponse: {
+            statuses: [0, 200],
+          },
         },
       },
-    },
-    // Cache everything else with network-first but allow offline fallback
-    {
-      urlPattern: /^https?:\/\/.*/i,
-      handler: "NetworkFirst",
-      options: {
-        cacheName: "others",
-        networkTimeoutSeconds: 2, // Faster fallback to cache for better offline experience
-        expiration: {
-          maxEntries: 200,
-          maxAgeSeconds: 7 * 24 * 60 * 60, // 7 days
-        },
-        cacheableResponse: {
-          statuses: [0, 200],
+      // Cache API calls briefly
+      {
+        urlPattern: /\/api\/.*/i,
+        handler: "NetworkFirst",
+        options: {
+          cacheName: "api-cache",
+          networkTimeoutSeconds: 5,
+          expiration: {
+            maxEntries: 50,
+            maxAgeSeconds: 5 * 60, // 5 minutes
+          },
         },
       },
-    },
-  ],
+    ],
+  },
 });
 
 const nextConfig: NextConfig = {
@@ -191,9 +166,6 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  
-  // Optimize for offline-first
-  output: "standalone",
   
   // Image optimization
   images: {
