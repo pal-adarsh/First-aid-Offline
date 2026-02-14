@@ -17,6 +17,35 @@ const withPWA = withPWAInit({
     cleanupOutdatedCaches: true,
     skipWaiting: true,
     clientsClaim: true,
+    // Additional URLs to precache (beyond what Next.js auto-detects)
+    additionalManifestEntries: [
+      // Core app pages
+      { url: '/', revision: '1' },
+      { url: '/home', revision: '1' },
+      { url: '/quiz', revision: '1' },
+      { url: '/learn', revision: '1' },
+      { url: '/kit', revision: '1' },
+      { url: '/contacts', revision: '1' },
+      { url: '/settings', revision: '1' },
+      { url: '/share-location', revision: '1' },
+      { url: '/_offline', revision: '1' },
+      // Explicitly precache all emergency scenario routes
+      { url: '/emergency', revision: '1' },
+      { url: '/emergency/snake-bite', revision: '1' },
+      { url: '/emergency/burns', revision: '1' },
+      { url: '/emergency/heatstroke', revision: '1' },
+      { url: '/emergency/fractures', revision: '1' },
+      { url: '/emergency/bleeding', revision: '1' },
+      { url: '/emergency/heart-attack', revision: '1' },
+      { url: '/emergency/choking', revision: '1' },
+      { url: '/emergency/stroke', revision: '1' },
+      { url: '/emergency/electric-shock', revision: '1' },
+      { url: '/emergency/drowning', revision: '1' },
+      { url: '/emergency/seizures', revision: '1' },
+      { url: '/emergency/fainting', revision: '1' },
+      { url: '/emergency/fatigue', revision: '1' },
+      { url: '/emergency/dehydration', revision: '1' },
+    ],
     // Runtime caching strategies
     runtimeCaching: [
       {
@@ -74,14 +103,16 @@ const withPWA = withPWAInit({
           },
         },
       },
-      // CRITICAL: Cache emergency pages with CacheFirst for instant offline access
+      // CRITICAL: Cache emergency pages with NetworkFirst but fast fallback
+      // This ensures updated content when online, but instant offline access
       {
         urlPattern: ({ url }) => {
           return url.pathname.startsWith('/emergency/') && !url.pathname.includes('.');
         },
-        handler: "CacheFirst",
+        handler: "NetworkFirst",
         options: {
           cacheName: "emergency-pages",
+          networkTimeoutSeconds: 1, // Fast timeout for instant offline fallback
           expiration: {
             maxEntries: 50,
             maxAgeSeconds: 90 * 24 * 60 * 60, // 90 days

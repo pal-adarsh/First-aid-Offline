@@ -136,16 +136,17 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <head>
+        <link rel="icon" href="/ambulance.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" sizes="180x180" href="/icons/icon-192.png" />
         <link rel="icon" type="image/png" sizes="32x32" href="/icons/icon-192.png" />
         <link rel="icon" type="image/png" sizes="16x16" href="/icons/icon-192.png" />
-        <link rel="shortcut icon" href="/icons/icon.png" />
+        <link rel="shortcut icon" href="/ambulance.svg" />
         <link rel="canonical" href="https://first-aid-help.app" />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="application-name" content="First Aid Help" />
         <meta name="apple-mobile-web-app-title" content="First Aid Help" />
-        <meta name="msapplication-TileColor" content="#0f172a" />
+        <meta name="msapplication-TileColor" content="#dc2626" />
         <meta name="msapplication-tap-highlight" content="no" />
         {/* Security Headers */}
         <meta httpEquiv="X-Content-Type-Options" content="nosniff" />

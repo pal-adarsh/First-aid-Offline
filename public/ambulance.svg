@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Background -->
+  <rect width="512" height="512" fill="#dc2626" rx="80"/>
+  
+  <!-- Ambulance body -->
+  <g transform="translate(256 256)">
+    <!-- Main body -->
+    <rect x="-180" y="-80" width="360" height="160" fill="#ffffff" rx="20"/>
+    
+    <!-- Cabin -->
+    <path d="M -180,-80 L -180,20 L -120,20 L -120,-50 Z" fill="#e8e8e8"/>
+    
+    <!-- Red cross (centered) -->
+    <rect x="-30" y="-50" width="60" height="25" fill="#dc2626" rx="5"/>
+    <rect x="-17.5" y="-70" width="35" height="65" fill="#dc2626" rx="5"/>
+    
+    <!-- Windows -->
+    <rect x="-170" y="-70" width="45" height="35" fill="#60a5fa" rx="8"/>
+    <rect x="60" y="-70" width="80" height="35" fill="#60a5fa" rx="8"/>
+    <rect x="160" y="-70" width="15" height="35" fill="#60a5fa" rx="4"/>
+    
+    <!-- Wheels -->
+    <g id="wheel">
+      <circle r="35" fill="#1e293b"/>
+      <circle r="20" fill="#475569"/>
+      <circle r="10" fill="#94a3b8"/>
+    </g>
+    <use href="#wheel" transform="translate(-130 80)"/>
+    <use href="#wheel" transform="translate(130 80)"/>
+    
+    <!-- Emergency lights on top -->
+    <rect x="-160" y="-100" width="30" height="15" fill="#ef4444" rx="7" opacity="0.95"/>
+    <rect x="130" y="-100" width="30" height="15" fill="#3b82f6" rx="7" opacity="0.95"/>
+    
+    <!-- Details -->
+    <rect x="-100" y="30" width="200" height="8" fill="#e8e8e8" rx="4"/>
+  </g>
+</svg>
