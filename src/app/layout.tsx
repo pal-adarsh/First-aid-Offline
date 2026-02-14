@@ -4,8 +4,8 @@ import "./globals.css";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ClientProviders } from "@/components/ClientProviders";
 import { ServiceWorkerMonitor } from "@/components/ServiceWorkerMonitor";
-import { 
-  Navbar, 
+import {
+  Navbar,
   PWAUpdateNotification,
   EmergencyAssistance,
   InstallBanner
@@ -153,9 +153,7 @@ export default function RootLayout({
         <meta httpEquiv="X-Frame-Options" content="DENY" />
         <meta httpEquiv="X-XSS-Protection" content="1; mode=block" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
-        {/* Preconnect for performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        {/* Fonts are loaded at build time via next/font/google — no preconnect needed */}
       </head>
       <body
         className={`${orbitron.variable} ${rajdhani.variable} antialiased font-body bg-white dark:bg-slate-900`}

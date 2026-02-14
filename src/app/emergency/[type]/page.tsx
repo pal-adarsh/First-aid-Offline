@@ -10,6 +10,9 @@
 import { EmergencyCategory } from "@/types";
 import EmergencyGuidanceClient from "./EmergencyGuidanceClient";
 
+// Prevent runtime SSR for unknown slugs — only pre-rendered routes are valid
+export const dynamicParams = false;
+
 interface EmergencyGuidancePageProps {
   params: Promise<{
     type: string;
@@ -47,7 +50,7 @@ export async function generateStaticParams() {
 
 export default async function EmergencyGuidancePage({ params }: EmergencyGuidancePageProps) {
   const { type } = await params;
-  
+
   return <EmergencyGuidanceClient type={type} />;
 }
 

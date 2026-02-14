@@ -32,7 +32,8 @@ interface EmergencyGuidanceClientProps {
 
 export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClientProps) {
   const { language, t } = useLanguage();
-  const isOffline = useOffline();
+  const { isOnline } = useOffline();
+  const isOffline = !isOnline;
   const { shareLocation, isSharing } = useLocation();
 
   // Get emergency data
@@ -141,7 +142,7 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
         />
       </div>
 
-      
+
 
       {/* Offline indicator */}
       <AnimatePresence>
@@ -167,8 +168,8 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
           emergency.severity === "critical"
             ? "bg-red-950/80 border-red-900/50"
             : emergency.severity === "high"
-            ? "bg-amber-950/80 border-amber-900/50"
-            : "bg-slate-900/80 border-slate-800"
+              ? "bg-amber-950/80 border-amber-900/50"
+              : "bg-slate-900/80 border-slate-800"
         )}
       >
         <div className="max-w-4xl mx-auto px-4 py-4 md:py-6">
@@ -257,7 +258,7 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
             {/* Step card */}
             <div className="relative group flex-1">
               <div className="absolute inset-0 bg-linear-to-br from-blue-600/5 to-purple-600/5 rounded-4xl blur-xl group-hover:opacity-100 transition-opacity opacity-0" />
-              
+
               <div className="relative h-full bg-slate-900/50 backdrop-blur-2xl border-2 border-white/10 rounded-4xl p-6 md:p-12 flex flex-col items-center text-center shadow-2xl">
                 <div className="flex items-center gap-3 mb-6 md:mb-8 px-4 py-2 bg-white/5 rounded-2xl border border-white/10">
                   <span className="text-[10px] font-black text-blue-400 uppercase tracking-[0.2em] font-rajdhani">
@@ -306,8 +307,8 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
                     onClick={isSpeaking ? stop : handleSpeak}
                     className={clsx(
                       "mt-auto flex items-center gap-3 md:gap-4 px-6 md:px-8 py-4 md:py-5 rounded-3xl font-orbitron font-black uppercase tracking-widest text-xs md:text-sm transition-all duration-300",
-                      isSpeaking 
-                        ? "bg-slate-700 text-white border-2 border-white/20" 
+                      isSpeaking
+                        ? "bg-slate-700 text-white border-2 border-white/20"
                         : "bg-blue-600 text-white shadow-lg shadow-blue-600/30 hover:bg-blue-500"
                     )}
                   >
@@ -471,7 +472,7 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
                               ? "bg-red-500/10 text-red-400 border-red-500/20"
                               : "bg-slate-700/50 text-slate-400 border-slate-600/30"
                           )}>
-                             {item.essential || item.required ? "Essential" : "Optional"}
+                            {item.essential || item.required ? "Essential" : "Optional"}
                           </div>
                         </div>
                         {item.alternatives && item.alternatives.length > 0 && (

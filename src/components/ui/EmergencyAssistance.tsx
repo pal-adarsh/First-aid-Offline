@@ -2,11 +2,11 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence, useReducedMotion, Variants } from 'framer-motion';
-import { 
-  Ambulance, 
-  Phone, 
-  ShieldAlert, 
-  Flame, 
+import {
+  Ambulance,
+  Phone,
+  ShieldAlert,
+  Flame,
   AlertCircle,
   X,
   HeartPulse,
@@ -48,7 +48,7 @@ const iconStyles: Record<string, string> = {
 };
 
 const EmergencyService = ({ name, number, icon: Icon, className, type = 'medical' }: ServiceProps) => (
-  <motion.div 
+  <motion.div
     variants={{
       hidden: { opacity: 0, y: 10, scale: 0.98 },
       visible: { opacity: 1, y: 0, scale: 1 }
@@ -74,7 +74,7 @@ const EmergencyService = ({ name, number, icon: Icon, className, type = 'medical
         </p>
       </div>
     </div>
-    
+
     <a
       href={`tel:${number.replace(/\D/g, '')}`}
       className={clsx(
@@ -124,19 +124,19 @@ export function EmergencyAssistance() {
         {/* Radar Rings */}
         {!shouldReduceMotion && (
           <>
-            <motion.div 
+            <motion.div
               animate={{ scale: [1, 2], opacity: [0.5, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut" }}
               className="absolute inset-0 bg-red-500 rounded-full"
             />
-            <motion.div 
+            <motion.div
               animate={{ scale: [1, 1.5], opacity: [0.5, 0] }}
               transition={{ duration: 1.5, repeat: Infinity, ease: "easeOut", delay: 0.5 }}
               className="absolute inset-0 bg-red-500 rounded-full"
             />
           </>
         )}
-        
+
         <motion.button
           onClick={() => setIsOpen(true)}
           whileHover={{ scale: 1.1 }}
@@ -157,28 +157,28 @@ export function EmergencyAssistance() {
       {/* Emergency Panel */}
       <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} size="xl">
         <div className="bg-white dark:bg-slate-900 overflow-hidden flex flex-col max-h-[85vh]">
-          
+
           {/* Header - Medical Dashboard Style */}
           <div className="relative bg-slate-900 text-white p-6 shrink-0 overflow-hidden">
-            <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20" />
+            <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'repeating-conic-gradient(rgba(255,255,255,0.06) 0% 25%, transparent 0% 50%)', backgroundSize: '4px 4px' }} />
             <div className="absolute top-0 right-0 p-32 bg-red-600/20 blur-[60px] rounded-full pointer-events-none" />
-            
+
             <div className="relative z-10 flex items-center justify-between">
               <div className="flex items-center gap-3">
-                 <div className="p-2 bg-red-600 rounded-lg">
-                    <Siren className="w-6 h-6 animate-pulse" />
-                 </div>
-                 <div>
-                    <h2 className="font-orbitron text-xl font-bold uppercase tracking-wider leading-none mb-1">
-                      Emergency Mode
-                    </h2>
-                    <p className="text-slate-400 text-xs font-rajdhani uppercase tracking-widest">
-                      System Active • {new Date().toLocaleTimeString()}
-                    </p>
-                 </div>
+                <div className="p-2 bg-red-600 rounded-lg">
+                  <Siren className="w-6 h-6 animate-pulse" />
+                </div>
+                <div>
+                  <h2 className="font-orbitron text-xl font-bold uppercase tracking-wider leading-none mb-1">
+                    Emergency Mode
+                  </h2>
+                  <p className="text-slate-400 text-xs font-rajdhani uppercase tracking-widest">
+                    System Active • {new Date().toLocaleTimeString()}
+                  </p>
+                </div>
               </div>
-              
-              <button 
+
+              <button
                 onClick={() => setIsOpen(false)}
                 className="p-2 bg-white/10 hover:bg-white/20 rounded-full transition-colors backdrop-blur-sm"
               >
@@ -188,10 +188,10 @@ export function EmergencyAssistance() {
           </div>
 
           <div className="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-6 space-y-6">
-            
+
             {/* Location Module */}
             {location && (
-              <motion.div 
+              <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 animate={{ opacity: 1, y: 0 }}
                 className="bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-slate-200 dark:border-slate-700 p-1"
@@ -224,62 +224,62 @@ export function EmergencyAssistance() {
 
             {/* Quick Dial Grid */}
             <div>
-               <h3 className="flex items-center gap-2 text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">
-                 <Zap className="w-4 h-4 text-amber-500" />
-                 Quick Dial
-               </h3>
-               <motion.div 
-                 variants={listVariants}
-                 initial="hidden"
-                 animate="visible"
-                 className="grid grid-cols-1 md:grid-cols-2 gap-3"
-               >
-                 <EmergencyService name="Ambulance" number="108" icon={Ambulance} type="medical" className="md:col-span-2" />
-                 <EmergencyService name="Police" number="100" icon={ShieldAlert} type="police" />
-                 <EmergencyService name="Fire" number="101" icon={Flame} type="fire" />
-                 <EmergencyService name="Poison Control" number="1800-11-6117" icon={ShieldAlert} type="danger" />
-                 <EmergencyService name="Suicide Prevention" number="9152-987-821" icon={LifeBuoy} type="mental-health" />
-               </motion.div>
+              <h3 className="flex items-center gap-2 text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">
+                <Zap className="w-4 h-4 text-amber-500" />
+                Quick Dial
+              </h3>
+              <motion.div
+                variants={listVariants}
+                initial="hidden"
+                animate="visible"
+                className="grid grid-cols-1 md:grid-cols-2 gap-3"
+              >
+                <EmergencyService name="Ambulance" number="108" icon={Ambulance} type="medical" className="md:col-span-2" />
+                <EmergencyService name="Police" number="100" icon={ShieldAlert} type="police" />
+                <EmergencyService name="Fire" number="101" icon={Flame} type="fire" />
+                <EmergencyService name="Poison Control" number="1800-11-6117" icon={ShieldAlert} type="danger" />
+                <EmergencyService name="Suicide Prevention" number="9152-987-821" icon={LifeBuoy} type="mental-health" />
+              </motion.div>
             </div>
 
             {/* Emergency Protocol - Stepper UI */}
             <div className="pt-2">
-               <h3 className="flex items-center gap-2 text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">
-                 <Info className="w-4 h-4 text-blue-500" />
-                 Action Protocol
-               </h3>
-               
-               <div className="bg-slate-50 dark:bg-slate-800/30 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 relative overflow-hidden">
-                 <div className="absolute top-0 left-9 bottom-0 w-px bg-slate-200 dark:bg-slate-700" />
-                 
-                 <div className="space-y-6 relative z-10">
-                   {[
-                     "Stay calm. Assess safety.",
-                     "Call relevant emergency service.",
-                     "Share location coordinates above.",
-                     "Do not hang up until instructed."
-                   ].map((step, i) => (
-                     <div key={i} className="flex gap-4 items-center">
-                       <div className="w-7 h-7 rounded-full bg-white dark:bg-slate-700 border-2 border-slate-200 dark:border-slate-600 flex items-center justify-center shrink-0 text-xs font-bold text-slate-500 shadow-sm z-10">
-                         {i + 1}
-                       </div>
-                       <p className="font-rajdhani font-medium text-lg text-slate-700 dark:text-slate-300">
-                         {step}
-                       </p>
-                     </div>
-                   ))}
-                 </div>
-               </div>
+              <h3 className="flex items-center gap-2 text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">
+                <Info className="w-4 h-4 text-blue-500" />
+                Action Protocol
+              </h3>
+
+              <div className="bg-slate-50 dark:bg-slate-800/30 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 relative overflow-hidden">
+                <div className="absolute top-0 left-9 bottom-0 w-px bg-slate-200 dark:bg-slate-700" />
+
+                <div className="space-y-6 relative z-10">
+                  {[
+                    "Stay calm. Assess safety.",
+                    "Call relevant emergency service.",
+                    "Share location coordinates above.",
+                    "Do not hang up until instructed."
+                  ].map((step, i) => (
+                    <div key={i} className="flex gap-4 items-center">
+                      <div className="w-7 h-7 rounded-full bg-white dark:bg-slate-700 border-2 border-slate-200 dark:border-slate-600 flex items-center justify-center shrink-0 text-xs font-bold text-slate-500 shadow-sm z-10">
+                        {i + 1}
+                      </div>
+                      <p className="font-rajdhani font-medium text-lg text-slate-700 dark:text-slate-300">
+                        {step}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
 
             {/* Disclaimer */}
             <div className="p-4 bg-red-50 dark:bg-red-950/20 rounded-xl border border-red-100 dark:border-red-900/30 flex gap-3">
-               <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
-               <p className="text-xs text-red-800 dark:text-red-200 leading-relaxed">
-                 <span className="font-bold">Disclaimer:</span> This app is a tool. In life-threatening situations, prioritize calling local authorities immediately over using app features.
-               </p>
+              <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+              <p className="text-xs text-red-800 dark:text-red-200 leading-relaxed">
+                <span className="font-bold">Disclaimer:</span> This app is a tool. In life-threatening situations, prioritize calling local authorities immediately over using app features.
+              </p>
             </div>
-          
+
           </div>
         </div>
       </Modal>

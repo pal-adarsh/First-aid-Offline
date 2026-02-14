@@ -17,35 +17,9 @@ const withPWA = withPWAInit({
     cleanupOutdatedCaches: true,
     skipWaiting: true,
     clientsClaim: true,
-    // Additional URLs to precache (beyond what Next.js auto-detects)
-    additionalManifestEntries: [
-      // Core app pages
-      { url: '/', revision: '1' },
-      { url: '/home', revision: '1' },
-      { url: '/quiz', revision: '1' },
-      { url: '/learn', revision: '1' },
-      { url: '/kit', revision: '1' },
-      { url: '/contacts', revision: '1' },
-      { url: '/settings', revision: '1' },
-      { url: '/share-location', revision: '1' },
-      { url: '/_offline', revision: '1' },
-      // Explicitly precache all emergency scenario routes
-      { url: '/emergency', revision: '1' },
-      { url: '/emergency/snake-bite', revision: '1' },
-      { url: '/emergency/burns', revision: '1' },
-      { url: '/emergency/heatstroke', revision: '1' },
-      { url: '/emergency/fractures', revision: '1' },
-      { url: '/emergency/bleeding', revision: '1' },
-      { url: '/emergency/heart-attack', revision: '1' },
-      { url: '/emergency/choking', revision: '1' },
-      { url: '/emergency/stroke', revision: '1' },
-      { url: '/emergency/electric-shock', revision: '1' },
-      { url: '/emergency/drowning', revision: '1' },
-      { url: '/emergency/seizures', revision: '1' },
-      { url: '/emergency/fainting', revision: '1' },
-      { url: '/emergency/fatigue', revision: '1' },
-      { url: '/emergency/dehydration', revision: '1' },
-    ],
+    // Note: additionalManifestEntries removed to avoid duplicating
+    // auto-generated precache entries. Runtime caching + usePagePreload
+    // hook ensure all pages are cached for offline access.
     // Runtime caching strategies
     runtimeCaching: [
       {
@@ -197,7 +171,7 @@ const withPWA = withPWAInit({
 const nextConfig: NextConfig = {
   reactStrictMode: true,
   poweredByHeader: false,
-  
+
   // Security headers
   async headers() {
     return [
@@ -236,21 +210,21 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  
+
   // Image optimization
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048, 3840],
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384],
   },
-  
+
   // Compiler options
   compiler: {
     removeConsole: process.env.NODE_ENV === 'production' ? {
       exclude: ['error', 'warn'],
     } : false,
   },
-  
+
   // Turbopack config to silence the warning
   turbopack: {},
 };
