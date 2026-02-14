@@ -17,9 +17,36 @@ const withPWA = withPWAInit({
     cleanupOutdatedCaches: true,
     skipWaiting: true,
     clientsClaim: true,
-    // Note: additionalManifestEntries removed to avoid duplicating
-    // auto-generated precache entries. Runtime caching + usePagePreload
-    // hook ensure all pages are cached for offline access.
+    // Precache critical pages for immediate offline availability
+    // Using revision: null lets Workbox auto-generate hash-based revisions
+    additionalManifestEntries: [
+      // Core app pages
+      { url: '/', revision: null },
+      { url: '/home', revision: null },
+      { url: '/quiz', revision: null },
+      { url: '/learn', revision: null },
+      { url: '/kit', revision: null },
+      { url: '/contacts', revision: null },
+      { url: '/settings', revision: null },
+      { url: '/share-location', revision: null },
+      { url: '/_offline', revision: null },
+      // All emergency scenario routes - CRITICAL for offline-first
+      { url: '/emergency', revision: null },
+      { url: '/emergency/snake-bite', revision: null },
+      { url: '/emergency/burns', revision: null },
+      { url: '/emergency/heatstroke', revision: null },
+      { url: '/emergency/fractures', revision: null },
+      { url: '/emergency/bleeding', revision: null },
+      { url: '/emergency/heart-attack', revision: null },
+      { url: '/emergency/choking', revision: null },
+      { url: '/emergency/stroke', revision: null },
+      { url: '/emergency/electric-shock', revision: null },
+      { url: '/emergency/drowning', revision: null },
+      { url: '/emergency/seizures', revision: null },
+      { url: '/emergency/fainting', revision: null },
+      { url: '/emergency/fatigue', revision: null },
+      { url: '/emergency/dehydration', revision: null },
+    ],
     // Runtime caching strategies
     runtimeCaching: [
       {
