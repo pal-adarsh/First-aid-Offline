@@ -9,9 +9,11 @@
 
 import { EmergencyCategory } from "@/types";
 import EmergencyGuidanceClient from "./EmergencyGuidanceClient";
+import { emergencyData } from "@/data/emergencies";
 
 // Prevent runtime SSR for unknown slugs — only pre-rendered routes are valid
 export const dynamicParams = false;
+export const dynamic = "force-static";
 
 interface EmergencyGuidancePageProps {
   params: Promise<{
@@ -25,25 +27,8 @@ interface EmergencyGuidancePageProps {
  * making them available offline without needing to visit them first
  */
 export async function generateStaticParams() {
-  // List all emergency scenarios that should be pre-rendered
-  const emergencyTypes: EmergencyCategory[] = [
-    'snake-bite',
-    'burns',
-    'heatstroke',
-    'fractures',
-    'bleeding',
-    'heart-attack',
-    'choking',
-    'stroke',
-    'electric-shock',
-    'drowning',
-    'seizures',
-    'fainting',
-    'fatigue',
-    'dehydration',
-  ];
-
-  return emergencyTypes.map((type) => ({
+  // Use keys from emergencyData to ensure all scenarios are pre-rendered
+  return Object.keys(emergencyData).map((type) => ({
     type: type,
   }));
 }

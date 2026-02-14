@@ -18,37 +18,29 @@ const withPWA = withPWAInit({
     skipWaiting: true,
     clientsClaim: true,
     // Precache critical pages for immediate offline availability
-    // Using revision: null lets Workbox auto-generate hash-based revisions
+    // Minimal precache list to prevent broken installs
     additionalManifestEntries: [
-      // Core app pages
       { url: '/', revision: null },
       { url: '/home', revision: null },
-      { url: '/quiz', revision: null },
-      { url: '/learn', revision: null },
-      { url: '/kit', revision: null },
-      { url: '/contacts', revision: null },
-      { url: '/settings', revision: null },
-      { url: '/share-location', revision: null },
       { url: '/_offline', revision: null },
-      // All emergency scenario routes - CRITICAL for offline-first
-      { url: '/emergency', revision: null },
-      { url: '/emergency/snake-bite', revision: null },
-      { url: '/emergency/burns', revision: null },
-      { url: '/emergency/heatstroke', revision: null },
-      { url: '/emergency/fractures', revision: null },
-      { url: '/emergency/bleeding', revision: null },
-      { url: '/emergency/heart-attack', revision: null },
-      { url: '/emergency/choking', revision: null },
-      { url: '/emergency/stroke', revision: null },
-      { url: '/emergency/electric-shock', revision: null },
-      { url: '/emergency/drowning', revision: null },
-      { url: '/emergency/seizures', revision: null },
-      { url: '/emergency/fainting', revision: null },
-      { url: '/emergency/fatigue', revision: null },
-      { url: '/emergency/dehydration', revision: null },
     ],
     // Runtime caching strategies
     runtimeCaching: [
+      // CRITICAL: Cache RSC payloads for App Router navigation
+      {
+        urlPattern: ({ url }) => url.searchParams.has('_rsc'),
+        handler: "StaleWhileRevalidate",
+        options: {
+          cacheName: "rsc-data",
+          expiration: {
+            maxEntries: 100,
+            maxAgeSeconds: 24 * 60 * 60, // 24 hours
+          },
+          cacheableResponse: {
+            statuses: [0, 200],
+          },
+        },
+      },
       {
         urlPattern: /^https:\/\/fonts\.(?:googleapis|gstatic)\.com\/.*/i,
         handler: "CacheFirst",
@@ -73,7 +65,7 @@ const withPWA = withPWAInit({
       },
       {
         urlPattern: /\.(?:js|css|woff|woff2|ttf|otf|eot)$/i,
-        handler: "StaleWhileRevalidate",
+        handler: "CacheFirst",
         options: {
           cacheName: "static-resources",
           expiration: {
@@ -104,16 +96,15 @@ const withPWA = withPWAInit({
           },
         },
       },
-      // CRITICAL: Cache emergency pages with NetworkFirst but fast fallback
-      // This ensures updated content when online, but instant offline access
+      // CRITICAL: Cache emergency pages with StaleWhileRevalidate for instant offline access
+      // Since these are now static, we can serve cached content immediately while updating in background
       {
         urlPattern: ({ url }) => {
           return url.pathname.startsWith('/emergency/') && !url.pathname.includes('.');
         },
-        handler: "NetworkFirst",
+        handler: "StaleWhileRevalidate",
         options: {
           cacheName: "emergency-pages",
-          networkTimeoutSeconds: 1, // Fast timeout for instant offline fallback
           expiration: {
             maxEntries: 50,
             maxAgeSeconds: 90 * 24 * 60 * 60, // 90 days
@@ -126,10 +117,9 @@ const withPWA = withPWAInit({
       // Cache all pages with NetworkFirst for offline fallback
       {
         urlPattern: ({ request }) => request.mode === 'navigate',
-        handler: "NetworkFirst",
+        handler: "StaleWhileRevalidate",
         options: {
           cacheName: "pages",
-          networkTimeoutSeconds: 2,
           expiration: {
             maxEntries: 100,
             maxAgeSeconds: 30 * 24 * 60 * 60, // 30 days
@@ -165,10 +155,9 @@ const withPWA = withPWAInit({
           ];
           return pathsToCache.some(path => url.pathname.startsWith(path));
         },
-        handler: "NetworkFirst",
+        handler: "StaleWhileRevalidate",
         options: {
           cacheName: "app-pages",
-          networkTimeoutSeconds: 3,
           expiration: {
             maxEntries: 50,
             maxAgeSeconds: 30 * 24 * 60 * 60,

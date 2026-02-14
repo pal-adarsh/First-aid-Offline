@@ -27,7 +27,7 @@ export function ServiceWorkerMonitor() {
       .then((registration) => {
         console.log('[SW Monitor] Service Worker registered:', registration);
         setSWStatus('registered');
-        
+
         // Log cache names for debugging
         if (typeof caches !== 'undefined') {
           caches.keys().then((cacheNames) => {
@@ -60,13 +60,13 @@ export function ServiceWorkerMonitor() {
     });
   }, []);
 
-  // Only show in development or if there's an error
-  if (process.env.NODE_ENV === 'production' && swStatus === 'registered') {
+  // Only show in development
+  if (process.env.NODE_ENV === 'production') {
     return null;
   }
 
   return (
-    <div 
+    <div
       className="fixed bottom-2 right-2 z-[9999] text-xs bg-slate-900/90 text-white p-2 rounded-lg border border-slate-700 max-w-xs"
       style={{ fontSize: '10px' }}
     >
@@ -74,9 +74,9 @@ export function ServiceWorkerMonitor() {
       <div className="space-y-1">
         <div>Status: <span className={
           swStatus === 'registered' ? 'text-green-400' :
-          swStatus === 'error' ? 'text-red-400' :
-          swStatus === 'not-supported' ? 'text-yellow-400' :
-          'text-blue-400'
+            swStatus === 'error' ? 'text-red-400' :
+              swStatus === 'not-supported' ? 'text-yellow-400' :
+                'text-blue-400'
         }>{swStatus}</span></div>
         {errorMessage && (
           <div className="text-red-400">Error: {errorMessage}</div>

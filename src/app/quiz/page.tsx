@@ -561,6 +561,1072 @@ const allQuestions: QuizQuestion[] = [
       'Continue CPR until: help arrives, the person starts breathing, or you are physically unable to continue. If possible, switch with another rescuer.',
     type: 'true-false',
   },
+
+  // Additional Snake Bite Questions
+  {
+    id: 'sb4',
+    category: 'Snake Bite',
+    categoryIcon: '🐍',
+    question: 'What is the best way to identify a venomous snake for medical treatment?',
+    options: [
+      'Catch the snake and bring it to the hospital',
+      'Take a photo from a safe distance',
+      'Describe the snakes color only',
+      'It doesnt matter, all snake bites are treated the same',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Take a photo from at least 6 feet away. Never try to catch or kill the snake. Photos help doctors identify the species and choose the right antivenom.',
+    type: 'mcq',
+  },
+  {
+    id: 'sb5',
+    category: 'Snake Bite',
+    categoryIcon: '🐍',
+    question: 'A person was bitten by a snake 30 minutes ago. What symptom indicates the bite may be venomous?',
+    options: [
+      'No symptoms at all',
+      'Severe swelling and pain at the bite site',
+      'Mild redness only',
+      'Slight itching',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Severe swelling, pain, numbness, difficulty breathing, or vision changes indicate a venomous bite. Seek emergency care immediately.',
+    type: 'mcq',
+  },
+  {
+    id: 'sb6',
+    category: 'Snake Bite',
+    categoryIcon: '🐍',
+    question: 'How long after a snake bite should antivenom be administered for maximum effectiveness?',
+    options: [
+      'Within 1 hour',
+      'Within 4 hours',
+      'Within 24 hours',
+      'Timing doesnt matter',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Antivenom is most effective within 4 hours of the bite. Time is critical - call 108/112 immediately.',
+    type: 'mcq',
+  },
+  {
+    id: 'sb7',
+    category: 'Snake Bite',
+    categoryIcon: '🐍',
+    question: 'Which of these is a dangerous myth about snake bite treatment?',
+    options: [
+      'Keep the victim calm',
+      'Call emergency services',
+      'Apply a tourniquet above the bite',
+      'Remove jewelry before swelling',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Tourniquets restrict blood flow and can cause more damage. Never apply tourniquets, cut the wound, or try to suck out venom.',
+    type: 'mcq',
+  },
+  {
+    id: 'sb8',
+    category: 'Snake Bite',
+    categoryIcon: '🐍',
+    question: 'Even non-venomous snake bites require medical attention.',
+    options: ['True', 'False'],
+    correctAnswer: 0,
+    explanation:
+      'True. All snake bites can cause infection and require proper wound care and tetanus prophylaxis.',
+    type: 'true-false',
+  },
+  {
+    id: 'sb9',
+    category: 'Snake Bite',
+    categoryIcon: '🐍',
+    question: 'What should you do while waiting for emergency services after a snake bite?',
+    options: [
+      'Have the victim walk around to stay alert',
+      'Keep the victim still and the bitten area below heart level',
+      'Elevate the bite above the heart',
+      'Apply heat to the bite',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Keep the victim calm and still. Position the bite below heart level to slow venom circulation. Movement increases heart rate and spreads venom faster.',
+    type: 'mcq',
+  },
+  {
+    id: 'sb10',
+    category: 'Snake Bite',
+    categoryIcon: '🐍',
+    question: 'Why should you mark the edge of swelling with a pen after a snake bite?',
+    options: [
+      'To make it look more serious',
+      'To track the progression of swelling',
+      'To identify the bite location',
+      'It is not necessary',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Marking helps medical professionals track how fast the venom is spreading, which indicates severity and guides treatment.',
+    type: 'mcq',
+  },
+
+  // Additional Burns Questions
+  {
+    id: 'b4',
+    category: 'Burns',
+    categoryIcon: '🔥',
+    question: 'What type of burn involves damage to all layers of skin and appears white or charred?',
+    options: [
+      'First-degree burn',
+      'Second-degree burn',
+      'Third-degree burn',
+      'Superficial burn',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Third-degree burns destroy all skin layers, may appear white, brown, or charred, and often cause numbness due to nerve damage. Always requires hospital treatment.',
+    type: 'mcq',
+  },
+  {
+    id: 'b5',
+    category: 'Burns',
+    categoryIcon: '🔥',
+    question: 'A person has a chemical burn. What should you do FIRST?',
+    options: [
+      'Apply burn cream',
+      'Cover with a bandage',
+      'Flush with water for 20+ minutes',
+      'Apply ice',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Flush chemical burns with large amounts of water for at least 20 minutes while removing contaminated clothing. This dilutes and removes the chemical.',
+    type: 'mcq',
+  },
+  {
+    id: 'b6',
+    category: 'Burns',
+    categoryIcon: '🔥',
+    question: 'Butter or oil should be applied to burns to soothe the pain.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'False! Butter, oil, and toothpaste trap heat and increase damage. Only use cool running water and sterile dressings.',
+    type: 'true-false',
+  },
+  {
+    id: 'b7',
+    category: 'Burns',
+    categoryIcon: '🔥',
+    question: 'When should you call emergency services for a burn?',
+    options: [
+      'Only for third-degree burns',
+      'Burns larger than 3 inches or on face/hands/feet/genitals',
+      'Only if the person is unconscious',
+      'Never, all burns can be treated at home',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Call 108/112 for burns larger than 3 inches, third-degree burns, chemical/electrical burns, burns on sensitive areas, or burns in children/elderly.',
+    type: 'mcq',
+  },
+  {
+    id: 'b8',
+    category: 'Burns',
+    categoryIcon: '🔥',
+    question: 'What is the correct way to treat a blister from a burn?',
+    options: [
+      'Pop it immediately to drain fluid',
+      'Leave it intact - it protects against infection',
+      'Cut it open with sterile scissors',
+      'Apply alcohol to dry it out',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Never pop blisters! They act as a natural bandage protecting against infection. If a blister breaks on its own, gently clean and cover it.',
+    type: 'mcq',
+  },
+  {
+    id: 'b9',
+    category: 'Burns',
+    categoryIcon: '🔥',
+    question: 'A person has an electrical burn. What should you do FIRST?',
+    options: [
+      'Touch them to check if they are okay',
+      'Turn off the power source',
+      'Pour water on them',
+      'Apply a bandage',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Never touch someone being electrocuted! Turn off the power source first. If you cant, use a non- conductive object(dry wood, plastic) to separate them.',
+    type: 'mcq',
+  },
+  {
+    id: 'b10',
+    category: 'Burns',
+    categoryIcon: '🔥',
+    question: 'How long does a typical second-degree burn take to heal?',
+    options: [
+      '3-6 days',
+      '1 week',
+      '2-3 weeks',
+      '2-3 months',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Second-degree burns typically heal in 2-3 weeks with proper care. First-degree burns heal in 3-6 days, while third-degree burns require surgery and months to heal.',
+    type: 'mcq',
+  },
+
+  // Additional Heatstroke Questions
+  {
+    id: 'h4',
+    category: 'Heatstroke',
+    categoryIcon: '☀️',
+    question: 'What is the key difference between heat exhaustion and heatstroke?',
+    options: [
+      'Heat exhaustion has hot, dry skin; heatstroke has cool, clammy skin',
+      'Heatstroke has hot, dry skin; heat exhaustion has cool, clammy skin',
+      'They are the same condition',
+      'Only the temperature differs',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Heatstroke = hot, dry skin (sweating stops), confusion, high temp (>103°F). Heat exhaustion = cool, clammy skin, heavy sweating, fatigue. Heatstroke is life-threatening!',
+    type: 'mcq',
+  },
+  {
+    id: 'h5',
+    category: 'Heatstroke',
+    categoryIcon: '☀️',
+    question: 'Where should you apply ice packs to cool a heatstroke victim most effectively?',
+    options: [
+      'Forehead only',
+      'Chest and stomach',
+      'Neck, armpits, and groin',
+      'Hands and feet',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Apply ice to neck, armpits, and groin where major blood vessels are close to the skin surface. This cools the blood most efficiently.',
+    type: 'mcq',
+  },
+  {
+    id: 'h6',
+    category: 'Heatstroke',
+    categoryIcon: '☀️',
+    question: 'You should give aspirin or acetaminophen to reduce fever in heatstroke.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      "False! These medications don't work for heatstroke and may cause complications. Physical cooling (water, ice, fans) is the only effective treatment.",
+    type: 'true-false',
+  },
+  {
+    id: 'h7',
+    category: 'Heatstroke',
+    categoryIcon: '☀️',
+    question: 'At what body temperature should you stop cooling a heatstroke victim?',
+    options: [
+      '98.6°F (37°C) - normal temperature',
+      '100°F (37.8°C)',
+      '102°F (38.9°C)',
+      'Continue cooling until help arrives',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Stop cooling at 102°F (38.9°C) to prevent overcooling and hypothermia. Continue monitoring temperature.',
+    type: 'mcq',
+  },
+  {
+    id: 'h8',
+    category: 'Heatstroke',
+    categoryIcon: '☀️',
+    question: 'Which group is at highest risk for heatstroke?',
+    options: [
+      'Teenagers',
+      'Young adults',
+      'Elderly, children, and outdoor workers',
+      'Only athletes',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Elderly (poor temperature regulation), children (smaller bodies), athletes, outdoor workers, and people with chronic illnesses are at highest risk.',
+    type: 'mcq',
+  },
+  {
+    id: 'h9',
+    category: 'Heatstroke',
+    categoryIcon: '☀️',
+    question: 'What should you do if a heatstroke victim becomes unconscious?',
+    options: [
+      'Give them water to drink',
+      'Place in recovery position and continue cooling',
+      'Slap their face to wake them up',
+      'Stop cooling immediately',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Place in recovery position (on their side), continue cooling, monitor breathing, and be ready to perform CPR. Never give fluids to an unconscious person.',
+    type: 'mcq',
+  },
+  {
+    id: 'h10',
+    category: 'Heatstroke',
+    categoryIcon: '☀️',
+    question: 'Heatstroke can cause complications even after the person recovers.',
+    options: ['True', 'False'],
+    correctAnswer: 0,
+    explanation:
+      'True. Heatstroke can cause organ damage, brain injury, and other complications that may appear hours or days later. Medical follow-up is essential.',
+    type: 'true-false',
+  },
+
+  // Additional Fractures Questions
+  {
+    id: 'f4',
+    category: 'Fractures',
+    categoryIcon: '🦴',
+    question: 'What does the "I" in R.I.C.E. stand for?',
+    options: [
+      'Immobilize',
+      'Ice',
+      'Inspect',
+      'Isolate',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'R.I.C.E. = Rest, Ice, Compression, Elevation. This is the standard treatment for sprains and minor injuries.',
+    type: 'mcq',
+  },
+  {
+    id: 'f5',
+    category: 'Fractures',
+    categoryIcon: '🦴',
+    question: 'A person has a suspected spinal fracture. What should you do?',
+    options: [
+      'Move them to a comfortable position',
+      'DO NOT MOVE - support head and neck, call 108',
+      'Have them try to walk',
+      'Apply ice to the spine',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Never move someone with a suspected spinal injury! Movement can cause permanent paralysis. Support their head and neck, and call 108 immediately.',
+    type: 'mcq',
+  },
+  {
+    id: 'f6',
+    category: 'Fractures',
+    categoryIcon: '🦴',
+    question: 'You should try to straighten a fractured limb before splinting.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'False! Never try to straighten a fracture. Immobilize it in the position found to prevent further damage to bones, nerves, and blood vessels.',
+    type: 'true-false',
+  },
+  {
+    id: 'f7',
+    category: 'Fractures',
+    categoryIcon: '🦴',
+    question: 'What is an "open fracture"?',
+    options: [
+      'A fracture that happened outdoors',
+      'A fracture where bone is visible through the skin',
+      'A fracture that is easy to treat',
+      'A minor crack in the bone',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'An open (compound) fracture has bone protruding through the skin. This is a medical emergency due to high infection risk. Cover with sterile dressing and call 108.',
+    type: 'mcq',
+  },
+  {
+    id: 'f8',
+    category: 'Fractures',
+    categoryIcon: '🦴',
+    question: 'How should you check circulation below a fracture?',
+    options: [
+      'Look for color, warmth, and pulse',
+      'Ask if they can feel pain',
+      'Check their blood pressure',
+      'It is not necessary',
+    ],
+    correctAnswer: 0,
+    explanation:
+      'Check for normal color (not blue/pale), warmth, and pulse below the injury every 15 minutes. Loss of circulation is an emergency.',
+    type: 'mcq',
+  },
+  {
+    id: 'f9',
+    category: 'Fractures',
+    categoryIcon: '🦴',
+    question: 'What is compartment syndrome?',
+    options: [
+      'A type of fracture',
+      'Severe pain and swelling from pressure buildup',
+      'A broken bone in multiple places',
+      'A minor complication',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Compartment syndrome is a serious condition where pressure builds up in muscles, cutting off blood flow. Symptoms: severe pain, swelling, numbness. Requires emergency surgery.',
+    type: 'mcq',
+  },
+
+  // Additional Bleeding Questions
+  {
+    id: 'bl4',
+    category: 'Bleeding',
+    categoryIcon: '🩸',
+    question: 'A person has severe bleeding. After applying direct pressure, what should you do if blood soaks through the bandage?',
+    options: [
+      'Remove the bandage and apply a new one',
+      'Add more bandages on top without removing the first',
+      'Apply a tourniquet immediately',
+      'Wash the wound',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Never remove the first bandage as it disrupts clotting. Add more layers on top and continue applying pressure.',
+    type: 'mcq',
+  },
+  {
+    id: 'bl5',
+    category: 'Bleeding',
+    categoryIcon: '🩸',
+    question: 'When should a tourniquet be used?',
+    options: [
+      'For any bleeding',
+      'Only for life-threatening limb bleeding when direct pressure fails',
+      'Never',
+      'As the first step',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Tourniquets are a last resort for life-threatening limb bleeding when direct pressure fails. Apply 2-3 inches above the wound and note the time.',
+    type: 'mcq',
+  },
+  {
+    id: 'bl6',
+    category: 'Bleeding',
+    categoryIcon: '🩸',
+    question: 'You should remove embedded objects like glass or knives from a wound.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'False! Embedded objects help plug the wound. Removing them can cause massive bleeding. Leave them in place and stabilize them.',
+    type: 'true-false',
+  },
+  {
+    id: 'bl7',
+    category: 'Bleeding',
+    categoryIcon: '🩸',
+    question: 'What position should you place a person with severe bleeding to prevent shock?',
+    options: [
+      'Sitting upright',
+      'Lying down flat',
+      'Standing',
+      'On their stomach',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Lay them down flat to prevent fainting and shock. Elevate the bleeding area above heart level if possible (unless fracture suspected).',
+    type: 'mcq',
+  },
+  {
+    id: 'bl8',
+    category: 'Bleeding',
+    categoryIcon: '🩸',
+    question: 'What are signs of shock from blood loss?',
+    options: [
+      'Warm, flushed skin',
+      'Slow, strong pulse',
+      'Pale, cold, clammy skin and rapid, weak pulse',
+      'High blood pressure',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Shock signs: pale/cold/clammy skin, rapid weak pulse, rapid breathing, confusion, weakness. Treat by laying flat, keeping warm, and calling 108.',
+    type: 'mcq',
+  },
+  {
+    id: 'bl9',
+    category: 'Bleeding',
+    categoryIcon: '🩸',
+    question: 'How can you protect yourself from blood-borne pathogens when helping someone with severe bleeding?',
+    options: [
+      'Do not help them',
+      'Wear gloves or use a barrier like plastic bag',
+      'Wash your hands after',
+      'It is not a concern',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Always wear gloves or use a barrier (plastic bag, cloth) to avoid contact with blood. Wash hands thoroughly after, even if you wore gloves.',
+    type: 'mcq',
+  },
+
+  // Additional Fainting Questions
+  {
+    id: 'fa3',
+    category: 'Fainting',
+    categoryIcon: '😵',
+    question: 'What is the medical term for fainting?',
+    options: [
+      'Cardiac arrest',
+      'Syncope',
+      'Seizure',
+      'Stroke',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Syncope is the medical term for fainting - a temporary loss of consciousness due to reduced blood flow to the brain.',
+    type: 'mcq',
+  },
+  {
+    id: 'fa4',
+    category: 'Fainting',
+    categoryIcon: '😵',
+    question: 'A person is about to faint. What should they do immediately?',
+    options: [
+      'Stand up straight',
+      'Sit or lie down and put head between knees',
+      'Walk around',
+      'Drink cold water',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Sit or lie down immediately. If sitting, put head between knees. This helps blood flow to the brain and prevents injury from falling.',
+    type: 'mcq',
+  },
+  {
+    id: 'fa5',
+    category: 'Fainting',
+    categoryIcon: '😵',
+    question: 'How long should you wait before calling emergency services if someone has fainted?',
+    options: [
+      'Call immediately',
+      'Wait 1-2 minutes',
+      'Wait 10 minutes',
+      'Never call, fainting is harmless',
+    ],
+    correctAnswer: 1,
+    explanation:
+      "If they don't wake up within 1-2 minutes, call 108. Also call if they're pregnant, over 50, have chest pain, or injured themselves falling.",
+    type: 'mcq',
+  },
+  {
+    id: 'fa6',
+    category: 'Fainting',
+    categoryIcon: '😵',
+    question: 'What are common triggers for fainting?',
+    options: [
+      'Pain, heat, emotional stress, dehydration',
+      'Only heart problems',
+      'Only low blood sugar',
+      'Fainting has no triggers',
+    ],
+    correctAnswer: 0,
+    explanation:
+      'Common triggers: pain, heat, standing too long, emotional stress, dehydration, sudden position changes, sight of blood.',
+    type: 'mcq',
+  },
+  {
+    id: 'fa7',
+    category: 'Fainting',
+    categoryIcon: '😵',
+    question: 'You should give food or water to someone who just fainted.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'False! Wait until they are fully conscious and alert. Giving food/water too soon can cause choking.',
+    type: 'true-false',
+  },
+  {
+    id: 'fa8',
+    category: 'Fainting',
+    categoryIcon: '😵',
+    question: 'After someone wakes up from fainting, how long should they rest before standing?',
+    options: [
+      'Stand up immediately',
+      'Wait at least 10 minutes',
+      'Wait 1 hour',
+      'They should not stand at all',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Have them sit for at least 10 minutes before standing. Standing too quickly can cause them to faint again.',
+    type: 'mcq',
+  },
+
+  // Additional Fatigue Questions
+  {
+    id: 'ft2',
+    category: 'Fatigue',
+    categoryIcon: '😰',
+    question: 'What is the difference between heat exhaustion and heatstroke?',
+    options: [
+      'They are the same',
+      'Heat exhaustion is less severe with cool, clammy skin',
+      'Heatstroke is less severe',
+      'Only the temperature differs',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Heat exhaustion: cool/clammy skin, heavy sweating, fatigue. Heatstroke: hot/dry skin, confusion, high temp. Heatstroke is life-threatening!',
+    type: 'mcq',
+  },
+  {
+    id: 'ft3',
+    category: 'Fatigue',
+    categoryIcon: '😰',
+    question: 'A person shows signs of physical exhaustion. What should you do FIRST?',
+    options: [
+      'Give them energy drinks',
+      'Stop activity and move to cool area',
+      'Have them continue but slower',
+      'Give them salt tablets',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Stop all activity immediately and move to a cool, shaded area. Rest and rehydrate slowly with water or electrolyte drinks.',
+    type: 'mcq',
+  },
+  {
+    id: 'ft4',
+    category: 'Fatigue',
+    categoryIcon: '😰',
+    question: 'Energy drinks are the best way to rehydrate someone with heat exhaustion.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'False! Energy drinks and caffeine worsen dehydration. Use water or electrolyte drinks (sports drinks, ORS).',
+    type: 'true-false',
+  },
+  {
+    id: 'ft5',
+    category: 'Fatigue',
+    categoryIcon: '😰',
+    question: 'What are warning signs that heat exhaustion is progressing to heatstroke?',
+    options: [
+      'Increased sweating',
+      'Confusion, hot dry skin, high temperature',
+      'Feeling better',
+      'Mild headache',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Warning signs: confusion, hot/dry skin (sweating stops), temperature above 103°F, rapid pulse. This is a medical emergency - call 108!',
+    type: 'mcq',
+  },
+  {
+    id: 'ft6',
+    category: 'Fatigue',
+    categoryIcon: '😰',
+    question: 'How long should someone rest after heat exhaustion before resuming activity?',
+    options: [
+      '10 minutes',
+      '30 minutes',
+      'At least 24 hours',
+      'They can resume immediately',
+    ],
+    correctAnswer: 2,
+    explanation:
+      'Rest for at least 24 hours. Avoid strenuous activity and heat for several days. Gradual return to activity is important.',
+    type: 'mcq',
+  },
+  {
+    id: 'ft7',
+    category: 'Fatigue',
+    categoryIcon: '😰',
+    question: 'What is the best prevention for heat exhaustion?',
+    options: [
+      'Drink water only when thirsty',
+      'Drink water before thirsty, take breaks, avoid midday heat',
+      'Wear dark clothing',
+      'Exercise during hottest part of day',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Prevention: drink before thirsty, take frequent breaks in shade, avoid 10am-4pm sun, wear light-colored loose clothing, acclimatize gradually.',
+    type: 'mcq',
+  },
+
+  // Additional Dehydration Questions
+  {
+    id: 'd3',
+    category: 'Dehydration',
+    categoryIcon: '💧',
+    question: 'What is the "skin turgor" test for dehydration?',
+    options: [
+      'Check skin color',
+      'Pinch skin on back of hand - it should snap back instantly',
+      'Feel if skin is warm',
+      'Check for wrinkles',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Pinch skin on back of hand. If well-hydrated, it snaps back instantly. If dehydrated, it stays tented or returns slowly.',
+    type: 'mcq',
+  },
+  {
+    id: 'd4',
+    category: 'Dehydration',
+    categoryIcon: '💧',
+    question: 'A person is severely dehydrated. Should you give them large amounts of water quickly?',
+    options: [
+      'Yes, as much as possible',
+      'No, give small frequent sips',
+      'Only give juice',
+      'Do not give any fluids',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Give small, frequent sips. Large amounts can cause vomiting. ORS (Oral Rehydration Solution) is better than plain water.',
+    type: 'mcq',
+  },
+  {
+    id: 'd5',
+    category: 'Dehydration',
+    categoryIcon: '💧',
+    question: 'What color should urine be when properly hydrated?',
+    options: [
+      'Dark yellow or amber',
+      'Pale yellow to clear',
+      'Brown',
+      'Color does not matter',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Pale yellow to clear urine indicates good hydration. Dark yellow or amber means dehydration. Drink more water!',
+    type: 'mcq',
+  },
+  {
+    id: 'd6',
+    category: 'Dehydration',
+    categoryIcon: '💧',
+    question: 'Coffee and soda are good for rehydration.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'False! Caffeine and sugar worsen dehydration. Stick to water, ORS, or diluted fruit juice.',
+    type: 'true-false',
+  },
+  {
+    id: 'd7',
+    category: 'Dehydration',
+    categoryIcon: '💧',
+    question: 'How can you make homemade ORS (Oral Rehydration Solution)?',
+    options: [
+      'Just add salt to water',
+      '1 liter water + 6 tsp sugar + 1/2 tsp salt',
+      'Mix juice with water',
+      'Add sugar only',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Homemade ORS: 1 liter clean water + 6 teaspoons sugar + 1/2 teaspoon salt. This replaces electrolytes lost through dehydration.',
+    type: 'mcq',
+  },
+  {
+    id: 'd8',
+    category: 'Dehydration',
+    categoryIcon: '💧',
+    question: 'When should you call emergency services for dehydration?',
+    options: [
+      'Mild thirst',
+      'Extreme confusion, no urination for 8+ hours, rapid heartbeat',
+      'Slight headache',
+      'Never, it is not serious',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Call 108 for: extreme confusion, no urination 8+ hours, rapid heartbeat/breathing, sunken eyes, inability to keep fluids down.',
+    type: 'mcq',
+  },
+
+  // Additional CPR Questions
+  {
+    id: 'cpr4',
+    category: 'CPR',
+    categoryIcon: '🫀',
+    question: 'What is the correct hand position for chest compressions on an adult?',
+    options: [
+      'On the upper chest',
+      'Center of chest, between nipples',
+      'On the stomach',
+      'On the left side of chest',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Place heel of hand in center of chest, between nipples. Place other hand on top, interlock fingers, and push hard and fast.',
+    type: 'mcq',
+  },
+  {
+    id: 'cpr5',
+    category: 'CPR',
+    categoryIcon: '🫀',
+    question: 'How fast should you perform chest compressions?',
+    options: [
+      '60 per minute',
+      '80 per minute',
+      '100-120 per minute',
+      '150 per minute',
+    ],
+    correctAnswer: 2,
+    explanation:
+      "100-120 compressions per minute (about 2 per second). Think of the beat of 'Stayin' Alive' by Bee Gees.",
+    type: 'mcq',
+  },
+  {
+    id: 'cpr6',
+    category: 'CPR',
+    categoryIcon: '🫀',
+    question: 'You should check for a pulse before starting CPR.',
+    options: ['True', 'False'],
+    correctAnswer: 0,
+    explanation:
+      'True. Check for breathing and pulse for no more than 10 seconds. If no pulse or breathing, start CPR immediately.',
+    type: 'true-false',
+  },
+  {
+    id: 'cpr7',
+    category: 'CPR',
+    categoryIcon: '🫀',
+    question: 'What should you do if you are alone and someone needs CPR? ',
+    options: [
+      'Leave to call for help first',
+      'Start CPR immediately for 2 minutes, then call 108',
+      'Just call for help and wait',
+      'Do nothing',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'For adults: call 108 first, then start CPR. For children/infants: do CPR for 2 minutes first, then call. Use speakerphone if possible.',
+    type: 'mcq',
+  },
+  {
+    id: 'cpr8',
+    category: 'CPR',
+    categoryIcon: '🫀',
+    question: 'What is the purpose of CPR?',
+    options: [
+      'To restart the heart',
+      'To keep blood flowing to brain and organs until help arrives',
+      'To wake the person up',
+      'To remove blockages',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'CPR keeps oxygenated blood flowing to the brain and vital organs, preventing brain damage until advanced medical help arrives.',
+    type: 'mcq',
+  },
+  {
+    id: 'cpr9',
+    category: 'CPR',
+    categoryIcon: '🫀',
+    question: 'Can you perform CPR if you are not certified? ',
+    options: [
+      "No, it's illegal",
+      'Yes, Good Samaritan laws protect you',
+      'Only on family members',
+      'Only if someone tells you to',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Yes! Good Samaritan laws protect people who help in emergencies. Hands-only CPR (compressions only) is effective and easy to learn.',
+    type: 'mcq',
+  },
+  {
+    id: 'cpr10',
+    category: 'CPR',
+    categoryIcon: '🫀',
+    question: 'What is "hands-only" CPR?',
+    options: [
+      'CPR with only one hand',
+      'Chest compressions without rescue breaths',
+      'CPR for hand injuries',
+      'A type of first aid kit',
+    ],
+    correctAnswer: 1,
+    explanation:
+      "Hands-only CPR is continuous chest compressions without rescue breaths. It's effective for adults and easier for untrained rescuers.",
+    type: 'mcq',
+  },
+
+  // Additional Stroke Questions
+  {
+    id: 'st5',
+    category: 'Stroke',
+    categoryIcon: '🧠',
+    question: 'What does the "T" in F.A.S.T. stand for?',
+    options: [
+      'Temperature',
+      'Time - time to call 108',
+      'Test',
+      'Treatment',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'F.A.S.T. = Face drooping, Arm weakness, Speech difficulty, Time to call 108. Time is critical - every minute counts!',
+    type: 'mcq',
+  },
+  {
+    id: 'st6',
+    category: 'Stroke',
+    categoryIcon: '🧠',
+    question: 'How long do you have to administer clot-busting medication (TPA) for stroke?',
+    options: [
+      'Within 1 hour',
+      'Within 4.5 hours',
+      'Within 24 hours',
+      'Timing does not matter',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'TPA (clot-busting drug) must be given within 4.5 hours of symptom onset. The sooner, the better - call 108 immediately!',
+    type: 'mcq',
+  },
+  {
+    id: 'st7',
+    category: 'Stroke',
+    categoryIcon: '🧠',
+    question: 'You should give aspirin to someone having a stroke.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'False! Some strokes are caused by bleeding, and aspirin would make it worse. Only give aspirin for heart attacks, not strokes.',
+    type: 'true-false',
+  },
+  {
+    id: 'st8',
+    category: 'Stroke',
+    categoryIcon: '🧠',
+    question: 'What is a TIA (Transient Ischemic Attack)?',
+    options: [
+      'A type of heart attack',
+      'A "mini-stroke" that resolves quickly',
+      'A seizure',
+      'A panic attack',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'TIA is a "mini-stroke" where symptoms resolve within 24 hours (usually minutes). It\'s a warning sign - seek medical care immediately to prevent full stroke!',
+    type: 'mcq',
+  },
+  {
+    id: 'st9',
+    category: 'Stroke',
+    categoryIcon: '🧠',
+    question: 'Why is it important to note the exact time stroke symptoms started?',
+    options: [
+      'For medical records',
+      'Determines if clot-busting drugs can be used',
+      'It\'s not important',
+      'For insurance purposes',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'The time determines treatment options. TPA can only be given within 4.5 hours. Always note and tell emergency services the exact time symptoms began.',
+    type: 'mcq',
+  },
+  {
+    id: 'st10',
+    category: 'Stroke',
+    categoryIcon: '🧠',
+    question: 'What should you do while waiting for emergency services for a stroke victim?',
+    options: [
+      'Give them food and water',
+      'Keep them calm, lying on their side, head slightly raised',
+      'Have them walk around',
+      'Give them medication',
+    ],
+    correctAnswer: 1,
+    explanation:
+      "Keep them calm, lying on their side (recovery position), head slightly raised. Monitor breathing. Don't give food, water, or medication.",
+    type: 'mcq',
+  },
+
+  // Additional Seizures Questions
+  {
+    id: 'sz5',
+    category: 'Seizures',
+    categoryIcon: '😵‍💫',
+    question: 'What should you put in a seizing persons mouth to prevent them from swallowing their tongue? ',
+    options: [
+      'A wallet or spoon',
+      'Your fingers',
+      'A cloth',
+      'Nothing - they cannot swallow their tongue',
+    ],
+    correctAnswer: 3,
+    explanation:
+      "NEVER put anything in their mouth! It's a myth that people swallow their tongues. Putting objects in can cause choking, broken teeth, or injury.",
+    type: 'mcq',
+  },
+  {
+    id: 'sz6',
+    category: 'Seizures',
+    categoryIcon: '😵‍💫',
+    question: 'How long should a seizure last before you call emergency services?',
+    options: [
+      'Call immediately',
+      'After 5 minutes',
+      'After 10 minutes',
+      'Never call, seizures are harmless',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Call 108 if seizure lasts longer than 5 minutes, if it is their first seizure, if they are injured, pregnant, or have diabetes.',
+    type: 'mcq',
+  },
+  {
+    id: 'sz7',
+    category: 'Seizures',
+    categoryIcon: '😵‍💫',
+    question: 'You should restrain someone having a seizure to stop the movements.',
+    options: ['True', 'False'],
+    correctAnswer: 1,
+    explanation:
+      'False! Never restrain them. Clear the area of hazards, cushion their head, and let the seizure run its course.',
+    type: 'true-false',
+  },
+  {
+    id: 'sz8',
+    category: 'Seizures',
+    categoryIcon: '😵‍💫',
+    question: 'What is the "post-ictal state" after a seizure?',
+    options: [
+      'The seizure itself',
+      'Period of confusion and exhaustion after seizure',
+      'Before the seizure',
+      'A type of seizure',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Post-ictal state is the recovery period after a seizure. Person may be confused, tired, or have memory loss. Stay with them and provide reassurance.',
+    type: 'mcq',
+  },
+  {
+    id: 'sz9',
+    category: 'Seizures',
+    categoryIcon: '😵‍💫',
+    question: 'When should you roll a person onto their side after a seizure?',
+    options: [
+      'During the seizure',
+      'After the shaking stops',
+      'Never',
+      'Before the seizure',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'After shaking stops, roll them onto their side (recovery position). This prevents choking on saliva or vomit and keeps airway open.',
+    type: 'mcq',
+  },
 ];
 
 // Shuffle array function
@@ -604,10 +1670,10 @@ export default function QuizPage() {
 
   // Initialize questions
   const startQuiz = (scenario?: string) => {
-    let questionsToUse = scenario 
+    let questionsToUse = scenario
       ? allQuestions.filter(q => q.category === scenario)
       : allQuestions;
-    
+
     const shuffled = shuffleArray(questionsToUse).slice(0, 10);
     setQuestions(shuffled);
     setSelectedScenario(scenario || null);
@@ -687,13 +1753,13 @@ export default function QuizPage() {
       </div>
 
       {/* Offline Indicator */}
-      
+
 
       {/* Navbar */}
-      
+
 
       {/* Main Content */}
-      <main className="relative max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <AnimatePresence mode="wait">
           {/* Start Screen */}
           {gameState === 'start' && (
@@ -702,7 +1768,7 @@ export default function QuizPage() {
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.95 }}
-              className="max-w-5xl mx-auto"
+              className="max-w-7xl mx-auto"
             >
               {/* Header Section */}
               <div className="text-center mb-12">
@@ -754,7 +1820,7 @@ export default function QuizPage() {
                 </h1>
 
                 <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto font-rajdhani leading-relaxed">
-                  Sharpen your life-saving instincts. Practice emergency response with 
+                  Sharpen your life-saving instincts. Practice emergency response with
                   scenario-based challenges designed to prepare you for the unexpected.
                 </p>
 
@@ -796,7 +1862,7 @@ export default function QuizPage() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 p-4">
                   {/* Mastery Challenge Card - Spans Multiple Columns on Desktop */}
                   <QuizFullStartCard onClick={() => startQuiz()} />
-                  
+
                   {/* Topic specific cards */}
                   {scenarios.map((scenario, index) => (
                     <QuizScenarioCard
@@ -898,17 +1964,16 @@ export default function QuizPage() {
                       whileTap={!showExplanation ? { scale: 0.98 } : {}}
                       onClick={() => handleAnswerSelect(index)}
                       disabled={showExplanation}
-                      className={`w-full p-4 sm:p-5 rounded-2xl text-left transition-all duration-300 border-2 touch-manipulation ${
-                        showResult
-                          ? isCorrect
-                            ? 'bg-green-500/20 border-green-500 text-white shadow-lg shadow-green-500/20'
-                            : isSelected
+                      className={`w-full p-4 sm:p-5 rounded-2xl text-left transition-all duration-300 border-2 touch-manipulation ${showResult
+                        ? isCorrect
+                          ? 'bg-green-500/20 border-green-500 text-white shadow-lg shadow-green-500/20'
+                          : isSelected
                             ? 'bg-red-500/20 border-red-500 text-white shadow-lg shadow-red-500/20'
                             : 'bg-white/5 border-white/10 text-white/50'
-                          : isSelected
+                        : isSelected
                           ? 'bg-blue-500/30 border-blue-500 text-white shadow-lg shadow-blue-500/20'
                           : 'bg-white/5 border-white/20 text-white hover:bg-white/10 hover:border-white/30 hover:shadow-xl'
-                      }`}
+                        }`}
                     >
                       <div className="flex items-center justify-between gap-4">
                         <div className="flex items-center gap-4 flex-1">
@@ -916,15 +1981,14 @@ export default function QuizPage() {
                             initial={{ scale: 0 }}
                             animate={{ scale: 1 }}
                             transition={{ delay: 0.3 + index * 0.1 + 0.2, type: 'spring', stiffness: 500 }}
-                            className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${
-                              showResult
-                                ? isCorrect
-                                  ? 'bg-green-500 text-white'
-                                  : isSelected
+                            className={`w-10 h-10 rounded-full flex items-center justify-center font-bold text-sm shrink-0 ${showResult
+                              ? isCorrect
+                                ? 'bg-green-500 text-white'
+                                : isSelected
                                   ? 'bg-red-500 text-white'
                                   : 'bg-white/10 text-white/40'
-                                : 'bg-blue-500/30 text-white'
-                            }`}
+                              : 'bg-blue-500/30 text-white'
+                              }`}
                           >
                             {String.fromCharCode(65 + index)}
                           </motion.div>
@@ -962,22 +2026,20 @@ export default function QuizPage() {
                     animate={{ opacity: 1, y: 0, scale: 1 }}
                     exit={{ opacity: 0, scale: 0.95 }}
                     transition={{ type: 'spring', stiffness: 300 }}
-                    className={`p-6 rounded-2xl mb-6 border-2 shadow-lg ${
-                      selectedAnswer === currentQuestion.correctAnswer
-                        ? 'bg-green-500/10 border-green-500/50 shadow-green-500/20'
-                        : 'bg-amber-500/10 border-amber-500/50 shadow-amber-500/20'
-                    }`}
+                    className={`p-6 rounded-2xl mb-6 border-2 shadow-lg ${selectedAnswer === currentQuestion.correctAnswer
+                      ? 'bg-green-500/10 border-green-500/50 shadow-green-500/20'
+                      : 'bg-amber-500/10 border-amber-500/50 shadow-amber-500/20'
+                      }`}
                   >
                     <div className="flex items-start gap-4">
                       <motion.div
                         initial={{ scale: 0, rotate: -180 }}
                         animate={{ scale: 1, rotate: 0 }}
                         transition={{ type: 'spring', stiffness: 500, delay: 0.2 }}
-                        className={`mt-0.5 p-2 rounded-full ${
-                          selectedAnswer === currentQuestion.correctAnswer
-                            ? 'bg-green-500/20 text-green-400'
-                            : 'bg-amber-500/20 text-amber-400'
-                        }`}
+                        className={`mt-0.5 p-2 rounded-full ${selectedAnswer === currentQuestion.correctAnswer
+                          ? 'bg-green-500/20 text-green-400'
+                          : 'bg-amber-500/20 text-amber-400'
+                          }`}
                       >
                         {selectedAnswer === currentQuestion.correctAnswer ? (
                           <Check className="w-5 h-5" />
@@ -990,11 +2052,10 @@ export default function QuizPage() {
                           initial={{ opacity: 0, x: -10 }}
                           animate={{ opacity: 1, x: 0 }}
                           transition={{ delay: 0.3 }}
-                          className={`font-bold text-lg mb-2 ${
-                            selectedAnswer === currentQuestion.correctAnswer
-                              ? 'text-green-400'
-                              : 'text-amber-400'
-                          }`}
+                          className={`font-bold text-lg mb-2 ${selectedAnswer === currentQuestion.correctAnswer
+                            ? 'text-green-400'
+                            : 'text-amber-400'
+                            }`}
                         >
                           {selectedAnswer === currentQuestion.correctAnswer
                             ? '✨ Correct! Well done!'
@@ -1202,3 +2263,4 @@ export default function QuizPage() {
     </div>
   );
 }
+

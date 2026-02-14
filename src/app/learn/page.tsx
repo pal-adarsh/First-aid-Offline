@@ -68,49 +68,69 @@ const scenarios: ScenarioContent[] = [
     description: 'Snake bites can be life-threatening. Quick, calm action is essential to prevent venom spread and get proper medical treatment.',
     quickTip: 'Keep the bitten area still and below the heart. Call 108 immediately.',
     symptoms: [
-      'Puncture marks on the skin',
+      'Puncture marks on the skin (one or two)',
       'Redness and swelling around the bite',
       'Severe pain at the bite site',
       'Nausea, vomiting, or dizziness',
-      'Difficulty breathing',
+      'Difficulty breathing or shortness of breath',
       'Blurred vision or drooping eyelids',
-      'Numbness or tingling',
+      'Numbness or tingling in face or limbs',
       'Rapid pulse or irregular heartbeat',
+      'Excessive sweating or salivation',
+      'Muscle twitching or weakness',
+      'Metallic taste in mouth',
+      'Confusion or altered mental state',
     ],
     doSteps: [
       'Keep the victim calm and still - movement increases venom circulation',
       'Position the bitten area below heart level',
       'Remove tight clothing, jewelry, or watches before swelling starts',
-      'Call emergency services (108/112) immediately',
-      'Note the snake\'s appearance if safe to do so (helps identify antivenom)',
-      'Wash the bite gently with soap and water if possible',
-      'Cover with a clean, dry dressing',
+      'Call emergency services (108/112) immediately - don\'t delay',
+      'Note the snake\'s appearance if safe to do so (color, pattern, size)',
+      'Take a photo from a safe distance if possible',
+      'Wash the bite gently with soap and water if available',
+      'Cover with a clean, dry dressing or cloth',
       'Mark the edge of swelling with a pen to track progression',
       'Keep the victim warm and comfortable',
-      'Monitor breathing and consciousness until help arrives',
+      'Monitor breathing and consciousness continuously',
+      'Reassure the victim - panic increases heart rate',
+      'Record the time of the bite',
+      'If possible, immobilize the bitten limb with a splint',
+      'Stay with the victim until medical help arrives',
     ],
     dontSteps: [
-      'DON\'T apply ice or tourniquets',
+      'DON\'T apply ice or tourniquets - restricts blood flow',
       'DON\'T cut the wound or attempt to suck out venom',
       'DON\'T give alcohol, caffeine, or medications',
-      'DON\'T try to catch or kill the snake',
+      'DON\'T try to catch or kill the snake - risk of second bite',
       'DON\'T let the victim eat or drink anything',
-      'DON\'T apply electric shocks',
+      'DON\'T apply electric shocks - old myth, causes harm',
       'DON\'T wash the bite excessively (venom traces help identify snake)',
+      'DON\'T elevate the bite above heart level',
+      'DON\'T use traditional remedies or herbs',
+      'DON\'T delay medical care to identify the snake',
     ],
     whenToCallEmergency: [
       'Any suspected venomous snake bite',
       'Difficulty breathing or swallowing',
-      'Severe swelling or pain',
-      'Changes in consciousness',
-      'Signs of shock (pale skin, rapid pulse)',
+      'Severe swelling or pain that worsens',
+      'Changes in consciousness or confusion',
+      'Signs of shock (pale skin, rapid pulse, cold sweat)',
+      'Bite on face, neck, or torso',
+      'Victim is a child, elderly, or pregnant',
+      'Multiple bites or bites from large snake',
     ],
     additionalTips: [
-      'Remember snake appearance: color, pattern, head shape',
-      'Take a photo from safe distance if possible',
+      'Remember snake appearance: color, pattern, head shape, size',
+      'Take a photo from safe distance if possible (6+ feet away)',
       'Time is critical - antivenom works best within 4 hours',
       'Even non-venomous bites need medical attention (infection risk)',
       'Keep emergency numbers saved in your phone',
+      'Learn to identify common venomous snakes in your area',
+      'Prevention: wear boots in snake-prone areas, use flashlight at night',
+      'Most snake bites occur when trying to handle or kill the snake',
+      'Recovery time varies: 24 hours to several weeks depending on severity',
+      'Follow-up care essential: watch for infection, allergic reactions',
     ],
   },
   {
@@ -129,40 +149,62 @@ const scenarios: ScenarioContent[] = [
       'Swelling around the burn',
       'Peeling skin',
       'Shock (in severe cases)',
+      'Moist, weeping wounds (2nd degree)',
+      'Dry, leathery skin (3rd degree)',
+      'Numbness in severe burns (nerve damage)',
+      'Difficulty breathing (if face/airway burned)',
+      'Rapid pulse and low blood pressure',
+      'Pale, clammy skin (shock symptoms)',
     ],
     doSteps: [
       'Remove the victim from heat source immediately',
+      'Stop the burning process - remove hot clothing (if not stuck)',
       'Cool the burn with running water for 10-20 minutes',
       'Remove clothing and jewelry near burn (unless stuck to skin)',
       'Cover burn with clean, non-stick dressing or cling film',
-      'Take over-the-counter pain reliever if needed',
+      'Take over-the-counter pain reliever if needed (ibuprofen, acetaminophen)',
       'Keep the person warm with blanket (avoid burned area)',
       'Elevate burned area above heart level if possible',
-      'For chemical burns: flush with water for 20+ minutes',
+      'For chemical burns: flush with water for 20+ minutes, remove contaminated clothing',
       'For electrical burns: ensure power source is off first',
+      'Monitor for shock: pale skin, rapid pulse, shallow breathing',
+      'Give small sips of water if conscious and not vomiting',
+      'Do not leave victim alone',
+      'Reassure and keep calm',
     ],
     dontSteps: [
-      'DON\'T apply ice directly (causes more damage)',
+      'DON\'T apply ice directly (causes more damage and frostbite)',
       'DON\'T use butter, oil, toothpaste, or home remedies',
       'DON\'T break blisters (infection risk)',
-      'DON\'T remove stuck clothing',
+      'DON\'T remove stuck clothing - leave for medical professionals',
       'DON\'T use adhesive bandages on burns',
       'DON\'T apply creams or lotions to severe burns',
+      'DON\'T use cotton balls or fluffy materials (fibers stick)',
+      'DON\'T overcool - can cause hypothermia',
+      'DON\'T give aspirin to children',
+      'DON\'T touch the burn with dirty hands',
     ],
     whenToCallEmergency: [
-      'Burns larger than 3 inches (7.5 cm)',
+      'Burns larger than 3 inches (7.5 cm) in diameter',
       'Burns on face, hands, feet, genitals, or over joints',
       'Third-degree burns (white/charred skin)',
       'Chemical or electrical burns',
-      'Difficulty breathing',
-      'Burns in children or elderly',
+      'Difficulty breathing or burns to airway',
+      'Burns in children under 5 or elderly over 60',
+      'Burns that encircle a limb or body part',
+      'Signs of infection: increased pain, pus, fever, red streaks',
     ],
     additionalTips: [
-      'First-degree burns heal in 3-6 days',
-      'Second-degree burns need medical evaluation',
+      'First-degree burns heal in 3-6 days without scarring',
+      'Second-degree burns need medical evaluation, heal in 2-3 weeks',
+      'Third-degree burns always require hospital treatment',
       'Never pop blisters - they protect against infection',
       'Change dressings daily with clean hands',
-      'Watch for infection signs: increased pain, pus, fever',
+      'Watch for infection signs: increased pain, pus, fever, red streaks',
+      'Apply aloe vera gel for minor burns (after cooling)',
+      'Sunburn is a first-degree burn - same treatment applies',
+      'Scarring more likely with second and third-degree burns',
+      'Prevention: use oven mitts, keep hot liquids away from edges, test bath water',
     ],
   },
   {
@@ -178,45 +220,64 @@ const scenarios: ScenarioContent[] = [
       'Body temperature above 103°F (39.4°C)',
       'Hot, dry skin (sweating often stops)',
       'Rapid, strong pulse',
-      'Severe headache',
+      'Severe headache or throbbing headache',
       'Dizziness and confusion',
       'Nausea and vomiting',
-      'Loss of consciousness',
+      'Loss of consciousness or fainting',
       'Seizures',
+      'Muscle cramps or weakness',
+      'Rapid, shallow breathing',
+      'Disorientation or slurred speech',
+      'Red, flushed skin',
     ],
     doSteps: [
-      'Call emergency services (108/112) IMMEDIATELY',
-      'Move person to cool, shaded area',
+      'Call emergency services (108/112) IMMEDIATELY - this is life-threatening',
+      'Move person to cool, shaded area or air-conditioned room',
       'Remove excess clothing',
       'Cool rapidly using whatever method available:',
-      '  - Apply ice packs to neck, armpits, groin',
-      '  - Spray with cool water and fan',
+      '  - Apply ice packs to neck, armpits, groin (major arteries)',
+      '  - Spray with cool water and fan vigorously',
       '  - Immerse in cool (not cold) water if possible',
-      'Give cool water to drink if conscious and able',
-      'Monitor temperature - stop cooling at 102°F (38.9°C)',
+      '  - Wet towels on skin and fan',
+      'Give cool water to drink if conscious and able (small sips)',
+      'Monitor temperature - stop cooling at 102°F (38.9°C) to prevent overcooling',
       'Place in recovery position if unconscious',
+      'Monitor breathing and pulse continuously',
+      'Be prepared to perform CPR if needed',
+      'Do not leave victim alone',
     ],
     dontSteps: [
-      'DON\'T give medications like aspirin or acetaminophen',
-      'DON\'T give alcohol or caffeine',
-      'DON\'T use ice-cold water (can cause shock)',
-      'DON\'T give fluids to unconscious person',
-      'DON\'T leave victim alone',
+      'DON\'T give medications like aspirin or acetaminophen (ineffective for heatstroke)',
+      'DON\'T give alcohol or caffeine - worsens dehydration',
+      'DON\'T use ice-cold water (can cause shock or shivering)',
+      'DON\'T give fluids to unconscious person - choking risk',
+      'DON\'T leave victim alone - condition can worsen rapidly',
+      'DON\'T assume they\'ll recover on their own',
+      'DON\'T give salt tablets',
+      'DON\'T delay calling emergency services',
+      'DON\'T cool too rapidly (can cause hypothermia)',
     ],
     whenToCallEmergency: [
-      'Any suspected heatstroke',
+      'Any suspected heatstroke - always call immediately',
       'Temperature above 103°F (39.4°C)',
       'Confusion or altered mental state',
-      'Loss of consciousness',
-      'Seizures',
+      'Loss of consciousness or unresponsiveness',
+      'Seizures or convulsions',
       'Rapid breathing or heartbeat',
+      'Victim stops sweating despite heat',
+      'Symptoms don\'t improve with cooling after 15 minutes',
     ],
     additionalTips: [
-      'Heatstroke can be fatal - every minute counts',
-      'Prevention: drink water, avoid midday sun, wear light clothing',
-      'High-risk: elderly, children, athletes, outdoor workers',
-      'Cool first, then transport to hospital',
-      'Watch for signs even after recovery - complications can occur',
+      'Heatstroke can be fatal - every minute counts, cool first then transport',
+      'Prevention: drink water before thirsty, avoid midday sun (10am-4pm), wear light-colored loose clothing',
+      'High-risk groups: elderly, children, athletes, outdoor workers, overweight individuals',
+      'Cool first, then transport to hospital - don\'t wait for ambulance to cool',
+      'Watch for signs even after recovery - complications can occur hours later',
+      'Acclimatization takes 1-2 weeks when moving to hot climate',
+      'Heat index above 90°F increases risk significantly',
+      'Certain medications increase risk: diuretics, antihistamines, beta-blockers',
+      'Difference from heat exhaustion: heatstroke = hot/dry skin, heat exhaustion = cool/clammy',
+      'Recovery can take several days to weeks - rest and gradual return to activity',
     ],
   },
   {
@@ -233,42 +294,63 @@ const scenarios: ScenarioContent[] = [
       'Swelling and bruising',
       'Deformity or abnormal angle',
       'Inability to move the area',
-      'Grinding or popping sound',
+      'Grinding or popping sound (crepitus)',
       'Bone visible through skin (open fracture)',
       'Numbness or tingling below injury',
+      'Limited range of motion',
+      'Tenderness when touched',
+      'Visible bump or protrusion',
+      'Limb appears shorter or rotated',
+      'Severe pain that worsens with movement',
     ],
     doSteps: [
-      'Call emergency services for serious fractures',
-      'Don\'t move the person unless necessary',
+      'Call emergency services for serious fractures (108/112)',
+      'Don\'t move the person unless in immediate danger',
       'Immobilize the injured area - support in position found',
       'Apply ice wrapped in cloth (20 minutes on, 20 off)',
-      'Treat for shock: lay down, elevate legs, keep warm',
-      'For open fractures: cover wound with sterile dressing',
-      'Apply splint if trained (improvise with cardboard, magazines)',
-      'Check circulation below injury (color, warmth, pulse)',
-      'For spinal injury: DO NOT MOVE, support head and neck',
+      'Treat for shock: lay down, elevate legs (if no spinal injury), keep warm',
+      'For open fractures: cover wound with sterile dressing, don\'t push bone back',
+      'Apply splint if trained (improvise with cardboard, magazines, rolled newspaper)',
+      'Splint above and below the fracture site',
+      'Check circulation below injury (color, warmth, pulse) every 15 minutes',
+      'For spinal injury: DO NOT MOVE, support head and neck, call 108 immediately',
+      'Control bleeding if present with gentle pressure',
+      'Remove jewelry before swelling occurs',
+      'Keep victim calm and reassured',
+      'Monitor for shock symptoms',
     ],
     dontSteps: [
-      'DON\'T try to realign or straighten the bone',
+      'DON\'T try to realign or straighten the bone - causes more damage',
       'DON\'T move the person if spinal injury suspected',
-      'DON\'T apply ice directly to skin',
+      'DON\'T apply ice directly to skin - use cloth barrier',
       'DON\'T give food or drink (may need surgery)',
       'DON\'T massage the injured area',
+      'DON\'T test if bone is broken by moving it',
+      'DON\'T remove impaled objects',
+      'DON\'T apply tight bandages that cut off circulation',
+      'DON\'T allow victim to walk on fractured leg',
     ],
     whenToCallEmergency: [
       'Suspected spine, neck, or skull fracture',
-      'Open fracture (bone visible)',
-      'Severe bleeding',
-      'Limb is cold, blue, or numb',
+      'Open fracture (bone visible through skin)',
+      'Severe bleeding that won\'t stop',
+      'Limb is cold, blue, or numb (circulation cut off)',
       'Person is unconscious',
-      'Multiple injuries',
+      'Multiple injuries or fractures',
+      'Fracture involves large bones (femur, pelvis, spine)',
+      'Severe pain not relieved by immobilization',
     ],
     additionalTips: [
       'R.I.C.E. for minor fractures: Rest, Ice, Compression, Elevation',
-      'Splint above and below the fracture site',
-      'Watch for compartment syndrome: severe pain, swelling',
-      'X-rays needed to confirm fracture',
-      'Healing time: 6-8 weeks for most bones',
+      'Splint above and below the fracture site for stability',
+      'Watch for compartment syndrome: severe pain, swelling, numbness',
+      'X-rays needed to confirm fracture and assess severity',
+      'Healing time: 6-8 weeks for most bones, longer for weight-bearing bones',
+      'Children\'s bones heal faster than adults',
+      'Greenstick fractures (incomplete) common in children',
+      'Stress fractures from repetitive activity may not show immediate symptoms',
+      'Follow-up care: physical therapy may be needed',
+      'Prevention: calcium/vitamin D, weight-bearing exercise, fall-proof home',
     ],
   },
   {
@@ -834,7 +916,7 @@ export default function LearnPage() {
             className="flex flex-col md:flex-row items-center justify-between gap-8 bg-white/5 backdrop-blur-xl p-8 rounded-4xl border border-white/10 shadow-2xl relative overflow-hidden"
           >
             <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-blue-500/10 to-purple-600/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
-            
+
             <div className="flex-1 text-center md:text-left z-10">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/20 text-blue-400 rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-blue-500/30">
                 <BookOpen className="w-4 h-4" />
@@ -844,7 +926,7 @@ export default function LearnPage() {
                 Learn First <span className="text-linear-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Aid</span>
               </h1>
               <p className="text-lg text-slate-300 max-w-2xl font-rajdhani leading-relaxed">
-                Step-by-step professional guidance for critical emergency situations. 
+                Step-by-step professional guidance for critical emergency situations.
                 Knowledge that saves lives, accessible anywhere, even offline.
               </p>
             </div>
@@ -876,54 +958,51 @@ export default function LearnPage() {
         {/* Dynamic Scenario Navigation */}
         <section className="mb-12">
           <div className="flex items-center justify-between mb-6 px-2">
-            <h3 className="font-orbitron font-bold text-slate-400 text-sm uppercase tracking-[0.2em]"> Select Category </h3>
+            <h3 className="font-orbitron font-bold text-slate-400 text-sm uppercase tracking-[0.2em]">Select Category</h3>
             <div className="h-px flex-1 bg-slate-800 ml-6" />
           </div>
-          
-          <div className="relative">
-            <div className="overflow-x-auto pb-4 no-scrollbar -mx-4 px-4">
-              <div className="flex gap-4 min-w-max">
-                {filteredScenarios.map((scenario, index) => (
-                  <motion.button
-                    key={scenario.id}
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: index * 0.05 }}
-                    onClick={() => setActiveScenario(scenario.id)}
-                    className={clsx(
-                      'group relative flex flex-col items-center justify-center p-6 rounded-3xl border-2 transition-all duration-300 w-32 sm:w-40 h-32 sm:h-40 overflow-hidden',
-                      activeScenario === scenario.id
-                        ? 'bg-slate-800 border-blue-500 shadow-[0_0_30px_rgba(59,130,246,0.3)]'
-                        : 'bg-slate-800/40 border-slate-700/50 hover:border-slate-600'
-                    )}
-                  >
-                    {/* Background Glow */}
-                    {activeScenario === scenario.id && (
-                      <div className={clsx('absolute inset-0 opacity-20 bg-linear-to-br', scenario.color)} />
-                    )}
-                    
-                    <div className={clsx(
-                      'mb-3 p-3 rounded-2xl transition-all duration-300',
-                      activeScenario === scenario.id ? 'bg-blue-500 text-white scale-110 shadow-lg' : 'bg-slate-700 text-slate-400'
-                    )}>
-                      <scenario.icon className="w-6 h-6 sm:w-8 sm:h-8" />
-                    </div>
-                    
-                    <span className={clsx(
-                      'font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-wider text-center transition-colors',
-                      activeScenario === scenario.id ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
-                    )}>
-                      {scenario.title}
-                    </span>
-                  </motion.button>
-                ))}
-                {filteredScenarios.length === 0 && (
-                  <div className="py-10 text-center w-full">
-                    <p className="text-slate-500 font-rajdhani">No scenarios found matching your search.</p>
-                  </div>
+
+          {/* Responsive Grid: 2 cols mobile, 3 cols tablet, 4 cols desktop, 5 cols xl */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+            {filteredScenarios.map((scenario, index) => (
+              <motion.button
+                key={scenario.id}
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: index * 0.03 }}
+                onClick={() => setActiveScenario(scenario.id)}
+                className={clsx(
+                  'group relative flex flex-col items-center justify-center p-4 sm:p-6 rounded-2xl sm:rounded-3xl border-2 transition-all duration-300 min-h-[120px] sm:min-h-[140px] overflow-hidden',
+                  activeScenario === scenario.id
+                    ? 'bg-slate-800 border-blue-500 shadow-[0_0_30px_rgba(59,130,246,0.3)]'
+                    : 'bg-slate-800/40 border-slate-700/50 hover:border-slate-600 hover:bg-slate-800/60'
                 )}
+              >
+                {/* Background Glow */}
+                {activeScenario === scenario.id && (
+                  <div className={clsx('absolute inset-0 opacity-20 bg-linear-to-br', scenario.gradient)} />
+                )}
+
+                <div className={clsx(
+                  'mb-2 sm:mb-3 p-2.5 sm:p-3 rounded-xl sm:rounded-2xl transition-all duration-300',
+                  activeScenario === scenario.id ? 'bg-blue-500 text-white scale-110 shadow-lg' : 'bg-slate-700 text-slate-400 group-hover:bg-slate-600'
+                )}>
+                  <scenario.icon className="w-7 h-7 sm:w-8 sm:h-8" />
+                </div>
+
+                <span className={clsx(
+                  'font-rajdhani font-bold text-xs sm:text-sm uppercase tracking-wider text-center transition-colors leading-tight',
+                  activeScenario === scenario.id ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
+                )}>
+                  {scenario.title}
+                </span>
+              </motion.button>
+            ))}
+            {filteredScenarios.length === 0 && (
+              <div className="col-span-full py-10 text-center">
+                <p className="text-slate-500 font-rajdhani">No scenarios found matching your search.</p>
               </div>
-            </div>
+            )}
           </div>
         </section>
 
@@ -962,7 +1041,7 @@ export default function LearnPage() {
 
                   {/* Quick Tip Bar */}
                   {currentScenario.quickTip && (
-                    <motion.div 
+                    <motion.div
                       initial={{ y: 20, opacity: 0 }}
                       animate={{ y: 0, opacity: 1 }}
                       className="mt-10 p-6 bg-blue-500/10 border-l-4 border-blue-500 rounded-xl flex items-center gap-4"
@@ -981,7 +1060,7 @@ export default function LearnPage() {
               {/* Action Cards Grid */}
               <div className="grid md:grid-cols-2 gap-6">
                 {/* DO Section */}
-                <motion.div 
+                <motion.div
                   whileHover={{ y: -5 }}
                   className="bg-slate-800/80 border border-green-500/20 rounded-4xl p-8 backdrop-blur-sm"
                 >
@@ -1006,7 +1085,7 @@ export default function LearnPage() {
                 </motion.div>
 
                 {/* DON'T Section */}
-                <motion.div 
+                <motion.div
                   whileHover={{ y: -5 }}
                   className="bg-slate-800/80 border border-red-500/20 rounded-4xl p-8 backdrop-blur-sm"
                 >
@@ -1035,7 +1114,7 @@ export default function LearnPage() {
               {/* When to Call Emergency - High Priority */}
               <div className="bg-linear-to-br from-amber-500/20 to-red-650/20 border-2 border-amber-500/30 rounded-4xl p-8 relative overflow-hidden group">
                 <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full -mr-16 -mt-16 blur-xl" />
-                
+
                 <div className="flex items-center gap-4 mb-6 relative z-10">
                   <div className="w-12 h-12 bg-amber-500 rounded-2xl flex items-center justify-center animate-pulse">
                     <Phone className="w-6 h-6 text-white" />
@@ -1055,7 +1134,7 @@ export default function LearnPage() {
                     </div>
                   ))}
                 </div>
-                
+
                 <a href="tel:108" className="mt-8 w-full py-4 bg-amber-500 hover:bg-amber-600 text-white rounded-2xl font-black uppercase tracking-[0.2em] font-orbitron flex items-center justify-center gap-3 transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] active:scale-95">
                   <Phone className="w-5 h-5" />
                   Call Now
@@ -1121,7 +1200,7 @@ export default function LearnPage() {
 
                 <div className="hidden md:flex gap-1">
                   {scenarios.map((s, idx) => (
-                    <div 
+                    <div
                       key={s.id}
                       className={clsx(
                         "w-2 h-2 rounded-full transition-all duration-300",
@@ -1168,10 +1247,10 @@ export default function LearnPage() {
               Test Your <span className="text-blue-400">Survival</span> IQ
             </h2>
             <p className="text-lg text-slate-400 font-rajdhani mb-10 leading-relaxed">
-              Don't just read—verify your skills. Complete our scenario-based quizzes to ensure 
+              Don't just read—verify your skills. Complete our scenario-based quizzes to ensure
               you're ready to act when every second counts.
             </p>
-            
+
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
               <motion.a
                 href="/quiz"
@@ -1182,7 +1261,7 @@ export default function LearnPage() {
                 Go to Quiz Portal
                 <ChevronRight className="w-6 h-6" />
               </motion.a>
-              
+
               <motion.a
                 href="/emergency"
                 whileHover={{ scale: 1.05 }}
@@ -1202,10 +1281,10 @@ export default function LearnPage() {
             Medical Legal Disclaimer
           </p>
           <p className="text-slate-400 text-sm font-rajdhani max-w-2xl mx-auto leading-relaxed">
-            Content provided in this application is for educational purposes only. It is not intended to be a 
-            substitute for professional medical advice, diagnosis, or treatment. Always seek the advice 
-            of your physician or other qualified health provider with any questions you may have 
-            regarding a medical condition. Never disregard professional medical advice or 
+            Content provided in this application is for educational purposes only. It is not intended to be a
+            substitute for professional medical advice, diagnosis, or treatment. Always seek the advice
+            of your physician or other qualified health provider with any questions you may have
+            regarding a medical condition. Never disregard professional medical advice or
             delay in seeking it because of something you have read on this app.
           </p>
         </footer>

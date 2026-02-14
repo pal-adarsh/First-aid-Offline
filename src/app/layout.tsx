@@ -8,7 +8,8 @@ import {
   Navbar,
   PWAUpdateNotification,
   EmergencyAssistance,
-  InstallBanner
+  InstallBanner,
+  OfflineIndicator
 } from "@/components/ui";
 
 /**
@@ -166,6 +167,7 @@ export default function RootLayout({
           <PWAUpdateNotification />
           <EmergencyAssistance />
           <InstallBanner />
+          <OfflineIndicator showWhenOnline={false} />
           <ServiceWorkerMonitor />
         </ClientProviders>
       </body>
