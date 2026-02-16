@@ -4,6 +4,7 @@ import "./globals.css";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import { ClientProviders } from "@/components/ClientProviders";
 import { ServiceWorkerMonitor } from "@/components/ServiceWorkerMonitor";
+import { ServiceWorkerRegistration } from "@/components/ServiceWorkerRegistration";
 import {
   Navbar,
   PWAUpdateNotification,
@@ -159,6 +160,7 @@ export default function RootLayout({
       <body
         className={`${orbitron.variable} ${rajdhani.variable} antialiased font-body bg-white dark:bg-slate-900`}
       >
+        <ServiceWorkerRegistration />
         <ClientProviders>
           <ErrorBoundary>
             <Navbar />

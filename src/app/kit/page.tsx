@@ -28,6 +28,7 @@ const categories = [
   { id: 'Trauma', icon: Droplets },
   { id: 'Diagnostic', icon: Stethoscope },
   { id: 'Sanitation', icon: Shield },
+  { id: 'Medication', icon: Droplets },
 ];
 
 export default function KitPage() {
