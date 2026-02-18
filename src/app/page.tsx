@@ -116,6 +116,7 @@ export default function Home() {
 
         {/* Footer */}
         <Footer
+          t={t}
           currentLanguage={language}
           languageOptions={languageOptions}
           onLanguageChange={handleLanguageChange}

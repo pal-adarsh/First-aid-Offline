@@ -146,7 +146,7 @@ export default function ContactsPage() {
               >
                 {t.contacts.title}
               </h1>
-              <p className="text-blue-200 text-sm mt-1">Manage your emergency contacts</p>
+              <p className="text-blue-200 text-sm mt-1">{t.contacts.subtitle}</p>
             </div>
           </div>
           <motion.div
@@ -180,7 +180,7 @@ export default function ContactsPage() {
               <Shield className="w-6 h-6 text-blue-400" />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-white mb-2">Your Safety Network</h3>
+              <h3 className="font-semibold text-white mb-2">{t.contacts.safetyNetwork}</h3>
               <p className="text-blue-200 text-sm leading-relaxed">
                 {t.contacts.description}
               </p>
@@ -271,7 +271,7 @@ export default function ContactsPage() {
                   <User className="w-12 h-12 text-white/40" />
                 </div>
               </motion.div>
-              <h3 className="text-xl font-bold text-white mb-3">No contacts yet</h3>
+              <h3 className="text-xl font-bold text-white mb-3">{t.contacts.noContactsTitle}</h3>
               <p className="text-white/60 mb-8 max-w-sm mx-auto">
                 {t.contacts.noContacts}
               </p>

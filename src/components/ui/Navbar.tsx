@@ -20,7 +20,6 @@ import {
   Home,
   AlertTriangle,
   Phone,
-  Settings,
   Menu,
   X,
   HelpCircle,
@@ -31,24 +30,14 @@ import {
   ShoppingBag,
   WifiOff
 } from 'lucide-react';
-import { useOffline } from '@/hooks';
+import { useOffline, useLanguage } from '@/hooks';
+import { LanguageSelector } from '@/components/ui/LanguageSelector';
 
 interface NavLink {
   href: string;
   label: string;
   icon: React.ReactNode;
 }
-
-const navLinks: NavLink[] = [
-  { href: '/home', label: 'Home', icon: <Home className="w-5 h-5" /> },
-  { href: '/emergency', label: 'Emergencies', icon: <AlertTriangle className="w-5 h-5" /> },
-  { href: '/learn', label: 'Learn', icon: <BookOpen className="w-5 h-5" /> },
-  { href: '/quiz', label: 'Quiz', icon: <HelpCircle className="w-5 h-5" /> },
-  { href: '/kit', label: 'First Aid Kit', icon: <ShoppingBag className="w-5 h-5" /> },
-  { href: '/contacts', label: 'Contacts', icon: <Users className="w-5 h-5" /> },
-  { href: '/share-location', label: 'Share Location', icon: <MapPin className="w-5 h-5" /> },
-  { href: '/settings', label: 'Settings', icon: <Settings className="w-5 h-5" /> },
-];
 
 export function Navbar() {
   const pathname = usePathname();
@@ -57,6 +46,17 @@ export function Navbar() {
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
   const [showInstall, setShowInstall] = useState(false);
   const { isOnline } = useOffline();
+  const { t, language, setLanguage, languageOptions } = useLanguage();
+
+  const navLinks: NavLink[] = [
+    { href: '/home', label: t.nav.home, icon: <Home className="w-5 h-5" /> },
+    { href: '/emergency', label: t.nav.emergencies, icon: <AlertTriangle className="w-5 h-5" /> },
+    { href: '/learn', label: t.nav.learn, icon: <BookOpen className="w-5 h-5" /> },
+    { href: '/quiz', label: t.nav.quiz, icon: <HelpCircle className="w-5 h-5" /> },
+    { href: '/kit', label: t.nav.kit, icon: <ShoppingBag className="w-5 h-5" /> },
+    { href: '/contacts', label: t.nav.contacts, icon: <Users className="w-5 h-5" /> },
+    { href: '/share-location', label: t.nav.shareLocation, icon: <MapPin className="w-5 h-5" /> },
+  ];
 
   // Handle scroll effect
   useEffect(() => {
@@ -182,12 +182,20 @@ export function Navbar() {
                   className="flex items-center gap-2 px-4 py-2 bg-green-500 hover:bg-green-600 text-white rounded-lg transition-colors font-bold shadow-lg"
                 >
                   <Download className="w-4 h-4" />
-                  Install App
+                  {t.nav.installApp}
                 </motion.button>
               )}
 
+              {/* Language Selector (Desktop) */}
+              <LanguageSelector
+                currentLanguage={language}
+                options={languageOptions}
+                onSelect={setLanguage}
+                variant="compact"
+              />
+
               {/* Emergency Call Button */}
-              <div className="ml-4 flex items-center gap-2">
+              <div className="ml-2 flex items-center gap-2">
                 {!isOnline && (
                   <motion.div
                     initial={{ scale: 0 }}
@@ -195,7 +203,7 @@ export function Navbar() {
                     className="flex items-center gap-1 px-2 py-1 bg-amber-500/20 text-amber-400 rounded-lg text-xs font-bold"
                   >
                     <WifiOff className="w-3 h-3" />
-                    <span className="hidden lg:inline">Offline</span>
+                    <span className="hidden lg:inline">{t.nav.offline}</span>
                   </motion.div>
                 )}
                 <a
@@ -272,7 +280,7 @@ export function Navbar() {
                     className="text-white font-bold text-lg"
                     style={{ fontFamily: 'var(--font-orbitron)' }}
                   >
-                    Menu
+                    {t.nav.menu}
                   </span>
                   <button
                     onClick={() => setIsOpen(false)}
@@ -293,9 +301,19 @@ export function Navbar() {
                       className="w-full flex items-center gap-3 px-4 py-3 bg-green-500/20 text-green-400 border border-green-500/30 rounded-xl mb-4"
                     >
                       <Download className="w-6 h-6" />
-                      <span className="font-bold text-lg">Install App</span>
+                      <span className="font-bold text-lg">{t.nav.installApp}</span>
                     </motion.button>
                   )}
+
+                  {/* Language Selector (Mobile) */}
+                  <div className="mb-4">
+                    <LanguageSelector
+                      currentLanguage={language}
+                      options={languageOptions}
+                      onSelect={(lang) => { setLanguage(lang); setIsOpen(false); }}
+                      variant="default"
+                    />
+                  </div>
 
                   {navLinks.map((link, index) => (
                     <motion.div
@@ -325,7 +343,7 @@ export function Navbar() {
                 {/* Footer */}
                 <div className="pt-4 border-t border-slate-800">
                   <p className="text-white/50 text-sm text-center">
-                    Works Offline 🔒
+                    {t.nav.worksOffline}
                   </p>
                 </div>
               </div>

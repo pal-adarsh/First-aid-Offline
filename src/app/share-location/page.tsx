@@ -214,14 +214,14 @@ export default function ShareLocationPage() {
           <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-full mb-4">
             <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
             <span className="font-rajdhani font-bold text-red-700 dark:text-red-400 uppercase tracking-wide">
-              Emergency Location Sharing
+              {t.shareLocation.badge}
             </span>
           </div>
           <h1 className="font-orbitron text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3 uppercase tracking-tight">
-            Share Your Location
+            {t.shareLocation.title}
           </h1>
           <p className="font-rajdhani text-lg text-slate-600 dark:text-slate-400">
-            Instantly share your exact location with emergency contacts
+            {t.shareLocation.subtitle}
           </p>
         </motion.div>
 
@@ -250,12 +250,12 @@ export default function ShareLocationPage() {
             {sharing || isSharing ? (
               <>
                 <RefreshCw className="w-10 h-10 animate-spin" />
-                Sharing...
+                {t.shareLocation.sending}
               </>
             ) : (
               <>
                 <Send className="w-10 h-10" />
-                Send SOS
+                {t.shareLocation.sosButton}
               </>
             )}
           </motion.button>
@@ -288,7 +288,7 @@ export default function ShareLocationPage() {
               </div>
               <div className="flex-1 min-w-0">
                 <h3 className="font-rajdhani font-bold text-lg mb-1 text-slate-800 dark:text-slate-200 uppercase tracking-wide">
-                  Current Coordinates
+                  {t.shareLocation.yourLocation}
                 </h3>
                 <p className="font-orbitron text-sm font-bold text-blue-700 dark:text-blue-300 break-all">
                   {location.latitude.toFixed(6)}, {location.longitude.toFixed(6)}
@@ -326,7 +326,7 @@ export default function ShareLocationPage() {
           className="mb-6"
         >
           <label className="block font-rajdhani font-bold text-slate-700 dark:text-slate-300 mb-3 uppercase tracking-wide">
-            Emergency Status
+            {t.shareLocation.emergencyStatus}
           </label>
           <div className="grid grid-cols-2 gap-3">
             {messageTemplates.map((template) => (
@@ -343,7 +343,7 @@ export default function ShareLocationPage() {
                     : 'bg-slate-50 dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-slate-300 dark:hover:border-slate-600'
                 )}
               >
-                {template.label}
+                {t.shareLocation[template.status as keyof typeof t.shareLocation] as string || template.label}
               </button>
             ))}
           </div>
@@ -358,14 +358,14 @@ export default function ShareLocationPage() {
         >
           <label className="font-rajdhani font-bold text-slate-700 dark:text-slate-300 mb-3 uppercase tracking-wide flex items-center gap-2">
             <MessageSquare className="w-5 h-5" />
-            Emergency Message (Tap to Edit)
+            {t.shareLocation.emergencyMessage}
           </label>
           
           {/* Direct Editable Message */}
           <textarea
             value={customMessage}
             onChange={(e) => setCustomMessage(e.target.value)}
-            placeholder="Enter your emergency message..."
+            placeholder={t.shareLocation.customMessage}
             rows={4}
             className="w-full p-4 bg-white dark:bg-slate-800 border-2 border-slate-300 dark:border-slate-600 rounded-xl font-rajdhani text-base sm:text-lg text-slate-700 dark:text-slate-300 focus:outline-none focus:ring-2 focus:ring-red-500 focus:border-red-500 resize-none transition-all"
           />
@@ -384,7 +384,7 @@ export default function ShareLocationPage() {
         >
           <label className="font-rajdhani font-bold text-slate-700 dark:text-slate-300 mb-3 uppercase tracking-wide flex items-center gap-2">
             <Share2 className="w-5 h-5" />
-            Share Method
+            {t.shareLocation.shareVia}
           </label>
           <div className="grid grid-cols-3 gap-3">
             <button
@@ -397,7 +397,7 @@ export default function ShareLocationPage() {
               )}
             >
               <MessageSquare className="w-6 h-6" />
-              <span className="text-xs uppercase">WhatsApp</span>
+              <span className="text-xs uppercase">{t.shareLocation.whatsapp}</span>
             </button>
             <button
               onClick={() => setShareMethod('sms')}
@@ -409,7 +409,7 @@ export default function ShareLocationPage() {
               )}
             >
               <Phone className="w-6 h-6" />
-              <span className="text-xs uppercase">SMS</span>
+              <span className="text-xs uppercase">{t.shareLocation.sms}</span>
             </button>
             <button
               onClick={() => setShareMethod('copy')}
@@ -421,7 +421,7 @@ export default function ShareLocationPage() {
               )}
             >
               <Copy className="w-6 h-6" />
-              <span className="text-xs uppercase">Copy</span>
+              <span className="text-xs uppercase">{t.shareLocation.copy}</span>
             </button>
           </div>
         </motion.div>
@@ -447,7 +447,7 @@ export default function ShareLocationPage() {
             )}
           >
             <RefreshCw className="w-5 h-5" />
-            Update & Re-Share Location
+            {t.shareLocation.updateLocation}
           </button>
         </motion.div>
 
@@ -462,7 +462,7 @@ export default function ShareLocationPage() {
             <Shield className="w-6 h-6 text-blue-500 shrink-0 mt-1" />
             <div>
               <h3 className="font-rajdhani font-bold text-slate-800 dark:text-slate-200 mb-2 uppercase tracking-wide">
-                Privacy & Safety
+                {t.shareLocation.privacySafety}
               </h3>
               <ul className="space-y-2 text-sm font-rajdhani text-slate-600 dark:text-slate-400">
                 <li className="flex gap-2">
@@ -513,7 +513,7 @@ export default function ShareLocationPage() {
             <Info className="w-6 h-6 text-amber-600 dark:text-amber-400 shrink-0" />
             <div>
               <h4 className="font-orbitron font-bold text-amber-900 dark:text-amber-300 mb-2 uppercase tracking-wide">
-                Important
+                {t.shareLocation.important}
               </h4>
               <p className="font-rajdhani text-amber-800 dark:text-amber-200 leading-relaxed">
                 For immediate life-threatening emergencies, always call your local emergency number (108 in India) first. 

@@ -264,6 +264,23 @@ export interface Translations {
     trustGuidelinesDesc: string;
     trustNotReplacement: string;
     trustNotReplacementDesc: string;
+    offlineArchBadge: string;
+    offlineAlwaysBadge: string;
+    powerfulFeaturesBadge: string;
+    featuresSubtitle: string;
+    ctaTitle: string;
+    ctaSubtitle: string;
+    ctaButton: string;
+    ctaNote: string;
+    medicalDisclaimerTitle: string;
+    footerBrand: string;
+    footerTagline: string;
+    footerQuickLinks: string;
+    footerEmergencyMode: string;
+    footerContacts: string;
+    footerSettings: string;
+    footerLanguage: string;
+    footerMadeWith: string;
   };
   emergency: {
     selectEmergency: string;
@@ -285,6 +302,26 @@ export interface Translations {
     kit: string;
     restart: string;
     tapToSelect: string;
+    emergencyResponse: string;
+    quickAction: string;
+    quickActionNeeded: string;
+    quickActionSubtitle: string;
+    searchPlaceholder: string;
+    offlineModeActive: string;
+    offlineModeActiveLabel: string;
+    selectScenario: string;
+    panicProtocol: string;
+    panicStep1: string;
+    panicStep2: string;
+    panicStep3: string;
+    sosContacts: string;
+    sosContactsDesc: string;
+    supportHub: string;
+    educationalGuides: string;
+    emergencyDisclaimer: string;
+    medicalDisclaimer: string;
+    showAll: string;
+    noEmergencyFound: string;
   };
   emergencies: {
     snakeBite: string;
@@ -299,6 +336,7 @@ export interface Translations {
   };
   quiz: {
     title: string;
+    subtitle: string;
     startQuiz: string;
     nextQuestion: string;
     seeResults: string;
@@ -308,9 +346,21 @@ export interface Translations {
     score: string;
     question: string;
     of: string;
+    endQuiz: string;
+    quizComplete: string;
+    total: string;
+    practiceScenarios: string;
+    correctFeedback: string;
+    incorrectFeedback: string;
+    theChallenges: string;
+    selectExpertise: string;
+    returnHub: string;
   };
   contacts: {
     title: string;
+    subtitle: string;
+    safetyNetwork: string;
+    noContactsTitle: string;
     addContact: string;
     addNew: string;
     editContact: string;
@@ -336,6 +386,117 @@ export interface Translations {
     pause: string;
     stop: string;
     listening: string;
+  };
+  nav: {
+    home: string;
+    emergencies: string;
+    learn: string;
+    quiz: string;
+    kit: string;
+    contacts: string;
+    shareLocation: string;
+    settings: string;
+    installApp: string;
+    menu: string;
+    worksOffline: string;
+    offline: string;
+  };
+  home: {
+    heroTitle: string;
+    heroSubtitle: string;
+    quickAccess: string;
+    emergency: string;
+    emergencyDesc: string;
+    learn: string;
+    learnDesc: string;
+    quiz: string;
+    quizDesc: string;
+    kit: string;
+    kitDesc: string;
+    contacts: string;
+    contactsDesc: string;
+    shareLocation: string;
+    shareLocationDesc: string;
+    disclaimer: string;
+    callEmergency: string;
+    worksOffline: string;
+    trustedInfo: string;
+    stats: {
+      emergencyTypes: string;
+      minutesToLearn: string;
+      offlineAccess: string;
+    };
+    trust: {
+      verifiedContent: string;
+      verifiedContentDesc: string;
+      fullyOffline: string;
+      fullyOfflineDesc: string;
+      quickAccess: string;
+      quickAccessDesc: string;
+      lifeSaving: string;
+      lifeSavingDesc: string;
+    };
+  };
+  kit: {
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    all: string;
+    buyNow: string;
+    essential: string;
+    noItemsFound: string;
+  };
+  learn: {
+    title: string;
+    subtitle: string;
+    searchPlaceholder: string;
+    selectScenario: string;
+    symptoms: string;
+    doSteps: string;
+    dontSteps: string;
+    whenToCall: string;
+    additionalTips: string;
+    quickTip: string;
+    backToList: string;
+    noResults: string;
+  };
+  offline: {
+    title: string;
+    subtitle: string;
+    description: string;
+    tip: string;
+    goHome: string;
+    emergencyGuides: string;
+    retry: string;
+    emergencyCall: string;
+    footer: string;
+  };
+  shareLocation: {
+    title: string;
+    subtitle: string;
+    badge: string;
+    sosButton: string;
+    sending: string;
+    shareVia: string;
+    whatsapp: string;
+    sms: string;
+    copy: string;
+    copied: string;
+    yourLocation: string;
+    gettingLocation: string;
+    locationReady: string;
+    noLocation: string;
+    messageTemplate: string;
+    customMessage: string;
+    updateLocation: string;
+    emergencyStatus: string;
+    emergencyMessage: string;
+    privacySafety: string;
+    important: string;
+    injury: string;
+    medical: string;
+    accident: string;
+    danger: string;
   };
 }
 

@@ -49,91 +49,6 @@ interface QuickAccessCard {
   badge?: string;
 }
 
-const quickAccessCards: QuickAccessCard[] = [
-  {
-    href: '/emergency',
-    title: 'Emergency Scenarios',
-    description: 'Step-by-step first aid guidance for 14 emergency types',
-    icon: <AlertTriangle className="w-8 h-8" />,
-    gradient: 'from-red-500 via-red-600 to-orange-600',
-    priority: true,
-    badge: 'CRITICAL',
-  },
-  {
-    href: '/learn',
-    title: 'Learn First Aid',
-    description: 'Comprehensive guides for all emergency scenarios',
-    icon: <BookOpen className="w-8 h-8" />,
-    gradient: 'from-blue-500 via-indigo-600 to-purple-600',
-    badge: 'STUDY',
-  },
-  {
-    href: '/quiz',
-    title: 'First Aid Quiz',
-    description: 'Test and improve your emergency knowledge',
-    icon: <Brain className="w-8 h-8" />,
-    gradient: 'from-purple-500 via-violet-600 to-fuchsia-600',
-    badge: 'QUIZ',
-  },
-  {
-    href: '/kit',
-    title: 'First Aid Kit',
-    description: 'Essential medical supplies with Amazon purchase links',
-    icon: <ShoppingBag className="w-8 h-8" />,
-    gradient: 'from-amber-500 via-orange-600 to-yellow-600',
-    badge: 'SHOP',
-  },
-  {
-    href: '/contacts',
-    title: 'Emergency Contacts',
-    description: 'Quick dial your saved emergency contacts',
-    icon: <Users className="w-8 h-8" />,
-    gradient: 'from-green-500 via-teal-600 to-cyan-600',
-  },
-  {
-    href: '/share-location',
-    title: 'Share Location',
-    description: 'One-tap SOS location sharing with emergency contacts',
-    icon: <MapPin className="w-8 h-8" />,
-    gradient: 'from-pink-500 via-rose-600 to-red-600',
-    badge: 'SOS',
-  },
-];
-
-const trustIndicators = [
-  {
-    icon: <ShieldCheck className="w-6 h-6" />,
-    title: 'Verified Content',
-    description: 'Based on standard first-aid guidelines',
-    color: 'from-green-500 to-emerald-600',
-  },
-  {
-    icon: <WifiOff className="w-6 h-6" />,
-    title: '100% Offline',
-    description: 'Works without internet after installation',
-    color: 'from-blue-500 to-cyan-600',
-  },
-  {
-    icon: <Clock className="w-6 h-6" />,
-    title: 'Quick Access',
-    description: 'Get guidance in seconds during emergencies',
-    color: 'from-amber-500 to-orange-600',
-  },
-  {
-    icon: <Heart className="w-6 h-6" />,
-    title: 'Life-Saving',
-    description: 'Designed for critical emergency situations',
-    color: 'from-red-500 to-rose-600',
-  },
-];
-
-const stats = [
-  { label: 'Emergency Types', value: '14+', icon: <Activity className="w-5 h-5" /> },
-  { label: 'Minutes to Learn', value: '<5', icon: <Clock className="w-5 h-5" /> },
-  { label: 'Offline Access', value: '100%', icon: <Download className="w-5 h-5" /> },
-  { label: 'User Rating', value: '4.9', icon: <Star className="w-5 h-5" /> },
-];
-
 export default function HomePage() {
   const { t } = useLanguage();
   const { isOnline } = useOffline();
@@ -145,6 +60,91 @@ export default function HomePage() {
   // Parallax effect for hero section
   const heroY = useTransform(scrollY, [0, 300], [0, 100]);
   const heroOpacity = useTransform(scrollY, [0, 300], [1, 0]);
+
+  const quickAccessCards: QuickAccessCard[] = [
+    {
+      href: '/emergency',
+      title: t.home.emergency,
+      description: t.home.emergencyDesc,
+      icon: <AlertTriangle className="w-8 h-8" />,
+      gradient: 'from-red-500 via-red-600 to-orange-600',
+      priority: true,
+      badge: 'CRITICAL',
+    },
+    {
+      href: '/learn',
+      title: t.home.learn,
+      description: t.home.learnDesc,
+      icon: <BookOpen className="w-8 h-8" />,
+      gradient: 'from-blue-500 via-indigo-600 to-purple-600',
+      badge: 'STUDY',
+    },
+    {
+      href: '/quiz',
+      title: t.home.quiz,
+      description: t.home.quizDesc,
+      icon: <Brain className="w-8 h-8" />,
+      gradient: 'from-purple-500 via-violet-600 to-fuchsia-600',
+      badge: 'QUIZ',
+    },
+    {
+      href: '/kit',
+      title: t.home.kit,
+      description: t.home.kitDesc,
+      icon: <ShoppingBag className="w-8 h-8" />,
+      gradient: 'from-amber-500 via-orange-600 to-yellow-600',
+      badge: 'SHOP',
+    },
+    {
+      href: '/contacts',
+      title: t.home.contacts,
+      description: t.home.contactsDesc,
+      icon: <Users className="w-8 h-8" />,
+      gradient: 'from-green-500 via-teal-600 to-cyan-600',
+    },
+    {
+      href: '/share-location',
+      title: t.home.shareLocation,
+      description: t.home.shareLocationDesc,
+      icon: <MapPin className="w-8 h-8" />,
+      gradient: 'from-pink-500 via-rose-600 to-red-600',
+      badge: 'SOS',
+    },
+  ];
+
+  const trustIndicators = [
+    {
+      icon: <ShieldCheck className="w-6 h-6" />,
+      title: t.home.trust.verifiedContent,
+      description: t.home.trust.verifiedContentDesc,
+      color: 'from-green-500 to-emerald-600',
+    },
+    {
+      icon: <WifiOff className="w-6 h-6" />,
+      title: t.home.trust.fullyOffline,
+      description: t.home.trust.fullyOfflineDesc,
+      color: 'from-blue-500 to-cyan-600',
+    },
+    {
+      icon: <Clock className="w-6 h-6" />,
+      title: t.home.trust.quickAccess,
+      description: t.home.trust.quickAccessDesc,
+      color: 'from-amber-500 to-orange-600',
+    },
+    {
+      icon: <Heart className="w-6 h-6" />,
+      title: t.home.trust.lifeSaving,
+      description: t.home.trust.lifeSavingDesc,
+      color: 'from-red-500 to-rose-600',
+    },
+  ];
+
+  const stats = [
+    { label: t.home.stats.emergencyTypes, value: '14+', icon: <Activity className="w-5 h-5" /> },
+    { label: t.home.stats.minutesToLearn, value: '<5', icon: <Clock className="w-5 h-5" /> },
+    { label: t.home.stats.offlineAccess, value: '100%', icon: <Download className="w-5 h-5" /> },
+    { label: t.common.appName, value: '4.9★', icon: <Star className="w-5 h-5" /> },
+  ];
 
   useEffect(() => {
     setMounted(true);
@@ -250,16 +250,7 @@ export default function HomePage() {
               transition={{ delay: 0.3 }}
               className="inline-block bg-linear-to-r from-red-400 via-orange-400 to-yellow-400 bg-clip-text text-transparent"
             >
-              First Aid
-            </motion.span>
-            {' '}
-            <motion.span
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ delay: 0.4 }}
-              className="inline-block"
-            >
-              Help
+              {t.home.heroTitle}
             </motion.span>
           </motion.h1>
 
@@ -269,9 +260,7 @@ export default function HomePage() {
             transition={{ delay: 0.5 }}
             className="text-lg sm:text-xl md:text-2xl text-white/80 max-w-3xl mx-auto mb-8 leading-relaxed px-4"
           >
-            Life-saving guidance that works{' '}
-            <span className="font-bold text-cyan-400">offline</span>.
-            Get step-by-step first aid instructions for emergencies—even without internet connectivity.
+            {t.home.heroSubtitle}
           </motion.p>
 
           {/* Stats Bar */}
@@ -328,8 +317,8 @@ export default function HomePage() {
                   <Phone className="w-6 h-6 text-red-400" />
                 </motion.div>
                 <span className="text-white font-bold text-lg">
-                  Emergency? Call{' '}
-                  <span className="text-red-400 text-2xl">112</span> Now
+                  {t.home.callEmergency}{' '}
+                  <span className="text-red-400 text-2xl">112</span>
                 </span>
               </motion.div>
             </a>
@@ -355,7 +344,7 @@ export default function HomePage() {
               className="text-2xl md:text-3xl font-bold text-white text-center"
               style={{ fontFamily: 'var(--font-orbitron)' }}
             >
-              Quick Access
+              {t.home.quickAccess}
             </h2>
             <motion.div
               initial={{ width: 0 }}
@@ -456,7 +445,7 @@ export default function HomePage() {
                             x: activeCard === index ? 5 : 0,
                           }}
                         >
-                          <span>Get Started</span>
+                          <span>{t.common.help}</span>
                           <ArrowRight className="w-4 h-4" />
                         </motion.div>
                       </div>
@@ -494,7 +483,7 @@ export default function HomePage() {
               className="text-2xl md:text-3xl font-bold text-white text-center"
               style={{ fontFamily: 'var(--font-orbitron)' }}
             >
-              Why Trust This App?
+              {t.landing.trustSection}
             </h2>
             <motion.div
               initial={{ width: 0 }}
@@ -555,7 +544,7 @@ export default function HomePage() {
               className="text-2xl md:text-3xl font-bold text-white mb-6 text-center"
               style={{ fontFamily: 'var(--font-orbitron)' }}
             >
-              Emergency Scenarios Covered
+              {t.emergency.selectEmergency}
             </motion.h2>
 
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 mb-8">
@@ -610,7 +599,7 @@ export default function HomePage() {
               <Link href="/emergency">
                 <Button variant="primary" fullWidth size="lg">
                   <Zap className="w-5 h-5" />
-                  View All Emergency Guides
+                  {t.home.emergency}
                   <ArrowRight className="w-5 h-5" />
                 </Button>
               </Link>
@@ -647,13 +636,11 @@ export default function HomePage() {
                 <AlertTriangle className="w-7 h-7 text-amber-400" />
               </motion.div>
               <span className="text-amber-400 font-bold text-xl" style={{ fontFamily: 'var(--font-orbitron)' }}>
-                Important Medical Disclaimer
+                {t.home.trustedInfo}
               </span>
             </div>
             <p className="text-amber-100/90 text-base max-w-3xl mx-auto leading-relaxed">
-              This app provides first-aid guidance only and <span className="font-bold text-amber-300">does not replace professional medical care</span>.
-              Always call emergency services (<span className="font-bold text-red-400">112</span>) in serious situations. 
-              The guidance provided is for educational purposes and should be used alongside, not instead of, professional help.
+              {t.home.disclaimer}
             </p>
           </motion.div>
         </motion.section>
@@ -674,24 +661,24 @@ export default function HomePage() {
             >
               <span className="text-3xl">🏥</span>
               <span className="text-xl font-bold text-white" style={{ fontFamily: 'var(--font-orbitron)' }}>
-                First Aid Help
+                {t.common.appName}
               </span>
             </motion.div>
             
             <div className="flex flex-wrap items-center justify-center gap-4 mb-4 text-white/60 text-sm">
               <div className="flex items-center gap-2">
                 <WifiOff className="w-4 h-4" />
-                <span>100% Offline</span>
+                <span>{t.home.worksOffline}</span>
               </div>
               <span className="text-white/30">•</span>
               <div className="flex items-center gap-2">
                 <ShieldCheck className="w-4 h-4" />
-                <span>Verified Content</span>
+                <span>{t.home.trust.verifiedContent}</span>
               </div>
               <span className="text-white/30">•</span>
               <div className="flex items-center gap-2">
                 <Heart className="w-4 h-4" />
-                <span>Life-Saving</span>
+                <span>{t.home.trust.lifeSaving}</span>
               </div>
             </div>
             

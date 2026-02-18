@@ -63,7 +63,7 @@ export function WhyOfflineSection({ t }: WhyOfflineSectionProps) {
             className="inline-flex items-center gap-2 px-4 py-2 mb-6 bg-blue-100 dark:bg-blue-900/30 rounded-full text-blue-600 dark:text-blue-400 text-sm font-semibold"
           >
             <WifiOff className="w-4 h-4" />
-            Offline-First Architecture
+            {t.landing.offlineArchBadge}
           </motion.div>
           <h2
             className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6"
@@ -158,7 +158,7 @@ export function WhyOfflineSection({ t }: WhyOfflineSectionProps) {
               <WifiOff className="w-7 h-7 drop-shadow-md" />
             </motion.div>
             <span className="font-bold text-xl relative z-10">
-              100% Offline After Installation
+              {t.landing.offlineAlwaysBadge}
             </span>
             <motion.div
               className="w-3 h-3 rounded-full bg-green-400"

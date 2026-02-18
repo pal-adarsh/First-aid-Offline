@@ -1820,8 +1820,7 @@ export default function QuizPage() {
                 </h1>
 
                 <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto font-rajdhani leading-relaxed">
-                  Sharpen your life-saving instincts. Practice emergency response with
-                  scenario-based challenges designed to prepare you for the unexpected.
+                  {t.quiz.subtitle}
                 </p>
 
                 {/* Hero Feature Grid */}
@@ -1850,8 +1849,8 @@ export default function QuizPage() {
               <div className="space-y-12">
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-white/10 mx-4">
                   <div>
-                    <h2 className="text-3xl font-bold text-white font-orbitron">THE CHALLENGES</h2>
-                    <p className="text-slate-400 font-rajdhani">Select a specific field of expertise</p>
+                    <h2 className="text-3xl font-bold text-white font-orbitron">{t.quiz.theChallenges}</h2>
+                    <p className="text-slate-400 font-rajdhani">{t.quiz.selectExpertise}</p>
                   </div>
                   <div className="flex items-center gap-2 text-blue-400 font-rajdhani text-sm uppercase tracking-widest font-bold">
                     <Sparkles className="w-4 h-4" />
@@ -1880,7 +1879,7 @@ export default function QuizPage() {
               <div className="mt-20 text-center pb-12">
                 <Link href="/home" className="inline-flex items-center gap-2 px-8 py-4 bg-white/5 hover:bg-white/10 rounded-2xl text-slate-400 hover:text-white transition-all border border-white/10 group">
                   <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                  <span className="font-rajdhani font-bold uppercase tracking-widest">Return to Operational Hub</span>
+                  <span className="font-rajdhani font-bold uppercase tracking-widest">{t.quiz.returnHub}</span>
                 </Link>
               </div>
             </motion.div>
@@ -1900,17 +1899,17 @@ export default function QuizPage() {
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-white/70 text-sm font-semibold mb-3">
                   <span className="flex items-center gap-2">
                     <Brain className="w-4 h-4" />
-                    Question {currentQuestionIndex + 1} of {questions.length}
+                    {t.quiz.question} {currentQuestionIndex + 1} {t.quiz.of} {questions.length}
                   </span>
                   <button
                     onClick={() => setGameState('result')}
                     className="text-xs sm:text-sm px-4 py-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300 hover:text-red-200 transition-all active:scale-95"
                   >
-                    End Quiz
+                    {t.quiz.endQuiz}
                   </button>
                   <span className="flex items-center gap-2">
                     <Target className="w-4 h-4" />
-                    Score: {score}
+                    {t.quiz.score}: {score}
                   </span>
                 </div>
                 <div className="h-3 bg-white/10 rounded-full overflow-hidden shadow-inner">
@@ -2058,8 +2057,8 @@ export default function QuizPage() {
                             }`}
                         >
                           {selectedAnswer === currentQuestion.correctAnswer
-                            ? '✨ Correct! Well done!'
-                            : '📚 Not quite right'}
+                            ? t.quiz.correctFeedback
+                            : t.quiz.incorrectFeedback}
                         </motion.p>
                         <motion.p
                           initial={{ opacity: 0 }}
@@ -2090,7 +2089,7 @@ export default function QuizPage() {
                     rightIcon={<ChevronRight className="w-5 h-5" />}
                     className="bg-linear-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 shadow-lg"
                   >
-                    {currentQuestionIndex < questions.length - 1 ? 'Next Question' : 'See Results'}
+                    {currentQuestionIndex < questions.length - 1 ? t.quiz.nextQuestion : t.quiz.seeResults}
                   </Button>
                 </motion.div>
               )}
@@ -2135,7 +2134,7 @@ export default function QuizPage() {
                 className="text-4xl md:text-5xl font-bold text-white mb-4"
                 style={{ fontFamily: 'var(--font-orbitron)' }}
               >
-                Quiz Complete!
+                {t.quiz.quizComplete}
               </motion.h1>
 
               <motion.p
@@ -2163,7 +2162,7 @@ export default function QuizPage() {
                   >
                     {score}
                   </motion.p>
-                  <p className="text-white/70 text-sm font-semibold mt-2">Correct</p>
+                  <p className="text-white/70 text-sm font-semibold mt-2">{t.quiz.correct}</p>
                 </div>
                 <div className="w-px h-20 bg-linear-to-b from-transparent via-white/30 to-transparent" />
                 <div className="text-center">
@@ -2175,7 +2174,7 @@ export default function QuizPage() {
                   >
                     {questions.length}
                   </motion.p>
-                  <p className="text-white/70 text-sm font-semibold mt-2">Total</p>
+                  <p className="text-white/70 text-sm font-semibold mt-2">{t.quiz.total}</p>
                 </div>
               </motion.div>
 
@@ -2194,7 +2193,7 @@ export default function QuizPage() {
                   >
                     <Check className="w-8 h-8 text-green-400 mx-auto mb-3" />
                   </motion.div>
-                  <p className="text-green-400 font-bold text-lg">{score} Correct</p>
+                  <p className="text-green-400 font-bold text-lg">{score} {t.quiz.correct}</p>
                 </motion.div>
                 <motion.div
                   initial={{ opacity: 0, x: 20 }}
@@ -2209,7 +2208,7 @@ export default function QuizPage() {
                   >
                     <X className="w-8 h-8 text-red-400 mx-auto mb-3" />
                   </motion.div>
-                  <p className="text-red-400 font-bold text-lg">{questions.length - score} Incorrect</p>
+                  <p className="text-red-400 font-bold text-lg">{questions.length - score} {t.quiz.incorrect}</p>
                 </motion.div>
               </div>
 
@@ -2228,7 +2227,7 @@ export default function QuizPage() {
                     leftIcon={<RefreshCw className="w-5 h-5" />}
                     className="bg-linear-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 shadow-lg"
                   >
-                    Try Again
+                    {t.quiz.tryAgain}
                   </Button>
                 </motion.div>
 
@@ -2239,7 +2238,7 @@ export default function QuizPage() {
                 >
                   <Link href="/emergency" className="block">
                     <Button variant="outline" size="lg" fullWidth className="border-white/30 hover:bg-white/10">
-                      Practice Emergency Scenarios
+                      {t.quiz.practiceScenarios}
                     </Button>
                   </Link>
                 </motion.div>
@@ -2251,7 +2250,7 @@ export default function QuizPage() {
                 >
                   <Link href="/home" className="block">
                     <Button variant="ghost" size="lg" fullWidth className="hover:bg-white/5">
-                      <Home className="w-5 h-5 mr-2" /> Back to Home
+                      <Home className="w-5 h-5 mr-2" /> {t.common.back}
                     </Button>
                   </Link>
                 </motion.div>

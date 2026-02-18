@@ -3,6 +3,7 @@
  * 
  * Displayed when a page is requested offline but not cached.
  * Provides helpful information and links to cached pages.
+ * Supports multi-language via useLanguage hook.
  */
 
 'use client';
@@ -10,8 +11,11 @@
 import { WifiOff, Home, AlertTriangle, Phone, RefreshCw } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui';
+import { useLanguage } from '@/hooks';
 
 export default function OfflinePage() {
+  const { t } = useLanguage();
+
   const handleRefresh = () => {
     if (typeof window !== 'undefined') {
       window.location.reload();
@@ -28,26 +32,24 @@ export default function OfflinePage() {
           </div>
           
           <h1 className="text-3xl font-bold text-white mb-2 font-heading">
-            You're Offline
+            {t.offline.title}
           </h1>
           
           <p className="text-slate-400 text-lg">
-            This page isn't available offline yet
+            {t.offline.subtitle}
           </p>
         </div>
 
         {/* Description */}
         <div className="bg-slate-800/50 backdrop-blur-sm rounded-2xl p-6 mb-6 border border-slate-700">
           <p className="text-slate-300 mb-4">
-            Don't worry! The emergency guidance pages are always available offline 
-            once you've visited them.
+            {t.offline.description}
           </p>
           
           <div className="flex items-start gap-3 text-left text-sm text-slate-400">
             <AlertTriangle className="w-5 h-5 text-yellow-500 shrink-0 mt-0.5" />
             <p>
-              When you're back online, visit the pages you need most so they'll 
-              be cached for offline use.
+              {t.offline.tip}
             </p>
           </div>
         </div>
@@ -57,14 +59,14 @@ export default function OfflinePage() {
           <Link href="/home" className="block">
             <Button variant="primary" className="w-full">
               <Home className="w-5 h-5" />
-              Go to Home
+              {t.offline.goHome}
             </Button>
           </Link>
 
           <Link href="/emergency" className="block">
             <Button variant="secondary" className="w-full">
               <AlertTriangle className="w-5 h-5" />
-              Emergency Guides
+              {t.offline.emergencyGuides}
             </Button>
           </Link>
 
@@ -73,7 +75,7 @@ export default function OfflinePage() {
             className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white rounded-lg transition-colors"
           >
             <RefreshCw className="w-5 h-5" />
-            Retry Connection
+            {t.offline.retry}
           </button>
 
           <a
@@ -81,15 +83,16 @@ export default function OfflinePage() {
             className="w-full flex items-center justify-center gap-2 px-6 py-3 bg-red-500 hover:bg-red-600 text-white rounded-lg transition-colors font-bold"
           >
             <Phone className="w-5 h-5" />
-            Emergency Call 112
+            {t.offline.emergencyCall}
           </a>
         </div>
 
         {/* Footer Info */}
         <div className="mt-8 text-sm text-slate-500">
-          <p>The app works offline after you visit pages while online.</p>
+          <p>{t.offline.footer}</p>
         </div>
       </div>
     </div>
   );
 }
+

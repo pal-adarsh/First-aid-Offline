@@ -79,14 +79,13 @@ export default function EmergencyPage() {
             <div className="flex-1 text-center lg:text-left">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-500/20 text-red-500 rounded-full text-xs font-black uppercase tracking-widest mb-6 border border-red-500/30 font-orbitron">
                 <ShieldAlert className="w-4 h-4" />
-                Emergency Response
+                {t.emergency.emergencyResponse}
               </div>
               <h1 className="text-4xl md:text-6xl font-black text-white mb-4 uppercase tracking-tighter font-orbitron leading-tight">
-                Quick <span className="text-linear-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">Action</span> Needed
+                {t.emergency.quickAction} <span className="text-linear-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">{t.emergency.quickActionNeeded}</span>
               </h1>
               <p className="text-lg text-slate-300 max-w-2xl font-rajdhani leading-relaxed">
-                Select the crisis type below for immediate life-saving instructions. 
-                Optimized for low-network and panic conditions.
+                {t.emergency.quickActionSubtitle}
               </p>
             </div>
 
@@ -95,14 +94,14 @@ export default function EmergencyPage() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-red-500 transition-colors" />
                 <input
                   type="text"
-                  placeholder="Tap to search emergency..."
+                  placeholder={t.emergency.searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-12 pr-4 py-5 bg-slate-800/80 border-2 border-slate-700/50 rounded-2xl text-white font-rajdhani text-xl focus:outline-none focus:border-red-500/50 transition-all placeholder:text-slate-500"
                 />
               </div>
               <p className="text-center text-xs font-black text-slate-500 uppercase tracking-widest font-orbitron">
-                Offline Mode: <span className="text-green-500">Active</span>
+                {t.emergency.offlineModeActive}: <span className="text-green-500">{t.emergency.offlineModeActiveLabel}</span>
               </p>
             </div>
           </motion.div>
@@ -113,7 +112,7 @@ export default function EmergencyPage() {
           <div className="flex items-center justify-between mb-8 px-2">
             <h3 className="font-orbitron font-black text-white text-lg uppercase tracking-[0.2em] flex items-center gap-3">
               <Activity className="w-5 h-5 text-red-500" />
-              Select Scenario
+              {t.emergency.selectScenario}
             </h3>
             <div className="h-px flex-1 bg-linear-to-r from-slate-800 to-transparent ml-6" />
           </div>
@@ -131,13 +130,13 @@ export default function EmergencyPage() {
             >
               <Zap className="w-16 h-16 text-slate-600 mx-auto mb-4" />
               <p className="text-slate-400 font-rajdhani text-xl">
-                No emergencies found matching "{searchQuery}"
+                {t.emergency.noEmergencyFound} &ldquo;{searchQuery}&rdquo;
               </p>
               <button 
                 onClick={() => setSearchQuery("")}
                 className="mt-4 text-red-500 font-black uppercase tracking-widest font-orbitron hover:underline"
               >
-                Show All
+                {t.emergency.showAll}
               </button>
             </motion.div>
           )}
@@ -148,26 +147,26 @@ export default function EmergencyPage() {
           <div className="bg-slate-800/80 p-8 rounded-4xl border border-white/10 backdrop-blur-sm">
             <h4 className="text-white font-black font-orbitron uppercase tracking-widest mb-6 flex items-center gap-2">
               <AlertTriangle className="w-5 h-5 text-amber-500" />
-              Panic Protocol
+              {t.emergency.panicProtocol}
             </h4>
             <div className="space-y-4">
               <div className="flex gap-4">
                 <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center shrink-0 border border-red-500/30">
                   <span className="text-xs font-black text-red-500">01</span>
                 </div>
-                <p className="text-slate-300 font-rajdhani text-sm font-bold">STAY CALM: Ensure your own safety first before helping.</p>
+                <p className="text-slate-300 font-rajdhani text-sm font-bold">{t.emergency.panicStep1}</p>
               </div>
               <div className="flex gap-4">
                 <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center shrink-0 border border-red-500/30">
                   <span className="text-xs font-black text-red-500">02</span>
                 </div>
-                <p className="text-slate-300 font-rajdhani text-sm font-bold">CHECK RESPONSE: Shake gently and shout to check consciousness.</p>
+                <p className="text-slate-300 font-rajdhani text-sm font-bold">{t.emergency.panicStep2}</p>
               </div>
               <div className="flex gap-4">
                 <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center shrink-0 border border-red-500/30">
                   <span className="text-xs font-black text-red-500">03</span>
                 </div>
-                <p className="text-slate-300 font-rajdhani text-sm font-bold">FOLLOW STEPS: Select the matching emergency above.</p>
+                <p className="text-slate-300 font-rajdhani text-sm font-bold">{t.emergency.panicStep3}</p>
               </div>
             </div>
           </div>
@@ -177,18 +176,18 @@ export default function EmergencyPage() {
               <div className="w-12 h-12 bg-green-500 rounded-2xl flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 transition-transform">
                 <Phone className="w-6 h-6 text-white" />
               </div>
-              <h4 className="text-white font-black font-orbitron uppercase tracking-widest mb-2">SOS Contacts</h4>
-              <p className="text-slate-400 font-rajdhani text-sm leading-relaxed">Instantly reach your saved emergency contacts one-tap away.</p>
+              <h4 className="text-white font-black font-orbitron uppercase tracking-widest mb-2">{t.emergency.sosContacts}</h4>
+              <p className="text-slate-400 font-rajdhani text-sm leading-relaxed">{t.emergency.sosContactsDesc}</p>
             </div>
           </Link>
 
           <div className="bg-slate-800/50 p-8 rounded-4xl border border-white/5 flex flex-col items-center justify-center text-center">
-            <p className="text-slate-500 font-rajdhani text-xs uppercase tracking-[0.3em] font-black mb-4">Support Hub</p>
+            <p className="text-slate-500 font-rajdhani text-xs uppercase tracking-[0.3em] font-black mb-4">{t.emergency.supportHub}</p>
             <Link
               href="/learn"
               className="w-full py-4 bg-white/5 hover:bg-white/10 text-white font-bold rounded-2xl border border-white/10 transition-all font-orbitron uppercase tracking-widest text-sm"
             >
-              Educational Guides
+              {t.emergency.educationalGuides}
             </Link>
           </div>
         </section>
@@ -196,12 +195,10 @@ export default function EmergencyPage() {
         {/* Footer Disclaimer */}
         <footer className="mt-16 text-center">
           <p className="text-[10px] text-slate-600 font-orbitron uppercase tracking-[0.5em] mb-4">
-            Medical Disclaimer
+            {t.emergency.medicalDisclaimer}
           </p>
           <p className="text-slate-500 text-[10px] font-rajdhani max-w-xl mx-auto uppercase leading-loose tracking-widest">
-            This application provides emergency first-aid guidance only. 
-            It is not a substitute for professional medical care. 
-            Always call 112 in life-threatening situations.
+            {t.emergency.emergencyDisclaimer}
           </p>
         </footer>
       </main>

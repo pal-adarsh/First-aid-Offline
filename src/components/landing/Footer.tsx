@@ -9,15 +9,17 @@
 import { motion } from 'framer-motion';
 import { Heart, Github, Globe } from 'lucide-react';
 import { LanguageSelector } from '@/components/ui';
-import { SupportedLanguage, LanguageOption } from '@/types';
+import { SupportedLanguage, LanguageOption, Translations } from '@/types';
 
 interface FooterProps {
+  t: Translations;
   currentLanguage: SupportedLanguage;
   languageOptions: LanguageOption[];
   onLanguageChange: (lang: SupportedLanguage) => void;
 }
 
 export function Footer({
+  t,
   currentLanguage,
   languageOptions,
   onLanguageChange,
@@ -40,11 +42,10 @@ export function Footer({
               className="text-xl font-bold mb-4"
               style={{ fontFamily: 'var(--font-orbitron)' }}
             >
-              First Aid Help
+              {t.landing.footerBrand}
             </h3>
             <p className="text-slate-400 text-sm leading-relaxed">
-              Offline-first first-aid assistance for everyone.
-              Works without internet after installation.
+              {t.landing.footerTagline}
             </p>
           </motion.div>
           
@@ -55,21 +56,16 @@ export function Footer({
             viewport={{ once: true }}
             transition={{ delay: 0.1 }}
           >
-            <h4 className="font-semibold mb-4">Quick Links</h4>
+            <h4 className="font-semibold mb-4">{t.landing.footerQuickLinks}</h4>
             <ul className="space-y-2 text-sm">
               <li>
                 <a href="/emergency" className="text-slate-400 hover:text-white transition-colors">
-                  Emergency Mode
+                  {t.landing.footerEmergencyMode}
                 </a>
               </li>
               <li>
                 <a href="/contacts" className="text-slate-400 hover:text-white transition-colors">
-                  Emergency Contacts
-                </a>
-              </li>
-              <li>
-                <a href="/settings" className="text-slate-400 hover:text-white transition-colors">
-                  Settings
+                  {t.landing.footerContacts}
                 </a>
               </li>
             </ul>
@@ -84,7 +80,7 @@ export function Footer({
           >
             <h4 className="font-semibold mb-4 flex items-center gap-2">
               <Globe className="w-4 h-4" />
-              Language
+              {t.landing.footerLanguage}
             </h4>
             <LanguageSelector
               currentLanguage={currentLanguage}
@@ -104,7 +100,7 @@ export function Footer({
               viewport={{ once: true }}
               className="text-slate-400 text-sm flex items-center gap-2"
             >
-              Made with <Heart className="w-4 h-4 text-red-500 fill-red-500" /> for emergencies
+              {t.landing.footerMadeWith} <Heart className="w-4 h-4 text-red-500 fill-red-500" />
             </motion.p>
             
             {/* Links */}

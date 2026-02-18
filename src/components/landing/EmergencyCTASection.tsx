@@ -87,7 +87,7 @@ export function EmergencyCTASection({ t }: EmergencyCTASectionProps) {
           className="text-3xl md:text-5xl font-bold text-white mb-6"
           style={{ fontFamily: 'var(--font-orbitron)' }}
         >
-          Need Help Right Now?
+          {t.landing.ctaTitle}
         </motion.h2>
         
         {/* Subtext */}
@@ -98,8 +98,7 @@ export function EmergencyCTASection({ t }: EmergencyCTASectionProps) {
           transition={{ delay: 0.4, duration: 0.6 }}
           className="text-xl text-white/90 mb-10 max-w-2xl mx-auto"
         >
-          Access step-by-step emergency guidance instantly. 
-          Our Emergency Mode provides clear, simple instructions when you need them most.
+          {t.landing.ctaSubtitle}
         </motion.p>
         
         {/* Enhanced CTA Button */}
@@ -121,7 +120,7 @@ export function EmergencyCTASection({ t }: EmergencyCTASectionProps) {
                 transition={{ duration: 2, repeat: Infinity }}
                 className="absolute inset-0 bg-gradient-to-r from-white via-red-50 to-white"
               />
-              <span className="relative z-10">Enter Emergency Mode</span>
+              <span className="relative z-10">{t.landing.ctaButton}</span>
               <motion.div
                 animate={{ x: [0, 5, 0] }}
                 transition={{ duration: 1.5, repeat: Infinity }}
@@ -141,7 +140,7 @@ export function EmergencyCTASection({ t }: EmergencyCTASectionProps) {
           transition={{ delay: 0.8 }}
           className="mt-8 text-white/70 text-sm"
         >
-          Also available offline • No account required
+          {t.landing.ctaNote}
         </motion.p>
       </div>
     </section>

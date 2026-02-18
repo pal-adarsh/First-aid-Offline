@@ -114,7 +114,7 @@ export function TrustSection({ t }: TrustSectionProps) {
             </motion.div>
             <div>
               <h3 className="font-bold text-lg text-slate-900 dark:text-white mb-2">
-                Medical Disclaimer
+                {t.landing.medicalDisclaimerTitle}
               </h3>
               <p className="text-slate-600 dark:text-slate-400 leading-relaxed">
                 {t.landing.disclaimer}

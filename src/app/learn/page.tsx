@@ -920,14 +920,13 @@ export default function LearnPage() {
             <div className="flex-1 text-center md:text-left z-10">
               <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/20 text-blue-400 rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-blue-500/30">
                 <BookOpen className="w-4 h-4" />
-                Education Portal
+                {t.learn.title}
               </div>
               <h1 className="text-4xl lg:text-6xl font-black text-white mb-4 uppercase tracking-tight font-orbitron">
-                Learn First <span className="text-linear-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">Aid</span>
+                {t.learn.subtitle}
               </h1>
               <p className="text-lg text-slate-300 max-w-2xl font-rajdhani leading-relaxed">
-                Step-by-step professional guidance for critical emergency situations.
-                Knowledge that saves lives, accessible anywhere, even offline.
+                {t.landing.featureStepsDesc}
               </p>
             </div>
 
@@ -936,7 +935,7 @@ export default function LearnPage() {
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-400 transition-colors" />
                 <input
                   type="text"
-                  placeholder="Search scenarios..."
+                  placeholder={t.learn.searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-12 pr-4 py-4 bg-slate-800/50 border-2 border-slate-700/50 rounded-2xl text-white font-rajdhani focus:outline-none focus:border-blue-500/50 transition-all backdrop-blur-md"
@@ -944,7 +943,7 @@ export default function LearnPage() {
               </div>
               <div className="flex items-center justify-between px-2">
                 <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">
-                  14 Scenarios Loaded
+                  {filteredScenarios.length} {t.learn.selectScenario}
                 </span>
                 <span className="text-xs font-bold text-green-500 uppercase tracking-widest flex items-center gap-1">
                   <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
@@ -958,7 +957,7 @@ export default function LearnPage() {
         {/* Dynamic Scenario Navigation */}
         <section className="mb-12">
           <div className="flex items-center justify-between mb-6 px-2">
-            <h3 className="font-orbitron font-bold text-slate-400 text-sm uppercase tracking-[0.2em]">Select Category</h3>
+            <h3 className="font-orbitron font-bold text-slate-400 text-sm uppercase tracking-[0.2em]">{t.learn.selectScenario}</h3>
             <div className="h-px flex-1 bg-slate-800 ml-6" />
           </div>
 
@@ -1000,7 +999,7 @@ export default function LearnPage() {
             ))}
             {filteredScenarios.length === 0 && (
               <div className="col-span-full py-10 text-center">
-                <p className="text-slate-500 font-rajdhani">No scenarios found matching your search.</p>
+                <p className="text-slate-500 font-rajdhani">{t.learn.noResults}</p>
               </div>
             )}
           </div>
@@ -1069,7 +1068,7 @@ export default function LearnPage() {
                       <CheckCircle className="w-6 h-6 text-green-400" />
                     </div>
                     <h3 className="text-xl font-bold text-white font-orbitron uppercase tracking-wide">
-                      What to DO
+                      {t.learn.doSteps}
                     </h3>
                   </div>
                   <div className="space-y-4">
@@ -1094,7 +1093,7 @@ export default function LearnPage() {
                       <XCircle className="w-6 h-6 text-red-400" />
                     </div>
                     <h3 className="text-xl font-bold text-white font-orbitron uppercase tracking-wide">
-                      What NOT to DO
+                      {t.learn.dontSteps}
                     </h3>
                   </div>
                   <div className="space-y-4">
@@ -1120,11 +1119,11 @@ export default function LearnPage() {
                     <Phone className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-xl font-bold text-white font-orbitron uppercase tracking-wide">
-                    Emergency Call
+                    {t.learn.whenToCall}
                   </h3>
                 </div>
                 <p className="text-amber-200/80 font-rajdhani text-sm mb-6 uppercase tracking-widest font-bold">
-                  Call 108/112 IMMEDIATELY IF:
+                  {t.emergency.callEmergency}:
                 </p>
                 <div className="space-y-4 relative z-10">
                   {currentScenario.whenToCallEmergency.map((reason, index) => (
@@ -1137,7 +1136,7 @@ export default function LearnPage() {
 
                 <a href="tel:108" className="mt-8 w-full py-4 bg-amber-500 hover:bg-amber-600 text-white rounded-2xl font-black uppercase tracking-[0.2em] font-orbitron flex items-center justify-center gap-3 transition-all shadow-xl shadow-amber-500/20 hover:scale-[1.02] active:scale-95">
                   <Phone className="w-5 h-5" />
-                  Call Now
+                  {t.common.call} 108
                 </a>
               </div>
 
@@ -1148,7 +1147,7 @@ export default function LearnPage() {
                     <AlertTriangle className="w-5 h-5 text-purple-400" />
                   </div>
                   <h3 className="text-xl font-bold text-white font-orbitron uppercase tracking-wide">
-                    Symptoms
+                    {t.learn.symptoms}
                   </h3>
                 </div>
                 <div className="space-y-3">
@@ -1166,7 +1165,7 @@ export default function LearnPage() {
                   <div className="p-2 bg-blue-500 rounded-lg">
                     <Shield className="w-5 h-5 text-white" />
                   </div>
-                  <h3 className="text-lg font-bold text-white font-orbitron uppercase">Pro Tips</h3>
+                  <h3 className="text-lg font-bold text-white font-orbitron uppercase">{t.learn.additionalTips}</h3>
                 </div>
                 <div className="space-y-4">
                   {currentScenario.additionalTips.map((tip, index) => (
@@ -1191,7 +1190,7 @@ export default function LearnPage() {
                 >
                   <ArrowRight className="w-5 h-5 rotate-180 group-hover:-translate-x-1 transition-transform" />
                   <div>
-                    <span className="text-[10px] text-slate-500 uppercase tracking-widest block text-left">Previous Lesson</span>
+                    <span className="text-[10px] text-slate-500 uppercase tracking-widest block text-left">{t.learn.backToList}</span>
                     <span className="font-bold font-rajdhani">
                       {scenarios[(scenarios.findIndex(s => s.id === activeScenario) - 1 + scenarios.length) % scenarios.length].title}
                     </span>
@@ -1220,7 +1219,7 @@ export default function LearnPage() {
                   className="w-full sm:w-auto px-6 py-4 bg-linear-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white rounded-2xl border border-blue-400/20 transition-all flex items-center justify-center gap-3 group"
                 >
                   <div className="text-right">
-                    <span className="text-[10px] text-blue-200/60 uppercase tracking-widest block">Next Lesson</span>
+                    <span className="text-[10px] text-blue-200/60 uppercase tracking-widest block">{t.common.next}</span>
                     <span className="font-bold font-rajdhani">
                       {scenarios[(scenarios.findIndex(s => s.id === activeScenario) + 1) % scenarios.length].title}
                     </span>

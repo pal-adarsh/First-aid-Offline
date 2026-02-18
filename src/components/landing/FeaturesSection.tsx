@@ -106,7 +106,7 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
             transition={{ duration: 0.5, type: 'spring' }}
             className="inline-block px-4 py-2 mb-4 bg-blue-100 dark:bg-blue-900/30 rounded-full text-blue-600 dark:text-blue-400 text-sm font-semibold"
           >
-            ✨ Powerful Features
+            {t.landing.powerfulFeaturesBadge}
           </motion.div>
           <h2
             className="text-4xl md:text-5xl font-bold text-slate-900 dark:text-white mb-6"
@@ -115,7 +115,7 @@ export function FeaturesSection({ t }: FeaturesSectionProps) {
             {t.landing.features}
           </h2>
           <p className="text-xl text-slate-600 dark:text-slate-400 max-w-3xl mx-auto leading-relaxed">
-            Everything you need to handle emergencies effectively, designed for speed and clarity
+            {t.landing.featuresSubtitle}
           </p>
         </motion.div>
         

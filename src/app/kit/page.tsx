@@ -6,6 +6,7 @@ import { kitProducts } from '@/data/kit-items';
 import { KitProduct } from '@/types';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
+import { useLanguage } from '@/hooks';
 // Navbar provided by layout; do not render here
 import { 
   ShoppingBag, 
@@ -32,6 +33,7 @@ const categories = [
 ];
 
 export default function KitPage() {
+  const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -58,10 +60,10 @@ export default function KitPage() {
             <div className="p-3 bg-indigo-600 rounded-2xl shadow-lg border border-indigo-500/30">
               <ShoppingBag className="w-8 h-8 text-white" />
             </div>
-            <h1 className="text-3xl font-black tracking-tight font-orbitron">First Aid Kit</h1>
+            <h1 className="text-3xl font-black tracking-tight font-orbitron">{t.kit.title}</h1>
           </div>
           <p className="text-lg text-slate-400 max-w-2xl">
-            Essential tools and supplies recommended by medical professionals. Keep these in your home, car, and workplace.
+            {t.kit.subtitle}
           </p>
         </div>
       </section>
@@ -73,7 +75,7 @@ export default function KitPage() {
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 w-5 h-5" />
             <input
               type="text"
-              placeholder="Search items or uses (e.g. bleeding, fever)..."
+              placeholder={t.kit.searchPlaceholder}
               className="w-full pl-12 pr-4 py-4 bg-slate-800/80 backdrop-blur-md rounded-3xl shadow-xl border border-white/10 text-white focus:ring-4 focus:ring-indigo-500/20 focus:outline-none transition-all placeholder:text-slate-500"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -124,7 +126,7 @@ export default function KitPage() {
                 <div className="absolute top-4 right-4">
                   {product.isEssential && (
                     <span className="bg-red-500 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg border border-red-400/30">
-                      Essential
+                      {t.kit.essential}
                     </span>
                   )}
                 </div>
@@ -156,7 +158,7 @@ export default function KitPage() {
                     rel="noopener noreferrer"
                     className="flex items-center gap-2 text-indigo-400 font-bold hover:text-indigo-300 transition-colors"
                   >
-                    View on Amazon
+                    {t.kit.buyNow}
                     <ExternalLink className="w-4 h-4" />
                   </a>
                   <button className="p-2 text-slate-600 hover:text-green-500 transition-colors">
@@ -171,8 +173,8 @@ export default function KitPage() {
         {filteredProducts.length === 0 && (
           <div className="text-center py-20 bg-slate-800/40 backdrop-blur-sm rounded-[3rem] shadow-xl border border-white/5">
             <Package className="w-16 h-16 text-slate-700 mx-auto mb-4" />
-            <h3 className="text-2xl font-black text-white mb-2 font-orbitron">No items found</h3>
-            <p className="text-slate-500">Try adjusting your filters or search query.</p>
+            <h3 className="text-2xl font-black text-white mb-2 font-orbitron">{t.kit.noItemsFound.split('.')[0]}</h3>
+            <p className="text-slate-500">{t.kit.noItemsFound}</p>
           </div>
         )}
       </main>
