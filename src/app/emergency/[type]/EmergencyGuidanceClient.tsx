@@ -21,7 +21,7 @@ import {
 } from "lucide-react";
 import { Button, Card, ProgressIndicator } from "@/components/ui";
 import { useLanguage, useTTS, useEmergencyMode, useOffline, useLocation } from "@/hooks";
-import { emergencyData, getEmergencyIcon } from "@/data/emergencies";
+import { getEmergencyData, getEmergencyIcon } from "@/data/emergencies";
 import { analytics } from "@/lib/analytics";
 import { EmergencyCategory } from "@/types";
 import { clsx } from "clsx";
@@ -32,6 +32,7 @@ interface EmergencyGuidanceClientProps {
 
 export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClientProps) {
   const { language, t } = useLanguage();
+  const emergencyData = getEmergencyData(language);
   const { isOnline } = useOffline();
   const isOffline = !isOnline;
   const { shareLocation, isSharing } = useLocation();
@@ -40,7 +41,8 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
   const emergencyType = type as EmergencyCategory;
   const emergency = emergencyData[emergencyType];
 
-  // Emergency mode state
+  // Get current step data
+  const steps = emergency?.steps || [];
   const {
     currentStep,
     setCurrentStep,
@@ -49,8 +51,12 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
     resetProgress,
   } = useEmergencyMode(emergencyType);
 
+  const currentStepData = steps[currentStep];
+  const IconComponent = emergencyType ? getEmergencyIcon(emergencyType) : null;
+
   // TTS state
   const { isSupported: ttsSupported, isSpeaking, speak, stop } = useTTS(language);
+  const [autoPlay, setAutoPlay] = useState(false);
 
   // Active tab for do/don't and kit
   const [activeTab, setActiveTab] = useState<"dos" | "donts" | "kit">("dos");
@@ -61,6 +67,20 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
       analytics.trackEmergencyView(emergencyType);
     }
   }, [emergency, emergencyType]);
+
+  // Trigger audio on step change if autoPlay is on
+  useEffect(() => {
+    if (autoPlay && currentStepData) {
+      // Small delay to ensure step content is rendered and animations are playing
+      const timer = setTimeout(() => {
+        const text = currentStepData.description || currentStepData.title || "";
+        if (text) {
+          speak(text);
+        }
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [currentStep, autoPlay, currentStepData, speak]);
 
   // Handle 404
   if (!emergency) {
@@ -77,11 +97,6 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
       </div>
     );
   }
-
-  // Get current step data
-  const steps = emergency.steps;
-  const currentStepData = steps[currentStep];
-  const IconComponent = getEmergencyIcon(emergencyType);
 
   // Handle step navigation
   const goToNextStep = () => {
@@ -104,8 +119,14 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
     const text = currentStepData.description || currentStepData.title || "";
     if (text) {
       speak(text);
+      setAutoPlay(true);
       analytics.trackTTSUsage(language);
     }
+  };
+
+  const handleStop = () => {
+    stop();
+    setAutoPlay(false);
   };
 
   // Handle location sharing
@@ -304,7 +325,7 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
                   <motion.button
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
-                    onClick={isSpeaking ? stop : handleSpeak}
+                    onClick={isSpeaking ? handleStop : handleSpeak}
                     className={clsx(
                       "mt-auto flex items-center gap-3 md:gap-4 px-6 md:px-8 py-4 md:py-5 rounded-3xl font-orbitron font-black uppercase tracking-widest text-xs md:text-sm transition-all duration-300",
                       isSpeaking

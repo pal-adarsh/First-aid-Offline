@@ -1,10 +1,3 @@
-/**
- * Emergency Selection Page (Enhanced)
- *
- * Displays all emergency categories for quick selection.
- * Designed for panic situations with large touch targets and animations.
- */
-
 "use client";
 
 import { useState, useEffect, useMemo } from "react";
@@ -14,11 +7,12 @@ import { useRouter } from "next/navigation";
 import { ArrowLeft, Phone, AlertTriangle, Activity, Zap, Search, ShieldAlert } from "lucide-react";
 import { EmergencyCategoryGrid, Button } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
-import { emergencyData } from "@/data/emergencies";
+import { getEmergencyData } from "@/data/emergencies";
 import { EmergencyCategory, EmergencyData } from "@/types";
 
 export default function EmergencyPage() {
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
+  const emergencyData = getEmergencyData(language);
   const { isOnline } = useOffline();
   const isOffline = !isOnline;
   const router = useRouter();
@@ -37,7 +31,7 @@ export default function EmergencyPage() {
       e.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       (e.description && e.description.toLowerCase().includes(searchQuery.toLowerCase()))
     );
-  }, [searchQuery]);
+  }, [searchQuery, emergencyData]);
 
   // Handle emergency selection - use client-side navigation for offline support
   const handleEmergencySelect = (id: string) => {
@@ -68,7 +62,7 @@ export default function EmergencyPage() {
       </div>
 
       {/* Main content */}
-      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <main className="relative z-10 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
         {/* Header Section */}
         <header className="mb-12">
           <motion.div

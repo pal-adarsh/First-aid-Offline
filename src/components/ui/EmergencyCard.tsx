@@ -33,7 +33,7 @@ export function EmergencyCategoryCard({
       whileTap={{ scale: 0.95 }}
       onClick={onClick}
       className={clsx(
-        'relative w-full aspect-square md:aspect-auto md:h-64',
+        'relative w-full aspect-square md:aspect-auto md:h-56',
         'rounded-3xl overflow-hidden border-2',
         'bg-linear-to-br transition-all duration-300',
         severityColors[emergency.severity],
@@ -49,31 +49,31 @@ export function EmergencyCategoryCard({
       {/* Icon Area */}
       <div className="
         relative z-10 
-        mb-3 md:mb-4 
+        mb-2 md:mb-3 
         transform group-hover:scale-110 
         transition-transform duration-500 ease-out
       ">
         <div className="
-          w-16 h-16 
-          sm:w-18 sm:h-18 
-          md:w-32 md:h-32
+          w-14 h-14 
+          sm:w-16 sm:h-16 
+          md:w-24 md:h-24
           bg-white/20 backdrop-blur-md 
-          rounded-2xl md:rounded-4xl
+          rounded-2xl md:rounded-3xl
           flex items-center justify-center 
           shadow-inner 
           border border-white/30
         ">
-          <Icon className="w-10 h-10 sm:w-12 sm:h-12 md:w-20 md:h-20 text-white drop-shadow-2xl transition-all group-hover:rotate-12" />
+          <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 text-white drop-shadow-2xl transition-all group-hover:rotate-12" />
         </div>
       </div>
 
       
       {/* Text Content */}
       <div className="relative z-10 text-center">
-        <h3 className="text-white font-black text-xl md:text-2xl uppercase tracking-tighter font-orbitron drop-shadow-lg mb-1">
+        <h3 className="text-white font-black text-lg md:text-xl uppercase tracking-tighter font-orbitron drop-shadow-lg mb-1">
           {emergency.title}
         </h3>
-        <p className="text-white/80 font-rajdhani text-xs md:text-sm font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+        <p className="text-white/80 font-rajdhani text-[10px] md:text-xs font-bold uppercase tracking-widest opacity-0 group-hover:opacity-100 transition-opacity duration-300">
           Tap for Guide
         </p>
       </div>
@@ -106,7 +106,7 @@ export function EmergencyCategoryGrid({
   selectedId,
 }: EmergencyCategoryGridProps) {
   return (
-    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8 p-4">
+    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6 p-4">
       {emergencies.map((emergency, index) => (
         <EmergencyCategoryCard
           key={emergency.id}
