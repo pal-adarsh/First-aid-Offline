@@ -55,7 +55,7 @@ export default function KitPage() {
 
       {/* Header section */}
       <section className="bg-linear-to-br from-slate-900 to-slate-800 text-white pt-24 pb-12 px-6 rounded-b-[4rem] shadow-2xl relative z-10 border-b border-white/5">
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-8xl mx-auto">
           <div className="flex items-center gap-3 mb-4">
             <div className="p-3 bg-indigo-600 rounded-2xl shadow-lg border border-indigo-500/30">
               <ShoppingBag className="w-8 h-8 text-white" />
@@ -68,7 +68,7 @@ export default function KitPage() {
         </div>
       </section>
 
-      <main className="max-w-6xl mx-auto px-6 -mt-8 relative z-20">
+      <main className="max-w-8xl mx-auto px-6 -mt-8 relative z-20">
         {/* Search and Filter */}
         <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
           <div className="md:col-span-3 relative">
@@ -180,7 +180,7 @@ export default function KitPage() {
       </main>
 
       {/* Footer info */}
-      <section className="max-w-4xl mx-auto px-6 py-12 relative z-10">
+      <section className="max-w-8xl mx-auto px-6 py-12 relative z-10">
         <div className="bg-amber-900/20 border-2 border-amber-500/20 rounded-[2.5rem] p-8 flex flex-col md:flex-row gap-6 items-center backdrop-blur-md">
           <div className="bg-amber-500/20 p-4 rounded-3xl border border-amber-500/30">
             <Shield className="w-10 h-10 text-amber-500" />

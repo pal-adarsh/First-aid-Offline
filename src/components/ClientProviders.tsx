@@ -3,6 +3,7 @@
  * 
  * Wraps the app with client-side providers and utilities.
  * Handles:
+ * - Language context for global language state management
  * - Page preloading for offline support
  * - Global client-side initialization
  * - Service worker monitoring
@@ -13,6 +14,7 @@
 import { useEffect } from 'react';
 import { usePagePreload } from '@/hooks';
 import { offlineCache } from '@/lib/offline-cache';
+import { LanguageProvider } from '@/contexts/LanguageContext';
 
 export function ClientProviders({ children }: { children: React.ReactNode }) {
   // Preload critical pages for offline use
@@ -55,5 +57,9 @@ export function ClientProviders({ children }: { children: React.ReactNode }) {
     }
   }, []);
 
-  return <>{children}</>;
+  return (
+    <LanguageProvider>
+      {children}
+    </LanguageProvider>
+  );
 }
