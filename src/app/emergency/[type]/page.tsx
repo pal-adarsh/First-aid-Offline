@@ -7,7 +7,7 @@
  * known emergency scenarios at build time, ensuring they work offline.
  */
 
-import { EmergencyCategory } from "@/types";
+import { notFound } from "next/navigation";
 import EmergencyGuidanceClient from "./EmergencyGuidanceClient";
 import { emergencyData } from "@/data/emergencies";
 
@@ -35,6 +35,9 @@ export async function generateStaticParams() {
 
 export default async function EmergencyGuidancePage({ params }: EmergencyGuidancePageProps) {
   const { type } = await params;
+  if (!(type in emergencyData)) {
+    notFound();
+  }
 
   return <EmergencyGuidanceClient type={type} />;
 }
