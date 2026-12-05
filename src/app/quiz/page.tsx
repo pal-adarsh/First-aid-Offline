@@ -1,7 +1,7 @@
 'use client';
 
-import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useMemo } from 'react';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
 import {
   ArrowLeft,
@@ -33,9 +33,7 @@ function shuffleArray<T>(array: T[]): T[] {
 
 export default function QuizPage() {
   const { t, language } = useLanguage();
-  const { isOnline } = useOffline();
-  const isOffline = !isOnline;
-  const [mounted, setMounted] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
 
   // Get language-specific quiz questions
   const allQuestions = useMemo(() => {
@@ -51,10 +49,6 @@ export default function QuizPage() {
   const [score, setScore] = useState(0);
   const [answers, setAnswers] = useState<{ questionId: string; correct: boolean }[]>([]);
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
   // Get unique scenarios
   const scenarios = Array.from(new Set(allQuestions.map(q => q.category))).map(category => {
     const question = allQuestions.find(q => q.category === category)!;
@@ -67,7 +61,7 @@ export default function QuizPage() {
 
   // Initialize questions
   const startQuiz = (scenario?: string) => {
-    let questionsToUse = scenario
+    const questionsToUse = scenario
       ? allQuestions.filter(q => q.category === scenario)
       : allQuestions;
 
@@ -120,146 +114,80 @@ export default function QuizPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-slate-900 via-slate-900 to-slate-800 relative">
-      {/* Animated background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{
-            scale: [1, 1.3, 1],
-            opacity: [0.05, 0.1, 0.05],
-          }}
-          transition={{
-            duration: 12,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute top-0 left-1/2 -translate-x-1/2 w-96 h-96 bg-purple-500 rounded-full blur-3xl"
-        />
-        <motion.div
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.05, 0.08, 0.05],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute bottom-0 right-0 w-96 h-96 bg-blue-500 rounded-full blur-3xl"
-        />
-      </div>
-
-      {/* Offline Indicator */}
-
-
-      {/* Navbar */}
-
+    <div className="min-h-[100dvh] bg-[#060D17] relative pb-16">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(13,148,136,0.18),_transparent_70%)] pointer-events-none"
+      />
 
       {/* Main Content */}
-      <main className="relative max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <AnimatePresence mode="wait">
           {/* Start Screen */}
           {gameState === 'start' && (
             <motion.div
               key="start"
-              initial={{ opacity: 0, y: 30 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.95 }}
-              className="max-w-8xl mx-auto"
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.3 }}
+              className="max-w-7xl mx-auto"
             >
               {/* Header Section */}
               <div className="text-center mb-12">
-                <motion.div
-                  initial={{ scale: 0, rotate: -180 }}
-                  animate={{ scale: 1, rotate: 0 }}
-                  transition={{ type: 'spring', stiffness: 260, damping: 20, delay: 0.2 }}
-                  className="relative inline-block mb-10"
-                >
-                  <div className="absolute inset-0 bg-blue-500 rounded-4xl blur-2xl opacity-20 animate-pulse" />
-                  <div className="relative w-32 h-32 bg-linear-to-br from-blue-600 via-indigo-600 to-purple-700 rounded-4xl flex items-center justify-center mx-auto shadow-2xl border-2 border-white/20">
-                    <motion.div
-                      animate={{
-                        rotate: [0, 10, -10, 0],
-                        scale: [1, 1.1, 0.9, 1],
-                      }}
-                      transition={{
-                        duration: 5,
-                        repeat: Infinity,
-                        ease: "easeInOut",
-                      }}
-                    >
-                      <Brain className="w-16 h-16 text-white" />
-                    </motion.div>
-                  </div>
-                </motion.div>
+                <div className="inline-flex items-center justify-center w-20 h-20 mb-6 bg-teal-500/15 border border-teal-500/30 rounded-2xl text-teal-400">
+                  <Brain className="w-10 h-10" aria-hidden="true" />
+                </div>
 
                 <h1
-                  className="text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight"
+                  className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white mb-4 tracking-tight text-balance"
                   style={{ fontFamily: 'var(--font-orbitron)' }}
                 >
-                  <motion.span
-                    initial={{ opacity: 0, x: -30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.3 }}
-                    className="inline-block"
-                  >
-                    KNOWLEDGE
-                  </motion.span>
-                  {' '}
-                  <motion.span
-                    initial={{ opacity: 0, x: 30 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ delay: 0.4 }}
-                    className="inline-block bg-linear-to-r from-blue-400 via-indigo-400 to-purple-400 bg-clip-text text-transparent"
-                  >
+                  KNOWLEDGE{' '}
+                  <span className="bg-gradient-to-r from-teal-400 to-emerald-400 bg-clip-text text-transparent">
                     FORGE
-                  </motion.span>
+                  </span>
                 </h1>
 
-                <p className="text-xl text-slate-300 mb-10 max-w-2xl mx-auto font-rajdhani leading-relaxed">
+                <p className="text-base sm:text-lg text-slate-300 mb-8 max-w-[60ch] mx-auto font-rajdhani leading-relaxed">
                   {t.quiz.subtitle}
                 </p>
 
                 {/* Hero Feature Grid */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-16 px-4">
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12 max-w-3xl mx-auto">
                   {[
-                    { icon: '🎯', label: '15 SCENARIOS', sub: 'Focused Training', color: 'border-blue-500/30' },
-                    { icon: '⚡', label: 'TEN STRETCH', sub: 'Rapid Rounds', color: 'border-purple-500/30' },
-                    { icon: '📜', label: 'EXPLANATIONS', sub: 'Evidence Based', color: 'border-indigo-500/30' },
-                  ].map((item, index) => (
-                    <motion.div
+                    { icon: '🎯', label: '15 SCENARIOS', sub: 'Focused Training' },
+                    { icon: '⚡', label: 'TEN STRETCH', sub: 'Rapid Rounds' },
+                    { icon: '📜', label: 'EXPLANATIONS', sub: 'Evidence Based' },
+                  ].map((item) => (
+                    <div
                       key={item.label}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: 0.6 + index * 0.1 }}
-                      className={`p-6 bg-white/5 backdrop-blur-md rounded-3xl border-2 ${item.color} flex flex-col items-center text-center`}
+                      className="p-5 bg-slate-900/90 rounded-2xl border border-slate-800 flex flex-col items-center text-center"
                     >
-                      <span className="text-3xl mb-3">{item.icon}</span>
+                      <span className="text-2xl mb-2" aria-hidden="true">{item.icon}</span>
                       <span className="text-white font-bold font-orbitron text-sm tracking-wider">{item.label}</span>
-                      <span className="text-slate-400 text-xs font-rajdhani uppercase tracking-widest mt-1">{item.sub}</span>
-                    </motion.div>
+                      <span className="text-slate-400 text-xs font-rajdhani uppercase tracking-wider mt-1">{item.sub}</span>
+                    </div>
                   ))}
                 </div>
               </div>
 
               {/* Main Selection Area */}
-              <div className="space-y-12">
-                <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-2 border-b border-white/10 mx-4">
+              <div className="space-y-8">
+                <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-3 border-b border-slate-800">
                   <div>
-                    <h2 className="text-3xl font-bold text-white font-orbitron">{t.quiz.theChallenges}</h2>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-white font-orbitron">{t.quiz.theChallenges}</h2>
                     <p className="text-slate-400 font-rajdhani">{t.quiz.selectExpertise}</p>
                   </div>
-                  <div className="flex items-center gap-2 text-blue-400 font-rajdhani text-sm uppercase tracking-widest font-bold">
-                    <Sparkles className="w-4 h-4" />
+                  <div className="flex items-center gap-2 text-teal-400 font-rajdhani text-sm uppercase tracking-wider font-bold">
+                    <Sparkles className="w-4 h-4" aria-hidden="true" />
                     <span>15 Expert Level Scenarios</span>
                   </div>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 p-4">
-                  {/* Mastery Challenge Card - Spans Multiple Columns on Desktop */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
                   <QuizFullStartCard onClick={() => startQuiz()} />
 
-                  {/* Topic specific cards */}
                   {scenarios.map((scenario, index) => (
                     <QuizScenarioCard
                       key={scenario.name}
@@ -273,10 +201,10 @@ export default function QuizPage() {
                 </div>
               </div>
 
-              <div className="mt-20 text-center pb-12">
-                <Link href="/home" className="inline-flex items-center gap-2 px-8 py-4 bg-white/5 hover:bg-white/10 rounded-2xl text-slate-400 hover:text-white transition-all border border-white/10 group">
-                  <ArrowLeft className="w-5 h-5 group-hover:-translate-x-1 transition-transform" />
-                  <span className="font-rajdhani font-bold uppercase tracking-widest">{t.quiz.returnHub}</span>
+              <div className="mt-14 text-center">
+                <Link href="/home" className="inline-flex items-center gap-2 px-6 min-h-12 bg-slate-900 hover:bg-slate-800 rounded-xl text-slate-300 hover:text-white transition-colors border border-slate-800 group touch-manipulation">
+                  <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" aria-hidden="true" />
+                  <span className="font-rajdhani font-bold uppercase tracking-wider text-sm">{t.quiz.returnHub}</span>
                 </Link>
               </div>
             </motion.div>
@@ -286,51 +214,47 @@ export default function QuizPage() {
           {gameState === 'playing' && currentQuestion && (
             <motion.div
               key="playing"
-              initial={{ opacity: 0, y: 20 }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="bg-white/10 backdrop-blur-lg rounded-3xl shadow-2xl p-6 md:p-8 border border-white/20"
+              exit={prefersReducedMotion ? undefined : { opacity: 0 }}
+              className="max-w-3xl mx-auto bg-slate-900/95 rounded-2xl shadow-xl p-5 sm:p-8 border border-slate-800"
             >
               {/* Progress Bar */}
               <div className="mb-6">
-                <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 text-white/70 text-sm font-semibold mb-3">
+                <div className="flex flex-wrap justify-between items-center gap-3 text-slate-300 text-sm font-semibold mb-3">
                   <span className="flex items-center gap-2">
-                    <Brain className="w-4 h-4" />
+                    <Brain className="w-4 h-4 text-teal-400" aria-hidden="true" />
                     {t.quiz.question} {currentQuestionIndex + 1} {t.quiz.of} {questions.length}
                   </span>
                   <button
+                    type="button"
                     onClick={() => setGameState('result')}
-                    className="text-xs sm:text-sm px-4 py-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 border border-red-500/40 text-red-300 hover:text-red-200 transition-all active:scale-95"
+                    className="text-xs sm:text-sm min-h-9 px-3.5 rounded-lg bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-red-300 transition-colors cursor-pointer touch-manipulation"
                   >
                     {t.quiz.endQuiz}
                   </button>
                   <span className="flex items-center gap-2">
-                    <Target className="w-4 h-4" />
+                    <Target className="w-4 h-4 text-teal-400" aria-hidden="true" />
                     {t.quiz.score}: {score}
                   </span>
                 </div>
-                <div className="h-3 bg-white/10 rounded-full overflow-hidden shadow-inner">
+                <div className="h-2.5 bg-slate-800 rounded-full overflow-hidden">
                   <motion.div
                     initial={{ width: 0 }}
                     animate={{
                       width: `${((currentQuestionIndex + 1) / questions.length) * 100}%`,
                     }}
-                    transition={{ type: 'spring', stiffness: 100, damping: 15 }}
-                    className="h-full bg-linear-to-r from-blue-500 via-purple-500 to-pink-500 shadow-lg"
+                    transition={{ duration: 0.3 }}
+                    className="h-full bg-gradient-to-r from-teal-500 to-emerald-400"
                   />
                 </div>
               </div>
 
               {/* Category Badge */}
-              <motion.div
-                initial={{ scale: 0, rotate: -180 }}
-                animate={{ scale: 1, rotate: 0 }}
-                transition={{ type: 'spring', stiffness: 300, delay: 0.1 }}
-                className="flex items-center gap-3 mb-6 px-4 py-2 bg-linear-to-r from-purple-500/20 to-blue-500/20 rounded-2xl border border-purple-500/30 w-fit"
-              >
-                <span className="text-3xl">{currentQuestion.categoryIcon}</span>
-                <span className="text-white font-semibold">{currentQuestion.category}</span>
-              </motion.div>
+              <div className="flex items-center gap-2.5 mb-5 px-3.5 py-2 bg-teal-500/10 rounded-xl border border-teal-500/25 w-fit">
+                <span className="text-2xl" aria-hidden="true">{currentQuestion.categoryIcon}</span>
+                <span className="text-teal-200 font-semibold text-sm">{currentQuestion.category}</span>
+              </div>
 
               {/* Question */}
               <motion.h2

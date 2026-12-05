@@ -1,24 +1,20 @@
 'use client';
 
 import React, { useState } from 'react';
-import Link from 'next/link';
 import { kitProducts } from '@/data/kit-items';
-import { KitProduct } from '@/types';
-import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { useLanguage } from '@/hooks';
-// Navbar provided by layout; do not render here
-import { 
-  ShoppingBag, 
-  Search, 
-  Filter, 
-  CheckCircle, 
+import {
+  ShoppingBag,
+  Search,
+  CheckCircle,
   ExternalLink,
   Shield,
   Stethoscope,
   Wrench,
   Droplets,
-  Package
+  Package,
+  X,
 } from 'lucide-react';
 import { clsx } from 'clsx';
 
@@ -32,163 +28,242 @@ const categories = [
   { id: 'Medication', icon: Droplets },
 ];
 
+const PACKED_STORAGE_KEY = 'first_aid_kit_packed';
+
 export default function KitPage() {
   const { t } = useLanguage();
   const [activeCategory, setActiveCategory] = useState('All');
   const [searchQuery, setSearchQuery] = useState('');
+  const [packedIds, setPackedIds] = useState<string[]>(() => {
+    if (typeof window === 'undefined') return [];
+    try {
+      const raw = localStorage.getItem(PACKED_STORAGE_KEY);
+      const parsed = raw ? JSON.parse(raw) : [];
+      return Array.isArray(parsed) ? parsed : [];
+    } catch {
+      return [];
+    }
+  });
 
-  const filteredProducts = kitProducts.filter(product => {
+  const togglePacked = (id: string) => {
+    setPackedIds((prev) => {
+      const next = prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id];
+      try {
+        localStorage.setItem(PACKED_STORAGE_KEY, JSON.stringify(next));
+      } catch {
+        // Ignore storage quota errors
+      }
+      return next;
+    });
+  };
+
+  const q = searchQuery.trim().toLowerCase();
+  const filteredProducts = kitProducts.filter((product) => {
     const matchesCategory = activeCategory === 'All' || product.category === activeCategory;
-    const matchesSearch = product.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-                          product.tags.some(tag => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+    const matchesSearch =
+      !q ||
+      product.name.toLowerCase().includes(q) ||
+      product.tags.some((tag) => tag.toLowerCase().includes(q));
     return matchesCategory && matchesSearch;
   });
 
   return (
-    <div className="min-h-screen bg-slate-900 pb-20 relative">
-      
-      {/* Animated background gradient orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/4 -left-20 w-96 h-96 bg-indigo-600/20 rounded-full blur-[120px]" />
-        <div className="absolute bottom-1/4 -right-20 w-96 h-96 bg-violet-600/20 rounded-full blur-[120px]" />
-      </div>
+    <div className="min-h-[100dvh] bg-[#060D17] pb-20 relative">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(13,148,136,0.18),_transparent_70%)] pointer-events-none"
+      />
 
-      {/* Header section */}
-      <section className="bg-linear-to-br from-slate-900 to-slate-800 text-white pt-24 pb-12 px-6 rounded-b-[4rem] shadow-2xl relative z-10 border-b border-white/5">
-        <div className="max-w-8xl mx-auto">
-          <div className="flex items-center gap-3 mb-4">
-            <div className="p-3 bg-indigo-600 rounded-2xl shadow-lg border border-indigo-500/30">
-              <ShoppingBag className="w-8 h-8 text-white" />
+      {/* Header */}
+      <section className="relative z-10 pt-10 pb-12 px-4 sm:px-6 lg:px-8 border-b border-slate-800/80">
+        <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-3 mb-3">
+              <div className="p-2.5 bg-teal-600 rounded-xl text-white">
+                <ShoppingBag className="w-6 h-6" aria-hidden="true" />
+              </div>
+              <h1 className="text-2xl sm:text-4xl font-bold text-white tracking-tight font-orbitron">
+                {t.kit.title}
+              </h1>
             </div>
-            <h1 className="text-3xl font-black tracking-tight font-orbitron">{t.kit.title}</h1>
+            <p className="text-base sm:text-lg text-slate-300 max-w-[60ch]">
+              {t.kit.subtitle}
+            </p>
           </div>
-          <p className="text-lg text-slate-400 max-w-2xl">
-            {t.kit.subtitle}
-          </p>
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-slate-900 border border-slate-800 text-sm font-semibold text-teal-300 self-start md:self-auto">
+            <CheckCircle className="w-4 h-4 text-teal-400" aria-hidden="true" />
+            <span>
+              {packedIds.length} / {kitProducts.length} Packed
+            </span>
+          </div>
         </div>
       </section>
 
-      <main className="max-w-8xl mx-auto px-6 -mt-8 relative z-20">
-        {/* Search and Filter */}
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
-          <div className="md:col-span-3 relative">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 w-5 h-5" />
-            <input
-              type="text"
-              placeholder={t.kit.searchPlaceholder}
-              className="w-full pl-12 pr-4 py-4 bg-slate-800/80 backdrop-blur-md rounded-3xl shadow-xl border border-white/10 text-white focus:ring-4 focus:ring-indigo-500/20 focus:outline-none transition-all placeholder:text-slate-500"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-            />
-          </div>
-          <div className="bg-slate-800/80 backdrop-blur-md rounded-3xl shadow-xl border border-white/10 p-2 flex items-center justify-center">
-            <Filter className="w-5 h-5 text-indigo-400 mr-2" />
-            <span className="text-sm font-semibold text-slate-300">Filters Active</span>
-          </div>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 relative z-10">
+        {/* Search */}
+        <div className="mb-6 relative">
+          <Search
+            className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 w-5 h-5 pointer-events-none"
+            aria-hidden="true"
+          />
+          <input
+            type="search"
+            aria-label={t.kit.searchPlaceholder}
+            placeholder={t.kit.searchPlaceholder}
+            className="w-full pl-12 pr-11 py-3.5 min-h-12 bg-slate-900 rounded-xl border border-slate-700 text-white text-base focus:border-teal-500 focus:outline-none transition-colors placeholder:text-slate-500"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+          />
+          {searchQuery && (
+            <button
+              type="button"
+              onClick={() => setSearchQuery('')}
+              aria-label="Clear search"
+              className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+            >
+              <X className="w-4 h-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
 
-        {/* Categories horizontal scroll */}
-        <div className="flex gap-3 overflow-x-auto pb-6 no-scrollbar">
+        {/* Categories */}
+        <div className="flex gap-2.5 overflow-x-auto pb-5 no-scrollbar">
           {categories.map((cat) => {
             const Icon = cat.icon;
             const isActive = activeCategory === cat.id;
             return (
               <button
                 key={cat.id}
+                type="button"
+                aria-pressed={isActive}
                 onClick={() => setActiveCategory(cat.id)}
                 className={clsx(
-                  "flex items-center gap-2 px-6 py-3 rounded-2xl font-bold whitespace-nowrap transition-all shadow-lg border",
-                  isActive 
-                    ? "bg-indigo-600 text-white border-indigo-500 scale-105" 
-                    : "bg-slate-800/50 text-slate-400 border-white/5 hover:border-indigo-500/30 hover:bg-slate-800"
+                  'flex items-center gap-2 px-4 min-h-11 rounded-xl text-sm font-semibold whitespace-nowrap transition-colors border cursor-pointer touch-manipulation',
+                  isActive
+                    ? 'bg-teal-600 text-white border-teal-500'
+                    : 'bg-slate-900 text-slate-300 border-slate-800 hover:border-slate-600'
                 )}
               >
-                <Icon className={clsx("w-5 h-5", isActive ? "text-indigo-100" : "text-indigo-500")} />
-                {cat.id}
+                <Icon className={clsx('w-4 h-4', isActive ? 'text-white' : 'text-teal-400')} aria-hidden="true" />
+                <span>{cat.id}</span>
               </button>
             );
           })}
         </div>
 
         {/* Product Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredProducts.map((product) => (
-            <Card 
-              key={product.id}
-              className="overflow-hidden group hover:shadow-2xl transition-all duration-300 border-white/10 bg-slate-800/40 backdrop-blur-sm flex flex-col h-full"
-            >
-              <div className="relative h-48 overflow-hidden">
-                <img 
-                  src={product.image} 
-                  alt={product.name}
-                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110 opacity-90 group-hover:opacity-100"
-                />
-                <div className="absolute top-4 right-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          {filteredProducts.map((product) => {
+            const isPacked = packedIds.includes(product.id);
+            return (
+              <Card
+                key={product.id}
+                className={clsx(
+                  'overflow-hidden group transition-all duration-200 border bg-slate-900/90 flex flex-col h-full',
+                  isPacked ? 'border-teal-500/50' : 'border-slate-800 hover:border-slate-700'
+                )}
+              >
+                <div className="relative h-48 overflow-hidden bg-slate-950">
+                  <img
+                    src={product.image}
+                    alt={product.name}
+                    loading="lazy"
+                    onError={(e) => {
+                      const img = e.currentTarget;
+                      if (img.dataset.fallback) return;
+                      img.dataset.fallback = '1';
+                      img.style.display = 'none';
+                    }}
+                    className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                  />
                   {product.isEssential && (
-                    <span className="bg-red-500 text-white text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-lg border border-red-400/30">
+                    <span className="absolute top-3 right-3 bg-red-600 text-white text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
                       {t.kit.essential}
                     </span>
                   )}
                 </div>
-                <div className="absolute bottom-0 left-0 w-full h-1/2 bg-linear-to-t from-slate-900 to-transparent opacity-60 group-hover:opacity-100 transition-opacity" />
-              </div>
-              
-              <div className="p-6 flex flex-col grow">
-                <div className="flex items-start justify-between mb-2">
-                  <h3 className="text-xl font-black text-white leading-tight font-orbitron">
+
+                <div className="p-5 flex flex-col grow">
+                  <h3 className="text-lg font-bold text-white leading-snug font-orbitron mb-2">
                     {product.name}
                   </h3>
-                </div>
-                <p className="text-slate-400 text-sm mb-4 line-clamp-2">
-                  {product.description}
-                </p>
-                
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {product.tags.map(tag => (
-                    <span key={tag} className="bg-indigo-500/10 text-indigo-400 text-[10px] font-bold px-2 py-1 rounded-lg border border-indigo-500/20">
-                      #{tag}
-                    </span>
-                  ))}
-                </div>
+                  <p className="text-slate-400 text-sm mb-4 line-clamp-2">{product.description}</p>
 
-                <div className="mt-auto pt-4 border-t border-white/5 flex items-center justify-between">
-                  <a 
-                    href={product.amazonUrl} 
-                    target="_blank" 
-                    rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-indigo-400 font-bold hover:text-indigo-300 transition-colors"
-                  >
-                    {t.kit.buyNow}
-                    <ExternalLink className="w-4 h-4" />
-                  </a>
-                  <button className="p-2 text-slate-600 hover:text-green-500 transition-colors">
-                    <CheckCircle className="w-6 h-6" />
-                  </button>
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {product.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="bg-teal-500/10 text-teal-300 text-xs font-medium px-2 py-0.5 rounded-md border border-teal-500/20"
+                      >
+                        #{tag}
+                      </span>
+                    ))}
+                  </div>
+
+                  <div className="mt-auto pt-4 border-t border-slate-800 flex items-center justify-between gap-3">
+                    <a
+                      href={product.amazonUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 min-h-10 text-teal-400 text-sm font-semibold hover:text-teal-300 transition-colors"
+                    >
+                      <span>{t.kit.buyNow}</span>
+                      <ExternalLink className="w-4 h-4" aria-hidden="true" />
+                    </a>
+                    <button
+                      type="button"
+                      onClick={() => togglePacked(product.id)}
+                      aria-pressed={isPacked}
+                      className={clsx(
+                        'inline-flex items-center gap-1.5 min-h-10 px-3 rounded-lg text-xs font-semibold transition-colors cursor-pointer touch-manipulation',
+                        isPacked
+                          ? 'bg-teal-500/20 text-teal-300 border border-teal-500/40'
+                          : 'bg-slate-800 text-slate-300 hover:bg-slate-700'
+                      )}
+                    >
+                      <CheckCircle className="w-4 h-4" aria-hidden="true" />
+                      <span>{isPacked ? 'Packed' : 'Mark packed'}</span>
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </Card>
-          ))}
+              </Card>
+            );
+          })}
         </div>
 
         {filteredProducts.length === 0 && (
-          <div className="text-center py-20 bg-slate-800/40 backdrop-blur-sm rounded-[3rem] shadow-xl border border-white/5">
-            <Package className="w-16 h-16 text-slate-700 mx-auto mb-4" />
-            <h3 className="text-2xl font-black text-white mb-2 font-orbitron">{t.kit.noItemsFound.split('.')[0]}</h3>
-            <p className="text-slate-500">{t.kit.noItemsFound}</p>
+          <div className="text-center py-14 px-6 bg-slate-900/70 rounded-2xl border border-dashed border-slate-700">
+            <Package className="w-12 h-12 text-slate-500 mx-auto mb-3" aria-hidden="true" />
+            <h3 className="text-xl font-bold text-white mb-2 font-orbitron">
+              {t.kit.noItemsFound.split('.')[0]}
+            </h3>
+            <p className="text-slate-400 text-sm mb-4">{t.kit.noItemsFound}</p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory('All');
+                setSearchQuery('');
+              }}
+              className="min-h-11 px-5 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-sm font-semibold cursor-pointer touch-manipulation"
+            >
+              Clear filters
+            </button>
           </div>
         )}
       </main>
 
-      {/* Footer info */}
-      <section className="max-w-8xl mx-auto px-6 py-12 relative z-10">
-        <div className="bg-amber-900/20 border-2 border-amber-500/20 rounded-[2.5rem] p-8 flex flex-col md:flex-row gap-6 items-center backdrop-blur-md">
-          <div className="bg-amber-500/20 p-4 rounded-3xl border border-amber-500/30">
-            <Shield className="w-10 h-10 text-amber-500" />
+      {/* Medical Disclaimer */}
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 relative z-10">
+        <div className="bg-amber-950/20 border border-amber-500/30 rounded-2xl p-6 flex flex-col sm:flex-row gap-4 items-start sm:items-center">
+          <div className="bg-amber-500/15 p-3 rounded-xl border border-amber-500/30 shrink-0">
+            <Shield className="w-7 h-7 text-amber-400" aria-hidden="true" />
           </div>
           <div>
-            <h4 className="text-xl font-black text-amber-400 mb-2 font-orbitron">Medical Disclaimer</h4>
-            <p className="text-slate-400 leading-relaxed text-sm">
-              The products listed above are general recommendations for a standard first-aid kit. Always consult with a medical professional for advice on specific medical supplies and their usage. Ensure you regularly check expiration dates and replace items as needed.
+            <h4 className="text-base font-bold text-amber-400 mb-1 font-orbitron">
+              Medical Disclaimer
+            </h4>
+            <p className="text-slate-300 leading-relaxed text-sm">
+              The products listed above are general recommendations for a standard first-aid kit. Always consult a medical professional for specific medical supplies and regularly check expiration dates.
             </p>
           </div>
         </div>

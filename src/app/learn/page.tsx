@@ -13,7 +13,7 @@
 'use client';
 
 import { useState, useEffect, useMemo } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   BookOpen,
   AlertTriangle,
@@ -36,6 +36,7 @@ import {
   LifeBuoy,
   Brain,
   Activity,
+  X,
 } from 'lucide-react';
 import { Button } from '@/components/ui';
 import { useLanguage, useOffline } from '@/hooks';
@@ -142,8 +143,7 @@ const scenarioVisuals: Record<string, ScenarioVisualProperties> = {
 export default function LearnPage() {
   const { t, language } = useLanguage();
   const { isOnline } = useOffline();
-  const isOffline = !isOnline;
-  const [mounted, setMounted] = useState(false);
+  const prefersReducedMotion = useReducedMotion();
   const [searchQuery, setSearchQuery] = useState('');
 
   // Get language-specific scenarios and merge with visual properties
@@ -157,91 +157,74 @@ export default function LearnPage() {
 
   const [activeScenario, setActiveScenario] = useState<string>(scenarios[0]?.id || 'snake-bite');
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Reset active scenario when language changes if current scenario doesn't exist
-  useEffect(() => {
-    if (scenarios.length > 0 && !scenarios.find(s => s.id === activeScenario)) {
-      setActiveScenario(scenarios[0].id);
-    }
-  }, [scenarios, activeScenario]);
+  const resolvedScenarioId = scenarios.some(s => s.id === activeScenario)
+    ? activeScenario
+    : (scenarios[0]?.id || 'snake-bite');
 
   const filteredScenarios = scenarios.filter((s) =>
-    s.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    s.description.toLowerCase().includes(searchQuery.toLowerCase())
+    s.title.toLowerCase().includes(searchQuery.trim().toLowerCase()) ||
+    s.description.toLowerCase().includes(searchQuery.trim().toLowerCase())
   );
 
-  const currentScenario = scenarios.find((s) => s.id === activeScenario) || scenarios[0];
+  const currentScenario = scenarios.find((s) => s.id === resolvedScenarioId) || scenarios[0];
 
   return (
-    <div className="min-h-screen bg-slate-900 relative pb-20">
-      {/* Animated Background Orbs */}
-      {mounted && (
-        <div className="absolute inset-0 overflow-hidden pointer-events-none">
-          <motion.div
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.1, 0.2, 0.1],
-              x: [0, 50, 0],
-            }}
-            transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute top-0 -left-20 w-125 h-125 bg-blue-600/20 rounded-full blur-[120px]"
-          />
-          <motion.div
-            animate={{
-              scale: [1.2, 1, 1.2],
-              opacity: [0.1, 0.15, 0.1],
-              x: [0, -50, 0],
-            }}
-            transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-            className="absolute bottom-0 -right-20 w-125 h-125 bg-red-600/20 rounded-full blur-[120px]"
-          />
-        </div>
-      )}
+    <div className="min-h-[100dvh] bg-[#060D17] relative pb-20">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(13,148,136,0.18),_transparent_70%)] pointer-events-none"
+      />
 
       {/* Main Content */}
-      <main className="relative z-10 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
         {/* Header Section */}
-        <header className="mb-8 sm:mb-12">
+        <header className="mb-8 sm:mb-10">
           <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="flex flex-col md:flex-row items-center justify-between gap-8 bg-white/5 backdrop-blur-xl p-8 rounded-4xl border border-white/10 shadow-2xl relative overflow-hidden"
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-6 bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-slate-800 shadow-lg"
           >
-            <div className="absolute top-0 right-0 w-64 h-64 bg-linear-to-br from-blue-500/10 to-purple-600/10 rounded-full -mr-32 -mt-32 blur-3xl pointer-events-none" />
-
-            <div className="flex-1 text-center md:text-left z-10">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-blue-500/20 text-blue-400 rounded-full text-xs font-bold uppercase tracking-widest mb-6 border border-blue-500/30">
-                <BookOpen className="w-4 h-4" />
-                {t.learn.title}
+            <div className="flex-1 text-center md:text-left">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-teal-500/15 text-teal-300 rounded-full text-xs font-bold uppercase tracking-wider mb-4 border border-teal-500/30">
+                <BookOpen className="w-4 h-4" aria-hidden="true" />
+                <span>{t.learn.title}</span>
               </div>
-              <h1 className="text-4xl lg:text-6xl font-black text-white mb-4 uppercase tracking-tight font-orbitron">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-3 tracking-tight font-orbitron text-balance">
                 {t.learn.subtitle}
               </h1>
-              <p className="text-lg text-slate-300 max-w-2xl font-rajdhani leading-relaxed">
+              <p className="text-base sm:text-lg text-slate-300 max-w-[60ch] mx-auto md:mx-0 font-rajdhani leading-relaxed">
                 {t.landing.featureStepsDesc}
               </p>
             </div>
 
-            <div className="w-full md:w-80 space-y-4 z-10">
-              <div className="relative group">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-blue-400 transition-colors" />
+            <div className="w-full md:w-80 space-y-3">
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" aria-hidden="true" />
                 <input
-                  type="text"
+                  type="search"
+                  aria-label={t.learn.searchPlaceholder}
                   placeholder={t.learn.searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 bg-slate-800/50 border-2 border-slate-700/50 rounded-2xl text-white font-rajdhani focus:outline-none focus:border-blue-500/50 transition-all backdrop-blur-md"
+                  className="w-full pl-12 pr-10 py-3.5 min-h-12 bg-slate-950 border border-slate-700 rounded-xl text-white font-rajdhani text-base focus:outline-none focus:border-teal-500 transition-colors placeholder:text-slate-500"
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute right-2.5 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                )}
               </div>
-              <div className="flex items-center justify-between px-2">
-                <span className="text-xs font-bold text-slate-500 uppercase tracking-widest">
+              <div className="flex items-center justify-between px-1">
+                <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
                   {filteredScenarios.length} {t.learn.selectScenario}
                 </span>
-                <span className="text-xs font-bold text-green-500 uppercase tracking-widest flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 bg-green-500 rounded-full animate-pulse" />
+                <span className={`text-xs font-bold uppercase tracking-wider ${isOnline ? 'text-teal-400' : 'text-amber-400'}`}>
                   Offline Ready
                 </span>
               </div>
@@ -250,51 +233,50 @@ export default function LearnPage() {
         </header>
 
         {/* Dynamic Scenario Navigation */}
-        <section className="mb-12">
-          <div className="flex items-center justify-between mb-6 px-2">
-            <h3 className="font-orbitron font-bold text-slate-400 text-sm uppercase tracking-[0.2em]">{t.learn.selectScenario}</h3>
+        <section className="mb-10">
+          <div className="flex items-center justify-between mb-5 px-1">
+            <h2 className="font-orbitron font-bold text-slate-400 text-xs sm:text-sm uppercase tracking-wider">{t.learn.selectScenario}</h2>
             <div className="h-px flex-1 bg-slate-800 ml-6" />
           </div>
 
-          {/* Responsive Grid: 3 cols mobile, 4 cols tablet, 6 cols desktop, 8 cols xl */}
-          <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-8 gap-2 sm:gap-3">
-            {filteredScenarios.map((scenario, index) => (
-              <motion.button
+          <div className="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-2.5 sm:gap-3">
+            {filteredScenarios.map((scenario) => (
+              <button
                 key={scenario.id}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: index * 0.02 }}
+                type="button"
                 onClick={() => setActiveScenario(scenario.id)}
                 className={clsx(
-                  'group relative flex flex-col items-center justify-center p-3 sm:p-4 rounded-xl sm:rounded-2xl border-2 transition-all duration-300 min-h-24 sm:min-h-28 overflow-hidden',
+                  'group relative flex flex-col items-center justify-center p-3 rounded-xl border transition-all duration-200 min-h-22 touch-manipulation cursor-pointer',
                   activeScenario === scenario.id
-                    ? 'bg-slate-800 border-blue-500 shadow-[0_0_20px_rgba(59,130,246,0.3)]'
-                    : 'bg-slate-800/40 border-slate-700/50 hover:border-slate-600 hover:bg-slate-800/60'
+                    ? 'bg-slate-800 border-teal-500 shadow-[0_0_16px_rgba(20,184,166,0.22)]'
+                    : 'bg-slate-900/70 border-slate-800 hover:border-slate-600 hover:bg-slate-800/70'
                 )}
               >
-                {/* Background Glow */}
-                {activeScenario === scenario.id && (
-                  <div className={clsx('absolute inset-0 opacity-10 bg-linear-to-br', scenario.gradient)} />
-                )}
-
                 <div className={clsx(
-                  'mb-1.5 sm:mb-2 p-1.5 sm:p-2 rounded-lg sm:rounded-xl transition-all duration-300',
-                  activeScenario === scenario.id ? 'bg-blue-500 text-white scale-110 shadow-lg' : 'bg-slate-700 text-slate-400 group-hover:bg-slate-600'
+                  'mb-1.5 p-2 rounded-lg transition-colors',
+                  activeScenario === scenario.id ? 'bg-teal-600 text-white' : 'bg-slate-800 text-slate-400 group-hover:text-slate-200'
                 )}>
-                  <scenario.icon className="w-5 h-5 sm:w-6 sm:h-6" />
+                  <scenario.icon className="w-5 h-5" aria-hidden="true" />
                 </div>
 
                 <span className={clsx(
-                  'font-rajdhani font-bold text-[10px] sm:text-xs uppercase tracking-wider text-center transition-colors leading-tight line-clamp-2',
+                  'font-rajdhani font-bold text-xs uppercase tracking-wide text-center leading-tight line-clamp-2',
                   activeScenario === scenario.id ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
                 )}>
                   {scenario.title}
                 </span>
-              </motion.button>
+              </button>
             ))}
             {filteredScenarios.length === 0 && (
-              <div className="col-span-full py-10 text-center">
-                <p className="text-slate-500 font-rajdhani">{t.learn.noResults}</p>
+              <div className="col-span-full py-10 text-center bg-slate-900/60 rounded-2xl border border-dashed border-slate-800">
+                <p className="text-slate-400 font-rajdhani text-base mb-3">{t.learn.noResults}</p>
+                <button
+                  type="button"
+                  onClick={() => setSearchQuery('')}
+                  className="min-h-10 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white text-xs font-bold uppercase tracking-wider cursor-pointer"
+                >
+                  Show all
+                </button>
               </div>
             )}
           </div>
@@ -304,11 +286,11 @@ export default function LearnPage() {
         <AnimatePresence mode="wait">
           <motion.div
             key={currentScenario.id}
-            initial={{ opacity: 0, y: 30 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -30 }}
-            transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="grid grid-cols-1 lg:grid-cols-12 gap-8"
+            exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.25 }}
+            className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8"
           >
             {/* Left Column: Core Info */}
             <div className="lg:col-span-8 space-y-8">
@@ -344,7 +326,7 @@ export default function LearnPage() {
                         <Zap className="w-5 h-5 text-white" />
                       </div>
                       <p className="font-rajdhani font-bold text-blue-100 italic">
-                        " {currentScenario.quickTip} "
+                        &ldquo;{currentScenario.quickTip}&rdquo;
                       </p>
                     </motion.div>
                   )}
@@ -546,8 +528,8 @@ export default function LearnPage() {
               Test Your <span className="text-blue-400">Survival</span> IQ
             </h2>
             <p className="text-lg text-slate-400 font-rajdhani mb-10 leading-relaxed">
-              Don't just read—verify your skills. Complete our scenario-based quizzes to ensure
-              you're ready to act when every second counts.
+              Don&apos;t just read—verify your skills. Complete our scenario-based quizzes to ensure
+              you&apos;re ready to act when every second counts.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
