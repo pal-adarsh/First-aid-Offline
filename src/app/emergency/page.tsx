@@ -1,101 +1,122 @@
-"use client";
+'use client';
 
-import { useState, useEffect, useMemo } from "react";
-import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { ArrowLeft, Phone, AlertTriangle, Activity, Zap, Search, ShieldAlert } from "lucide-react";
-import { EmergencyCategoryGrid, Button } from "@/components/ui";
-import { useLanguage, useOffline } from "@/hooks";
-import { getEmergencyData } from "@/data/emergencies";
-import { EmergencyCategory, EmergencyData } from "@/types";
+import { useState, useMemo } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
+import Link from 'next/link';
+import { useRouter } from 'next/navigation';
+import { Phone, AlertTriangle, Activity, Zap, Search, ShieldAlert, X } from 'lucide-react';
+import { EmergencyCategoryGrid } from '@/components/ui';
+import { useLanguage, useOffline } from '@/hooks';
+import { getEmergencyData } from '@/data/emergencies';
+import { EmergencyData } from '@/types';
 
 export default function EmergencyPage() {
   const { language, t } = useLanguage();
   const emergencyData = getEmergencyData(language);
   const { isOnline } = useOffline();
-  const isOffline = !isOnline;
   const router = useRouter();
-  const [mounted, setMounted] = useState(false);
-  const [searchQuery, setSearchQuery] = useState("");
+  const prefersReducedMotion = useReducedMotion();
+  const [searchQuery, setSearchQuery] = useState('');
 
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  // Filter emergencies based on search
   const filteredEmergencies = useMemo(() => {
     const data = Object.values(emergencyData);
-    if (!searchQuery) return data;
-    return data.filter(e => 
-      e.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      (e.description && e.description.toLowerCase().includes(searchQuery.toLowerCase()))
+    const q = searchQuery.trim().toLowerCase();
+    if (!q) return data;
+    return data.filter(
+      (e) =>
+        e.title.toLowerCase().includes(q) ||
+        (e.description && e.description.toLowerCase().includes(q))
     );
   }, [searchQuery, emergencyData]);
 
-  // Handle emergency selection - use client-side navigation for offline support
   const handleEmergencySelect = (id: string) => {
-    // Use Next.js router for client-side navigation to preserve offline functionality
     router.push(`/emergency/${id}`);
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 relative pb-20">
-      {/* Animated Background Orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.1, 0.2, 0.1],
-          }}
-          transition={{ duration: 8, repeat: Infinity }}
-          className="absolute -top-24 -left-24 w-125 h-125 bg-red-600/20 rounded-full blur-[120px]"
-        />
-        <motion.div
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.1, 0.15, 0.1],
-          }}
-          transition={{ duration: 10, repeat: Infinity }}
-          className="absolute -bottom-24 -right-24 w-125 h-125 bg-orange-600/20 rounded-full blur-[120px]"
-        />
-      </div>
+    <div className="min-h-[100dvh] bg-[#060D17] text-slate-100 relative pb-20">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(220,38,38,0.20),_transparent_70%)] pointer-events-none"
+      />
 
-      {/* Main content */}
-      <main className="relative z-10 max-w-8xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
-        {/* Header Section */}
-        <header className="mb-12">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 sm:pt-8">
+        {/* Header & Search */}
+        <header className="mb-10">
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
-            className="flex flex-col lg:flex-row items-center justify-between gap-8 bg-white/5 backdrop-blur-xl p-8 rounded-4xl border border-white/10 shadow-2xl"
+            transition={{ duration: 0.35 }}
+            className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-6 bg-slate-900/90 p-6 sm:p-8 rounded-2xl border border-red-500/25 shadow-lg"
           >
             <div className="flex-1 text-center lg:text-left">
-              <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-500/20 text-red-500 rounded-full text-xs font-black uppercase tracking-widest mb-6 border border-red-500/30 font-orbitron">
-                <ShieldAlert className="w-4 h-4" />
-                {t.emergency.emergencyResponse}
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-red-500/15 text-red-400 rounded-full text-xs font-bold uppercase tracking-wider mb-4 border border-red-500/30 font-orbitron">
+                <ShieldAlert className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{t.emergency.emergencyResponse}</span>
               </div>
-              <h1 className="text-4xl md:text-6xl font-black text-white mb-4 uppercase tracking-tighter font-orbitron leading-tight">
-                {t.emergency.quickAction} <span className="text-linear-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">{t.emergency.quickActionNeeded}</span>
+
+              <h1 className="text-3xl sm:text-5xl font-bold text-white mb-3 tracking-tight font-orbitron leading-tight text-balance">
+                {t.emergency.quickAction}{' '}
+                <span className="bg-gradient-to-r from-red-400 to-orange-400 bg-clip-text text-transparent">
+                  {t.emergency.quickActionNeeded}
+                </span>
               </h1>
-              <p className="text-lg text-slate-300 max-w-2xl font-rajdhani leading-relaxed">
+
+              <p className="text-base sm:text-lg text-slate-300 max-w-[60ch] mx-auto lg:mx-0 font-rajdhani leading-relaxed">
                 {t.emergency.quickActionSubtitle}
               </p>
+
+              {/* Immediate 1-tap dial pills */}
+              <div className="mt-5 flex flex-wrap items-center justify-center lg:justify-start gap-2.5">
+                <a
+                  href="tel:112"
+                  className="inline-flex items-center gap-1.5 min-h-10 px-4 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold transition-colors touch-manipulation"
+                >
+                  <Phone className="w-4 h-4" aria-hidden="true" />
+                  <span>SOS 112</span>
+                </a>
+                <a
+                  href="tel:102"
+                  className="inline-flex items-center gap-1.5 min-h-10 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-semibold transition-colors touch-manipulation"
+                >
+                  <span>Ambulance 102</span>
+                </a>
+                <a
+                  href="tel:100"
+                  className="inline-flex items-center gap-1.5 min-h-10 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 text-sm font-semibold transition-colors touch-manipulation"
+                >
+                  <span>Police 100</span>
+                </a>
+              </div>
             </div>
 
-            <div className="w-full lg:w-96 space-y-4">
-              <div className="relative group">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 group-focus-within:text-red-500 transition-colors" />
+            <div className="w-full lg:w-96 space-y-3">
+              <div className="relative">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400 pointer-events-none" aria-hidden="true" />
                 <input
-                  type="text"
+                  type="search"
+                  aria-label={t.emergency.searchPlaceholder}
                   placeholder={t.emergency.searchPlaceholder}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-5 bg-slate-800/80 border-2 border-slate-700/50 rounded-2xl text-white font-rajdhani text-xl focus:outline-none focus:border-red-500/50 transition-all placeholder:text-slate-500"
+                  className="w-full pl-12 pr-11 py-3.5 min-h-12 bg-slate-950 border border-slate-700 rounded-xl text-white font-rajdhani text-base focus:outline-none focus:border-red-500 transition-colors placeholder:text-slate-500"
                 />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery('')}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 w-8 h-8 rounded-lg flex items-center justify-center text-slate-400 hover:text-white hover:bg-slate-800 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" aria-hidden="true" />
+                  </button>
+                )}
               </div>
-              <p className="text-center text-xs font-black text-slate-500 uppercase tracking-widest font-orbitron">
-                {t.emergency.offlineModeActive}: <span className="text-green-500">{t.emergency.offlineModeActiveLabel}</span>
+              <p className="text-center text-xs font-semibold text-slate-400 uppercase tracking-wider font-orbitron">
+                {t.emergency.offlineModeActive}:{' '}
+                <span className={isOnline ? 'text-teal-400' : 'text-amber-400'}>
+                  {t.emergency.offlineModeActiveLabel}
+                </span>
               </p>
             </div>
           </motion.div>
@@ -103,12 +124,12 @@ export default function EmergencyPage() {
 
         {/* Categories Grid */}
         <div className="mb-12">
-          <div className="flex items-center justify-between mb-8 px-2">
-            <h3 className="font-orbitron font-black text-white text-lg uppercase tracking-[0.2em] flex items-center gap-3">
-              <Activity className="w-5 h-5 text-red-500" />
-              {t.emergency.selectScenario}
-            </h3>
-            <div className="h-px flex-1 bg-linear-to-r from-slate-800 to-transparent ml-6" />
+          <div className="flex items-center justify-between mb-6 px-1">
+            <h2 className="font-orbitron font-bold text-white text-base sm:text-lg uppercase tracking-wider flex items-center gap-2.5">
+              <Activity className="w-5 h-5 text-red-500 shrink-0" aria-hidden="true" />
+              <span>{t.emergency.selectScenario}</span>
+            </h2>
+            <div className="h-px flex-1 bg-gradient-to-r from-slate-800 to-transparent ml-6" />
           </div>
 
           <EmergencyCategoryGrid
@@ -117,69 +138,67 @@ export default function EmergencyPage() {
           />
 
           {filteredEmergencies.length === 0 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="py-20 text-center bg-slate-800/50 rounded-4xl border border-dashed border-slate-700"
-            >
-              <Zap className="w-16 h-16 text-slate-600 mx-auto mb-4" />
-              <p className="text-slate-400 font-rajdhani text-xl">
+            <div className="py-14 px-6 text-center bg-slate-900/70 rounded-2xl border border-dashed border-slate-700">
+              <Zap className="w-12 h-12 text-slate-500 mx-auto mb-3" aria-hidden="true" />
+              <p className="text-slate-300 font-rajdhani text-lg mb-4">
                 {t.emergency.noEmergencyFound} &ldquo;{searchQuery}&rdquo;
               </p>
-              <button 
-                onClick={() => setSearchQuery("")}
-                className="mt-4 text-red-500 font-black uppercase tracking-widest font-orbitron hover:underline"
+              <button
+                type="button"
+                onClick={() => setSearchQuery('')}
+                className="min-h-11 px-5 rounded-xl bg-red-600 hover:bg-red-700 text-white text-sm font-bold uppercase tracking-wider font-orbitron cursor-pointer touch-manipulation"
               >
                 {t.emergency.showAll}
               </button>
-            </motion.div>
+            </div>
           )}
         </div>
 
         {/* Quick Protocol Section */}
-        <section className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          <div className="bg-slate-800/80 p-8 rounded-4xl border border-white/10 backdrop-blur-sm">
-            <h4 className="text-white font-black font-orbitron uppercase tracking-widest mb-6 flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-amber-500" />
-              {t.emergency.panicProtocol}
-            </h4>
-            <div className="space-y-4">
-              <div className="flex gap-4">
-                <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center shrink-0 border border-red-500/30">
-                  <span className="text-xs font-black text-red-500">01</span>
+        <section className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="bg-slate-900/90 p-6 sm:p-7 rounded-2xl border border-slate-800">
+            <h3 className="text-white font-bold font-orbitron uppercase tracking-wider mb-5 flex items-center gap-2 text-base">
+              <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0" aria-hidden="true" />
+              <span>{t.emergency.panicProtocol}</span>
+            </h3>
+            <div className="space-y-3.5">
+              {[t.emergency.panicStep1, t.emergency.panicStep2, t.emergency.panicStep3].map((step, i) => (
+                <div key={i} className="flex gap-3.5 items-start">
+                  <span className="w-7 h-7 rounded-full bg-red-500/15 flex items-center justify-center shrink-0 border border-red-500/30 text-xs font-bold text-red-400">
+                    0{i + 1}
+                  </span>
+                  <p className="text-slate-300 font-rajdhani text-sm font-semibold leading-snug">{step}</p>
                 </div>
-                <p className="text-slate-300 font-rajdhani text-sm font-bold">{t.emergency.panicStep1}</p>
-              </div>
-              <div className="flex gap-4">
-                <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center shrink-0 border border-red-500/30">
-                  <span className="text-xs font-black text-red-500">02</span>
-                </div>
-                <p className="text-slate-300 font-rajdhani text-sm font-bold">{t.emergency.panicStep2}</p>
-              </div>
-              <div className="flex gap-4">
-                <div className="w-8 h-8 rounded-full bg-red-500/20 flex items-center justify-center shrink-0 border border-red-500/30">
-                  <span className="text-xs font-black text-red-500">03</span>
-                </div>
-                <p className="text-slate-300 font-rajdhani text-sm font-bold">{t.emergency.panicStep3}</p>
-              </div>
+              ))}
             </div>
           </div>
 
           <Link href="/contacts" className="group">
-            <div className="h-full bg-linear-to-br from-green-500/10 to-emerald-600/10 p-8 rounded-4xl border border-green-500/30 transition-all hover:bg-green-500/20">
-              <div className="w-12 h-12 bg-green-500 rounded-2xl flex items-center justify-center mb-6 shadow-xl group-hover:scale-110 transition-transform">
-                <Phone className="w-6 h-6 text-white" />
+            <div className="h-full bg-slate-900/90 hover:bg-slate-800/90 p-6 sm:p-7 rounded-2xl border border-teal-500/30 hover:border-teal-400/60 transition-colors">
+              <div className="w-11 h-11 bg-teal-600 rounded-xl flex items-center justify-center mb-4">
+                <Phone className="w-5 h-5 text-white" aria-hidden="true" />
               </div>
-              <h4 className="text-white font-black font-orbitron uppercase tracking-widest mb-2">{t.emergency.sosContacts}</h4>
-              <p className="text-slate-400 font-rajdhani text-sm leading-relaxed">{t.emergency.sosContactsDesc}</p>
+              <h3 className="text-white font-bold font-orbitron uppercase tracking-wider mb-2 text-base">
+                {t.emergency.sosContacts}
+              </h3>
+              <p className="text-slate-400 font-rajdhani text-sm leading-relaxed">
+                {t.emergency.sosContactsDesc}
+              </p>
             </div>
           </Link>
 
-          <div className="bg-slate-800/50 p-8 rounded-4xl border border-white/5 flex flex-col items-center justify-center text-center">
-            <p className="text-slate-500 font-rajdhani text-xs uppercase tracking-[0.3em] font-black mb-4">{t.emergency.supportHub}</p>
+          <div className="bg-slate-900/90 p-6 sm:p-7 rounded-2xl border border-slate-800 flex flex-col justify-between gap-4">
+            <div>
+              <p className="text-slate-400 font-rajdhani text-xs uppercase tracking-widest font-bold mb-2">
+                {t.emergency.supportHub}
+              </p>
+              <p className="text-slate-300 text-sm">
+                Review illustrated first-aid procedures offline anytime.
+              </p>
+            </div>
             <Link
               href="/learn"
-              className="w-full py-4 bg-white/5 hover:bg-white/10 text-white font-bold rounded-2xl border border-white/10 transition-all font-orbitron uppercase tracking-widest text-sm"
+              className="w-full min-h-11 flex items-center justify-center bg-slate-800 hover:bg-slate-700 text-white font-bold rounded-xl border border-slate-700 transition-colors font-orbitron uppercase tracking-wider text-sm touch-manipulation"
             >
               {t.emergency.educationalGuides}
             </Link>
@@ -187,11 +206,11 @@ export default function EmergencyPage() {
         </section>
 
         {/* Footer Disclaimer */}
-        <footer className="mt-16 text-center">
-          <p className="text-[10px] text-slate-600 font-orbitron uppercase tracking-[0.5em] mb-4">
+        <footer className="mt-12 text-center">
+          <p className="text-xs text-slate-500 font-orbitron uppercase tracking-widest mb-2">
             {t.emergency.medicalDisclaimer}
           </p>
-          <p className="text-slate-500 text-[10px] font-rajdhani max-w-xl mx-auto uppercase leading-loose tracking-widest">
+          <p className="text-slate-400 text-xs font-rajdhani max-w-[65ch] mx-auto leading-relaxed">
             {t.emergency.emergencyDisclaimer}
           </p>
         </footer>

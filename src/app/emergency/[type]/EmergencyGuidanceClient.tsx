@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import {
@@ -136,32 +136,16 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 relative flex flex-col">
-      {/* Animated background orbs */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.03, 0.05, 0.03],
-          }}
-          transition={{ duration: 10, repeat: Infinity }}
-          className={clsx(
-            "absolute -top-24 -left-24 w-96 h-96 rounded-full blur-3xl",
-            emergency.severity === "critical" ? "bg-red-500" : "bg-blue-500"
-          )}
-        />
-        <motion.div
-          animate={{
-            scale: [1.2, 1, 1.2],
-            opacity: [0.03, 0.05, 0.03],
-          }}
-          transition={{ duration: 15, repeat: Infinity }}
-          className={clsx(
-            "absolute -bottom-24 -right-24 w-96 h-96 rounded-full blur-3xl",
-            emergency.severity === "critical" ? "bg-orange-500" : "bg-purple-500"
-          )}
-        />
-      </div>
+    <div className="min-h-[100dvh] bg-[#060D17] relative flex flex-col">
+      <div
+        aria-hidden="true"
+        className={clsx(
+          "absolute inset-x-0 top-0 h-80 pointer-events-none",
+          emergency.severity === "critical"
+            ? "bg-[radial-gradient(ellipse_at_top,_rgba(220,38,38,0.20),_transparent_70%)]"
+            : "bg-[radial-gradient(ellipse_at_top,_rgba(13,148,136,0.18),_transparent_70%)]"
+        )}
+      />
 
 
 
@@ -211,10 +195,13 @@ export default function EmergencyGuidanceClient({ type }: EmergencyGuidanceClien
                 "p-2 rounded-xl border shrink-0",
                 emergency.severity === "critical" ? "bg-red-500/20 border-red-500/30" : "bg-slate-800 border-slate-700"
               )}>
-                <IconComponent className={clsx(
-                  "w-5 h-5",
-                  emergency.severity === "critical" ? "text-red-400" : "text-blue-400"
-                )} />
+                {IconComponent &&
+                  React.createElement(IconComponent, {
+                    className: clsx(
+                      "w-5 h-5",
+                      emergency.severity === "critical" ? "text-red-400" : "text-blue-400"
+                    ),
+                  })}
               </div>
               <h1
                 className="text-lg md:text-xl font-bold text-white font-orbitron truncate uppercase tracking-tight"
