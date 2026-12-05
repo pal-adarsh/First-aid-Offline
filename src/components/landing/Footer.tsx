@@ -7,6 +7,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import { Heart, Github, Globe } from 'lucide-react';
 import { LanguageSelector } from '@/components/ui';
 import { SupportedLanguage, LanguageOption, Translations } from '@/types';
@@ -59,14 +60,14 @@ export function Footer({
             <h4 className="font-semibold mb-4">{t.landing.footerQuickLinks}</h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <a href="/emergency" className="text-slate-400 hover:text-white transition-colors">
+                <Link href="/emergency" className="text-slate-400 hover:text-white transition-colors">
                   {t.landing.footerEmergencyMode}
-                </a>
+                </Link>
               </li>
               <li>
-                <a href="/contacts" className="text-slate-400 hover:text-white transition-colors">
+                <Link href="/contacts" className="text-slate-400 hover:text-white transition-colors">
                   {t.landing.footerContacts}
-                </a>
+                </Link>
               </li>
             </ul>
           </motion.div>

@@ -1,19 +1,9 @@
-/**
- * Hero Section Component
- * 
- * The main hero section of the landing page with:
- * - Animated headline using Orbitron font
- * - Supporting text using Rajdhani
- * - Primary CTA to start emergency help
- * - Secondary CTA to explore features
- * - Animated gradient background
- */
-
 'use client';
 
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import Link from 'next/link';
-import { AlertCircle, ChevronDown } from 'lucide-react';
+import { AlertCircle, ChevronDown, ShieldCheck } from 'lucide-react';
 import { Translations } from '@/types';
 import { Button } from '@/components/ui';
 
@@ -22,175 +12,226 @@ interface HeroSectionProps {
 }
 
 export function HeroSection({ t }: HeroSectionProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  const canvasRef = useRef<HTMLCanvasElement>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  useEffect(() => {
+    const section = sectionRef.current;
+    const canvas = canvasRef.current;
+    if (!section || !canvas) return;
+
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const fxOff = new URLSearchParams(window.location.search).get('fx') === 'off';
+    const reduced = Boolean(prefersReducedMotion) || fxOff;
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+    let width = 0;
+    let height = 0;
+    let rafId: number | null = null;
+    let isVisible = true;
+    let elapsed = 0;
+    let lastTime = performance.now();
+
+    const resize = () => {
+      const rect = section.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      width = Math.max(1, Math.floor(rect.width));
+      height = Math.max(1, Math.floor(rect.height));
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    };
+
+    const drawFrame = (timeSec: number) => {
+      ctx.clearRect(0, 0, width, height);
+      const cx = width * 0.5;
+      const cy = height * 0.45;
+      const maxR = Math.max(width, height) * 0.48;
+
+      // Subtle static reference rings
+      ctx.lineWidth = 1;
+      for (let i = 1; i <= 3; i++) {
+        ctx.strokeStyle = 'rgba(148, 163, 184, 0.08)';
+        ctx.beginPath();
+        ctx.arc(cx, cy, (maxR / 3) * i, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      if (!reduced) {
+        // Two calm expanding emergency pulse rings (delta-time driven)
+        for (let p = 0; p < 2; p++) {
+          const phase = ((timeSec * 0.16) + p * 0.5) % 1;
+          const alpha = (1 - phase) * 0.18;
+          ctx.strokeStyle = `rgba(239, 68, 68, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.arc(cx, cy, phase * maxR, 0, Math.PI * 2);
+          ctx.stroke();
+        }
+      }
+    };
+
+    const tick = (now: number) => {
+      const dt = Math.min((now - lastTime) / 1000, 0.1);
+      lastTime = now;
+      elapsed = (elapsed + dt) % 600;
+      drawFrame(elapsed);
+
+      if (isVisible && !document.hidden && !reduced) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        rafId = null;
+      }
+    };
+
+    const start = () => {
+      if (reduced) {
+        drawFrame(0);
+        return;
+      }
+      if (rafId === null && isVisible && !document.hidden) {
+        lastTime = performance.now();
+        rafId = requestAnimationFrame(tick);
+      }
+    };
+
+    const stop = () => {
+      if (rafId !== null) {
+        cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const resizeObserver = new ResizeObserver(() => {
+      resize();
+      if (reduced) drawFrame(0);
+    });
+    resizeObserver.observe(section);
+
+    const intersectionObserver = new IntersectionObserver(
+      (entries) => {
+        isVisible = entries[0]?.isIntersecting ?? true;
+        if (isVisible) start();
+        else stop();
+      },
+      { threshold: 0.05 }
+    );
+    intersectionObserver.observe(section);
+
+    const onVisibility = () => {
+      if (document.hidden) stop();
+      else start();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    // Cursor-following spotlight on fine-pointer desktop devices only
+    let pointerRaf: number | null = null;
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = section.getBoundingClientRect();
+      const mx = ((e.clientX - rect.left) / Math.max(1, rect.width)) * 100;
+      const my = ((e.clientY - rect.top) / Math.max(1, rect.height)) * 100;
+      if (pointerRaf === null) {
+        pointerRaf = requestAnimationFrame(() => {
+          section.style.setProperty('--mx', `${mx.toFixed(1)}%`);
+          section.style.setProperty('--my', `${my.toFixed(1)}%`);
+          pointerRaf = null;
+        });
+      }
+    };
+
+    if (finePointer && !reduced) {
+      section.addEventListener('pointermove', onPointerMove);
+    }
+
+    resize();
+    start();
+
+    return () => {
+      stop();
+      if (pointerRaf !== null) cancelAnimationFrame(pointerRaf);
+      resizeObserver.disconnect();
+      intersectionObserver.disconnect();
+      document.removeEventListener('visibilitychange', onVisibility);
+      section.removeEventListener('pointermove', onPointerMove);
+    };
+  }, [prefersReducedMotion]);
+
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-      {/* Enhanced Animated Background */}
-      <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-blue-950 to-slate-900">
-        {/* Animated gradient orbs with enhanced glow */}
-        <motion.div
-          className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-blue-500/30 rounded-full blur-3xl"
-          animate={{
-            scale: [1, 1.3, 1],
-            x: [0, 100, 0],
-            y: [0, -50, 0],
-            opacity: [0.3, 0.5, 0.3],
-          }}
-          transition={{
-            duration: 8,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-        <motion.div
-          className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-red-500/25 rounded-full blur-3xl"
-          animate={{
-            scale: [1.2, 1, 1.2],
-            x: [0, -80, 0],
-            y: [0, 50, 0],
-            opacity: [0.25, 0.4, 0.25],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: 'easeInOut',
-          }}
-        />
-        <motion.div
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-purple-500/20 rounded-full blur-3xl"
-          animate={{
-            scale: [1.1, 1.4, 1.1],
-            rotate: [0, 180, 360],
-          }}
-          transition={{
-            duration: 15,
-            repeat: Infinity,
-            ease: 'linear',
-          }}
-        />
-        {/* Animated grid overlay */}
-        <div className="absolute inset-0 opacity-5">
-          <div className="absolute inset-0" style={{
-            backgroundImage: `linear-gradient(to right, white 1px, transparent 1px), linear-gradient(to bottom, white 1px, transparent 1px)`,
-            backgroundSize: '60px 60px',
-          }} />
+    <section
+      ref={sectionRef}
+      className="relative min-h-[100dvh] flex flex-col items-center justify-center overflow-hidden bg-[#060D17] px-4 sm:px-6 pt-[max(5.5rem,calc(env(safe-area-inset-top)+4rem))] pb-[max(2.5rem,env(safe-area-inset-bottom))]"
+      style={{ '--mx': '50%', '--my': '45%' } as React.CSSProperties}
+    >
+      {/* Calm clinical-teal & slate radial base + Canvas 2D pulse + pointer spotlight */}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_rgba(13,148,136,0.24),_rgba(6,13,23,0.98)_70%)] pointer-events-none"
+      />
+      <canvas
+        ref={canvasRef}
+        aria-hidden="true"
+        className="absolute inset-0 w-full h-full pointer-events-none"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            'radial-gradient(400px circle at var(--mx) var(--my), rgba(20, 184, 166, 0.14), transparent 70%)',
+        }}
+      />
+
+      {/* Content */}
+      <div className="relative z-10 w-full max-w-4xl mx-auto text-center flex flex-col items-center">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 mb-6 rounded-full bg-teal-500/10 border border-teal-400/25 text-teal-200 text-sm font-medium">
+          <ShieldCheck className="w-4 h-4 text-teal-400 shrink-0" aria-hidden="true" />
+          <span>Offline-first medical guidance</span>
         </div>
-      </div>
-      
-      {/* Content with max-width */}
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 text-center">
-        {/* Emergency icon with glassmorphism */}
-        <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ 
-            scale: 1, 
-            rotate: 0,
-          }}
-          transition={{ type: 'spring', stiffness: 200, damping: 15, delay: 0.2 }}
-          className="inline-flex items-center justify-center w-24 h-24 mb-8 rounded-full bg-white/10 backdrop-blur-md border border-white/20 shadow-2xl group relative overflow-hidden"
-        >
-          {/* Pulsing ring */}
-          <motion.div
-            animate={{ 
-              scale: [1, 1.5, 1],
-              opacity: [0.5, 0, 0.5],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Infinity,
-              ease: 'easeOut',
-            }}
-            className="absolute inset-0 rounded-full bg-red-500/50"
-          />
-          <motion.div
-            animate={{ rotate: [0, 360] }}
-            transition={{ duration: 20, repeat: Infinity, ease: 'linear' }}
-            className="absolute inset-0 rounded-full bg-gradient-to-r from-red-500/30 to-transparent"
-          />
-          <AlertCircle className="w-12 h-12 text-red-400 relative z-10 drop-shadow-lg" />
-        </motion.div>
-        
-        {/* Headline */}
+
         <motion.h1
-          initial={{ opacity: 0, y: 30 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.4, duration: 0.6 }}
-          className="text-4xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight"
+          transition={{ duration: 0.45 }}
+          className="text-3xl sm:text-5xl lg:text-6xl font-bold text-white mb-5 leading-tight text-balance"
           style={{ fontFamily: 'var(--font-orbitron)' }}
         >
           {t.landing.heroTitle}
         </motion.h1>
-        
-        {/* Subtitle */}
+
         <motion.p
-          initial={{ opacity: 0, y: 20 }}
+          initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.6, duration: 0.6 }}
-          className="text-lg md:text-xl text-slate-300 mb-10 max-w-2xl mx-auto leading-relaxed"
+          transition={{ delay: 0.1, duration: 0.45 }}
+          className="text-base sm:text-xl text-slate-300 mb-8 max-w-[65ch] mx-auto leading-relaxed"
           style={{ fontFamily: 'var(--font-rajdhani)' }}
         >
           {t.landing.heroSubtitle}
         </motion.p>
-        
-        {/* CTAs with enhanced micro-interactions */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.8, duration: 0.6 }}
-          className="flex flex-col sm:flex-row items-center justify-center gap-4"
-        >
-          <Link href="/home">
-            <motion.div
-              whileHover={{ scale: 1.05, y: -2 }}
-              whileTap={{ scale: 0.98 }}
+
+        {/* Touch-friendly CTAs (>=48px height, manipulation) */}
+        <div className="w-full sm:w-auto flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5">
+          <Link href="/home" className="w-full sm:w-auto">
+            <Button
+              variant="emergency"
+              size="xl"
+              className="w-full sm:min-w-56 min-h-12 shadow-[0_0_28px_rgba(220,38,38,0.45)] touch-manipulation"
             >
-              <Button
-                variant="emergency"
-                size="xl"
-                className="min-w-60 shadow-[0_0_40px_rgba(220,38,38,0.6)] hover:shadow-[0_0_60px_rgba(220,38,38,0.8)] transition-all duration-300 group relative overflow-hidden"
-              >
-                {/* Shimmer effect */}
-                <motion.div
-                  animate={{ x: ['-100%', '100%'] }}
-                  transition={{ duration: 2, repeat: Infinity, ease: 'linear' }}
-                  className="absolute inset-0 w-1/2 bg-gradient-to-r from-transparent via-white/20 to-transparent skew-x-12"
-                />
-                <AlertCircle className="w-6 h-6 group-hover:rotate-12 transition-transform duration-300" />
-                {t.landing.startEmergency}
-              </Button>
-            </motion.div>
+              <AlertCircle className="w-5 h-5 shrink-0" aria-hidden="true" />
+              <span>{t.landing.startEmergency}</span>
+            </Button>
           </Link>
-          
-          <motion.a
+
+          <a
             href="#features"
-            whileHover={{ scale: 1.05, y: -2 }}
-            whileTap={{ scale: 0.95 }}
-            className="px-8 py-4 rounded-xl text-white font-semibold text-lg border-2 border-white/30 hover:bg-white/10 hover:border-white/50 backdrop-blur-sm transition-all duration-300 group relative overflow-hidden"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 min-h-12 rounded-xl text-white font-semibold text-base sm:text-lg border border-white/25 bg-white/5 hover:bg-white/10 transition-colors touch-manipulation"
           >
-            <span className="relative z-10">{t.landing.exploreFeatures}</span>
-            <motion.div
-              className="absolute inset-0 bg-white/5"
-              initial={{ x: '-100%' }}
-              whileHover={{ x: 0 }}
-              transition={{ duration: 0.3 }}
-            />
-            <ChevronDown className="inline-block w-5 h-5 ml-2 group-hover:translate-y-1 transition-transform duration-300" />
-          </motion.a>
-        </motion.div>
-        
-        {/* Scroll indicator */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2 }}
-          className="absolute bottom-8 left-1/2 -translate-x-1/2"
-        >
-          <motion.div
-            animate={{ y: [0, 10, 0] }}
-            transition={{ duration: 1.5, repeat: Infinity }}
-          >
-            <ChevronDown className="w-8 h-8 text-white/50" />
-          </motion.div>
-        </motion.div>
+            <span>{t.landing.exploreFeatures}</span>
+            <ChevronDown className="w-5 h-5 shrink-0" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

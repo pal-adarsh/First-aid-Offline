@@ -13,7 +13,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   HeroSection,
   WhyOfflineSection,
@@ -23,7 +23,7 @@ import {
   Footer,
 } from "@/components/landing";
 import { DisclaimerModal, PWAUpdateNotification } from "@/components/ui";
-import { useLanguage, useOffline } from "@/hooks";
+import { useLanguage } from "@/hooks";
 import { storageService } from "@/lib/storage";
 import { analytics } from "@/lib/analytics";
 import { 
@@ -44,19 +44,15 @@ const languageOptions: LanguageOption[] = [
 export default function Home() {
   const { language, setLanguage, t } = useLanguage();
   const [showDisclaimer, setShowDisclaimer] = useState(false);
-  const [isLoaded, setIsLoaded] = useState(false);
 
   // Check if disclaimer has been seen
   useEffect(() => {
     const hasSeenDisclaimer = storageService.hasSeenDisclaimer();
     if (!hasSeenDisclaimer) {
-      // Small delay for better UX
       const timer = setTimeout(() => setShowDisclaimer(true), 1000);
       return () => clearTimeout(timer);
     }
-    setIsLoaded(true);
-    
-    // Track page view
+
     analytics.trackPageView('landing');
   }, []);
 
@@ -64,7 +60,6 @@ export default function Home() {
   const handleDisclaimerAccept = () => {
     storageService.markDisclaimerSeen();
     setShowDisclaimer(false);
-    setIsLoaded(true);
   };
 
   // Handle language change
@@ -97,7 +92,7 @@ export default function Home() {
       <motion.main
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
-        transition={{ duration: 0.5 }}
+        transition={{ duration: 0.4 }}
       >
         {/* Hero Section */}
         <HeroSection t={t} />
