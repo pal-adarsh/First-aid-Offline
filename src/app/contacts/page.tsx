@@ -7,8 +7,8 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -34,19 +34,14 @@ import { EmergencyContact, ContactFormData } from "@/types";
 
 export default function ContactsPage() {
   const { t } = useLanguage();
-  const { isOnline } = useOffline();
-  const isOffline = !isOnline;
+  const prefersReducedMotion = useReducedMotion();
   const { contacts, addContact, updateContact, deleteContact } = useContacts();
   const { shareLocation, isSharing } = useLocation();
 
   const [showForm, setShowForm] = useState(false);
   const [editingContact, setEditingContact] = useState<EmergencyContact | null>(null);
   const [deleteConfirm, setDeleteConfirm] = useState<string | null>(null);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
+  const [shareError, setShareError] = useState<string | null>(null);
 
   // Handle adding new contact
   const handleAddContact = (formData: ContactFormData) => {
@@ -70,75 +65,37 @@ export default function ContactsPage() {
 
   // Handle location sharing - Direct WhatsApp integration with specific contact
   const handleShareLocation = async (contact: EmergencyContact) => {
+    setShareError(null);
     try {
-      // Share location directly via WhatsApp with this contact's number
       await shareLocation(contact.phone);
     } catch (error) {
       console.error('Failed to share location:', error);
-      // Fallback: Show alert with instructions
-      alert(`Failed to open WhatsApp. Please open WhatsApp manually and share your location with ${contact.name} (${contact.phone}).`);
+      setShareError(
+        `Could not open WhatsApp automatically. Share your location manually with ${contact.name} (${contact.phone}).`
+      );
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-900 relative">
-      {/* Animated Background */}
-      {mounted && (
-        <>
-          <motion.div
-            animate={{
-              scale: [1, 1.2, 1],
-              opacity: [0.3, 0.5, 0.3],
-            }}
-            transition={{
-              duration: 8,
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-            className="absolute top-20 -left-20 w-96 h-96 bg-blue-500 rounded-full blur-3xl"
-          />
-          <motion.div
-            animate={{
-              scale: [1, 1.3, 1],
-              opacity: [0.3, 0.5, 0.3],
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              ease: "easeInOut",
-              delay: 1,
-            }}
-            className="absolute bottom-20 -right-20 w-96 h-96 bg-emerald-500 rounded-full blur-3xl"
-          />
-        </>
-      )}
+    <div className="min-h-[100dvh] bg-[#060D17] relative pb-16">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(13,148,136,0.18),_transparent_70%)] pointer-events-none"
+      />
 
       {/* Content */}
       <div className="relative z-10">
-      {/* Offline indicator */}
-      
-
       {/* Page Header */}
       <motion.div
-        initial={{ opacity: 0, y: -20 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6"
+        className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6"
       >
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <motion.div
-              animate={{
-                rotate: [0, 10, -10, 0],
-              }}
-              transition={{
-                duration: 3,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="w-14 h-14 bg-linear-to-br from-blue-500 to-emerald-600 rounded-2xl flex items-center justify-center shadow-lg"
-            >
-              <Users className="w-7 h-7 text-white" />
-            </motion.div>
+            <div className="w-12 h-12 sm:w-14 sm:h-14 bg-teal-600 rounded-2xl flex items-center justify-center shadow-lg shrink-0">
+              <Users className="w-6 h-6 sm:w-7 sm:h-7 text-white" aria-hidden="true" />
+            </div>
             <div>
               <h1
                 className="text-2xl md:text-3xl font-bold text-white"
@@ -146,94 +103,78 @@ export default function ContactsPage() {
               >
                 {t.contacts.title}
               </h1>
-              <p className="text-blue-200 text-sm mt-1">{t.contacts.subtitle}</p>
+              <p className="text-slate-300 text-sm mt-1">{t.contacts.subtitle}</p>
             </div>
           </div>
-          <motion.div
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+          <Button
+            variant="primary"
+            size="lg"
+            onClick={() => setShowForm(true)}
+            className="bg-teal-600 hover:bg-teal-700 min-h-11 touch-manipulation"
           >
-            <Button
-              variant="primary"
-              size="lg"
-              onClick={() => setShowForm(true)}
-              className="bg-linear-to-r from-blue-500 to-emerald-600 hover:from-blue-600 hover:to-emerald-700 shadow-lg"
-            >
-              <Plus className="w-5 h-5" />
-              <span className="hidden sm:inline">{t.contacts.addNew}</span>
-            </Button>
-          </motion.div>
+            <Plus className="w-5 h-5" aria-hidden="true" />
+            <span className="hidden sm:inline">{t.contacts.addNew}</span>
+          </Button>
         </div>
       </motion.div>
 
       {/* Main content */}
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        {shareError && (
+          <div
+            role="alert"
+            className="mb-6 p-4 rounded-xl bg-red-950/50 border border-red-500/40 text-red-200 text-sm flex items-center justify-between gap-3"
+          >
+            <span>{shareError}</span>
+            <button
+              type="button"
+              onClick={() => setShareError(null)}
+              className="text-xs font-semibold underline shrink-0 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
+
         {/* Info banner */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.1 }}
-          className="mb-8 p-6 bg-linear-to-r from-blue-500/10 to-emerald-500/10 border-2 border-blue-500/30 rounded-2xl backdrop-blur-sm shadow-lg"
-        >
+        <div className="mb-8 p-5 sm:p-6 bg-slate-900/90 border border-teal-500/30 rounded-2xl">
           <div className="flex items-start gap-4">
-            <div className="p-3 bg-blue-500/20 rounded-xl">
-              <Shield className="w-6 h-6 text-blue-400" />
+            <div className="p-2.5 bg-teal-500/15 rounded-xl shrink-0">
+              <Shield className="w-6 h-6 text-teal-400" aria-hidden="true" />
             </div>
             <div className="flex-1">
-              <h3 className="font-semibold text-white mb-2">{t.contacts.safetyNetwork}</h3>
-              <p className="text-blue-200 text-sm leading-relaxed">
+              <h2 className="font-semibold text-white mb-1">{t.contacts.safetyNetwork}</h2>
+              <p className="text-slate-300 text-sm leading-relaxed">
                 {t.contacts.description}
               </p>
             </div>
           </div>
-        </motion.div>
+        </div>
 
         {/* Quick emergency contacts */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.2 }}
-          className="mb-10"
-        >
-          <h2 className="text-xl font-bold text-white mb-6 flex items-center gap-3">
-            <Phone className="w-6 h-6 text-red-400" />
-            {t.contacts.quickContacts}
+        <div className="mb-10">
+          <h2 className="text-xl font-bold text-white mb-5 flex items-center gap-2.5">
+            <Phone className="w-5 h-5 text-red-400" aria-hidden="true" />
+            <span>{t.contacts.quickContacts}</span>
           </h2>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             {[
-              { name: t.common.emergency, number: "112", color: "from-red-500 to-rose-600", icon: Phone },
-              { name: t.common.ambulance, number: "102", color: "from-blue-500 to-cyan-600", icon: Heart },
-              { name: t.common.police, number: "100", color: "from-green-500 to-emerald-600", icon: Shield },
-            ].map((contact, index) => (
-              <motion.a
+              { name: t.common.emergency, number: "112", style: "bg-red-950/50 border-red-500/40 hover:border-red-400 text-red-300", icon: Phone },
+              { name: t.common.ambulance, number: "102", style: "bg-slate-900 border-teal-500/30 hover:border-teal-400 text-teal-300", icon: Heart },
+              { name: t.common.police, number: "100", style: "bg-slate-900 border-slate-700 hover:border-slate-500 text-slate-200", icon: Shield },
+            ].map((contact) => (
+              <a
                 key={contact.number}
                 href={`tel:${contact.number}`}
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ delay: 0.3 + index * 0.1 }}
-                whileHover={{ scale: 1.05, y: -5 }}
-                whileTap={{ scale: 0.95 }}
-                className={`bg-linear-to-br ${contact.color} text-white rounded-2xl p-6 text-center shadow-xl hover:shadow-2xl transition-all duration-300 border border-white/20`}
+                className={`border rounded-2xl p-5 text-center transition-colors touch-manipulation ${contact.style}`}
               >
-                <motion.div
-                  animate={{
-                    scale: [1, 1.1, 1],
-                    rotate: [0, 5, -5, 0],
-                  }}
-                  transition={{
-                    duration: 3,
-                    repeat: Infinity,
-                    ease: "easeInOut",
-                  }}
-                >
-                  <contact.icon className="w-10 h-10 mx-auto mb-3" />
-                </motion.div>
-                <p className="font-bold text-3xl mb-2">{contact.number}</p>
+                <contact.icon className="w-7 h-7 mx-auto mb-2" aria-hidden="true" />
+                <p className="font-bold text-2xl sm:text-3xl text-white mb-1">{contact.number}</p>
                 <p className="text-sm font-semibold opacity-90">{contact.name}</p>
-              </motion.a>
+              </a>
             ))}
           </div>
-        </motion.div>
+        </div>
 
         {/* Saved contacts */}
         <motion.div

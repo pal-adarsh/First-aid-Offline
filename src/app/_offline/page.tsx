@@ -23,8 +23,9 @@ export default function OfflinePage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-br from-slate-900 via-slate-800 to-slate-900 flex items-center justify-center p-4">
-      <div className="max-w-md w-full text-center">
+    <div className="min-h-[100dvh] bg-[#060D17] flex items-center justify-center p-4 sm:p-6">
+      <div className="max-w-7xl w-full flex justify-center">
+        <div className="max-w-md w-full text-center">
         {/* Icon */}
         <div className="mb-8">
           <div className="inline-flex items-center justify-center w-24 h-24 bg-slate-800 rounded-full mb-4">
@@ -91,6 +92,7 @@ export default function OfflinePage() {
         <div className="mt-8 text-sm text-slate-500">
           <p>{t.offline.footer}</p>
         </div>
+      </div>
       </div>
     </div>
   );

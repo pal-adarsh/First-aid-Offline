@@ -7,14 +7,11 @@
 
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import Link from "next/link";
 import {
-  ArrowLeft,
   Globe,
   Volume2,
-  Moon,
   Sun,
   Smartphone,
   Info,
@@ -22,7 +19,6 @@ import {
   RefreshCw,
   Check,
   Settings as SettingsIcon,
-  Sparkles,
 } from "lucide-react";
 import { Button, Card, LanguageSelector, Modal } from "@/components/ui";
 import { useLanguage, useOffline } from "@/hooks";
@@ -38,28 +34,23 @@ const languageOptions: LanguageOption[] = [
 ];
 
 export default function SettingsPage() {
-  const { language, setLanguage, t } = useLanguage();
-  const { isOnline } = useOffline();
-  const isOffline = !isOnline;
-  const [mounted, setMounted] = useState(false);
+  const { language, setLanguage } = useLanguage();
 
-  const [settings, setSettings] = useState<AppSettings>({
-    language: "en",
-    ttsEnabled: true,
-    ttsSpeed: 1,
-    highContrast: false,
-    fontSize: "normal",
+  const [settings, setSettings] = useState<AppSettings>(() => {
+    if (typeof window === "undefined") {
+      return {
+        language: "en",
+        ttsEnabled: true,
+        ttsSpeed: 1,
+        highContrast: false,
+        fontSize: "normal",
+      };
+    }
+    return storageService.getSettings();
   });
   const [showAbout, setShowAbout] = useState(false);
   const [showReset, setShowReset] = useState(false);
   const [saved, setSaved] = useState(false);
-
-  // Load settings
-  useEffect(() => {
-    const loadedSettings = storageService.getSettings();
-    setSettings(loadedSettings);
-    setMounted(true);
-  }, []);
 
   // Save settings
   const saveSettings = (newSettings: Partial<AppSettings>) => {
@@ -95,52 +86,29 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-linear-to-b from-slate-900 via-slate-900 to-slate-800 relative">
-      {/* Animated background */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <motion.div
-          animate={{
-            scale: [1, 1.2, 1],
-            opacity: [0.05, 0.1, 0.05],
-          }}
-          transition={{
-            duration: 10,
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-          className="absolute -top-48 -right-48 w-96 h-96 bg-purple-500 rounded-full blur-3xl"
-        />
-      </div>
-
-      
+    <div className="min-h-[100dvh] bg-[#060D17] relative pb-16">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(13,148,136,0.18),_transparent_70%)] pointer-events-none"
+      />
 
       {/* Page Header */}
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="max-w-2xl mx-auto px-4 py-8 text-center"
-      >
-        <motion.div
-          initial={{ scale: 0, rotate: -180 }}
-          animate={{ scale: 1, rotate: 0 }}
-          transition={{ type: "spring", stiffness: 260, damping: 20 }}
-          className="inline-block mb-4"
-        >
-          <div className="w-16 h-16 bg-linear-to-br from-blue-500 to-purple-600 rounded-3xl flex items-center justify-center shadow-2xl">
-            <SettingsIcon className="w-8 h-8 text-white" />
-          </div>
-        </motion.div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-4 text-center">
+        <div className="inline-flex items-center justify-center w-14 h-14 bg-teal-600 rounded-2xl shadow-lg mb-4">
+          <SettingsIcon className="w-7 h-7 text-white" aria-hidden="true" />
+        </div>
         <h1
           className="text-3xl md:text-4xl font-bold text-white mb-2"
           style={{ fontFamily: "var(--font-orbitron)" }}
         >
           Settings
         </h1>
-        <p className="text-white/70">Customize your first aid experience</p>
-      </motion.div>
+        <p className="text-slate-300 text-sm sm:text-base">Customize your first aid experience</p>
+      </div>
 
       {/* Main content */}
-      <main className="relative max-w-2xl mx-auto px-4 py-6 space-y-6">
+      <main className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div className="max-w-3xl mx-auto space-y-6">
         {/* Saved indicator */}
         <AnimatePresence>
           {saved && (
@@ -393,17 +361,15 @@ export default function SettingsPage() {
               About This App
             </Button>
 
-            <Button
-              variant="ghost"
-              className="w-full justify-start"
-              onClick={() => {
-                const win = window.open("/manifest.json", "_blank", "noopener,noreferrer");
-                if (!win) alert('Popup blocked. Please allow popups.');
-              }}
+            <a
+              href="/manifest.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 w-full px-4 py-2.5 rounded-xl text-sm font-medium text-white hover:bg-white/10 transition-colors"
             >
-              <Shield className="w-5 h-5" />
-              Privacy Policy
-            </Button>
+              <Shield className="w-5 h-5" aria-hidden="true" />
+              <span>Privacy Policy &amp; Manifest</span>
+            </a>
 
             <Button
               variant="ghost"
@@ -416,6 +382,7 @@ export default function SettingsPage() {
           </div>
           </Card>
         </motion.div>
+        </div>
       </main>
       {/* About Modal */}
       <Modal isOpen={showAbout} onClose={() => setShowAbout(false)} title="About">

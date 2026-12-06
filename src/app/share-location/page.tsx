@@ -107,6 +107,7 @@ export default function ShareLocationPage() {
   const [copied, setCopied] = useState(false);
   const [sharing, setSharing] = useState(false);
   const [mounted, setMounted] = useState(false);
+  const [feedback, setFeedback] = useState<{ type: 'error' | 'success'; text: string } | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -116,34 +117,33 @@ export default function ShareLocationPage() {
 
   // SOS Button Handler - Primary Emergency Action
   const handleSOS = async () => {
+    setFeedback(null);
     setSharing(true);
-    analytics.trackFeatureUse('sos_location_share', { 
-      method: shareMethod, 
-      status: selectedTemplate.status 
+    analytics.trackFeatureUse('sos_location_share', {
+      method: shareMethod,
+      status: selectedTemplate.status,
     });
 
     try {
-      // Get fresh location
       const currentLocation = await getLocation();
-      
+
       if (!currentLocation) {
-        alert('Unable to get your location. Please check permissions.');
+        setFeedback({
+          type: 'error',
+          text: 'Unable to get your location. Please allow location permissions and try again.',
+        });
         setSharing(false);
         return;
       }
 
-      // Build emergency message
       const message = customMessage.trim() || selectedTemplate.message;
-      
       const locationUrl = `https://www.google.com/maps?q=${currentLocation.latitude},${currentLocation.longitude}`;
       const fullMessage = `🆘 EMERGENCY\n\nStatus: ${selectedTemplate.label.toUpperCase()}\n\n${message}\n\nMy Location:\n${locationUrl}\n\nCoordinates: ${currentLocation.latitude.toFixed(6)}, ${currentLocation.longitude.toFixed(6)}`;
 
-      // Share based on selected method
       await shareLocation(fullMessage, locationUrl);
-      
     } catch (err) {
       console.error('SOS share failed:', err);
-      alert('Failed to share location. Please try again.');
+      setFeedback({ type: 'error', text: 'Failed to share location. Please try again.' });
     } finally {
       setSharing(false);
     }
@@ -152,25 +152,32 @@ export default function ShareLocationPage() {
   // Share location using selected method
   const shareLocation = async (message: string, locationUrl: string) => {
     switch (shareMethod) {
-      case 'whatsapp':
+      case 'whatsapp': {
         const whatsappUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
         const whatsappWin = window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
         if (!whatsappWin) {
-          alert('Popup blocked. Please allow popups or use SMS/Copy method.');
+          setFeedback({
+            type: 'error',
+            text: 'Popup blocked. Allow popups or switch to SMS / Copy below.',
+          });
         }
         break;
+      }
 
-      case 'sms':
-        // SMS intent - works on most mobile devices
+      case 'sms': {
         const smsUrl = `sms:?&body=${encodeURIComponent(message)}`;
         window.location.href = smsUrl;
         break;
+      }
 
       case 'copy':
         await navigator.clipboard.writeText(message);
         setCopied(true);
         setTimeout(() => setCopied(false), 3000);
-        alert('Emergency message and location copied! Paste it anywhere to share.');
+        setFeedback({
+          type: 'success',
+          text: 'Emergency message and location copied. Paste anywhere to share.',
+        });
         break;
     }
   };
@@ -202,28 +209,53 @@ export default function ShareLocationPage() {
   }
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-900">
+    <div className="min-h-[100dvh] bg-[#060D17] relative pb-16">
+      <div
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-80 bg-[radial-gradient(ellipse_at_top,_rgba(220,38,38,0.20),_transparent_70%)] pointer-events-none"
+      />
 
-      <main className="container mx-auto px-4 py-8 max-w-6xl">
+      <main className="relative z-10 mx-auto px-4 sm:px-6 lg:px-8 py-8 max-w-7xl">
         {/* Page Header */}
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={shouldReduceMotion ? false : { opacity: 0, y: -12 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-8"
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-full mb-4">
-            <AlertCircle className="w-5 h-5 text-red-600 dark:text-red-400" />
-            <span className="font-rajdhani font-bold text-red-700 dark:text-red-400 uppercase tracking-wide">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-red-500/15 border border-red-500/30 rounded-full mb-4">
+            <AlertCircle className="w-4 h-4 text-red-400" aria-hidden="true" />
+            <span className="font-rajdhani font-bold text-red-300 text-xs sm:text-sm uppercase tracking-wider">
               {t.shareLocation.badge}
             </span>
           </div>
-          <h1 className="font-orbitron text-3xl sm:text-4xl font-black text-slate-900 dark:text-white mb-3 uppercase tracking-tight">
+          <h1 className="font-orbitron text-3xl sm:text-4xl font-bold text-white mb-2 tracking-tight text-balance">
             {t.shareLocation.title}
           </h1>
-          <p className="font-rajdhani text-lg text-slate-600 dark:text-slate-400">
+          <p className="font-rajdhani text-base sm:text-lg text-slate-300 max-w-[60ch] mx-auto">
             {t.shareLocation.subtitle}
           </p>
         </motion.div>
+
+        {feedback && (
+          <div
+            role="alert"
+            className={clsx(
+              'mb-6 p-4 rounded-xl border text-sm flex items-center justify-between gap-3',
+              feedback.type === 'error'
+                ? 'bg-red-950/50 border-red-500/40 text-red-200'
+                : 'bg-teal-950/50 border-teal-500/40 text-teal-200'
+            )}
+          >
+            <span>{feedback.text}</span>
+            <button
+              type="button"
+              onClick={() => setFeedback(null)}
+              className="text-xs font-semibold underline shrink-0 cursor-pointer"
+            >
+              Dismiss
+            </button>
+          </div>
+        )}
 
         {/* SOS Button - Primary Action - Enhanced Visibility */}
         <motion.div
