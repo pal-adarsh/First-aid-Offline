@@ -1,182 +1,82 @@
-# First Aid Help - Offline-First PWA
+# First Aid Help — Offline-First Emergency PWA
 
-An offline-first Progressive Web Application (PWA) providing step-by-step first aid guidance for emergencies. **First Aid Help** delivers life-saving assistance when you need it most—with or without internet connectivity.
+An **offline-first Progressive Web Application (PWA)** that delivers step-by-step medical emergency guidance, interactive first-aid training, emergency contact shortcuts, and one-tap GPS SOS sharing—even without an internet connection.
 
-## 🚀 Key Features
+---
 
-- **Offline-First Architecture**: Full functionality without internet; automatic sync when online
-- **Multi-Language Support**: Available in English, Hindi, and Marathi
-- **Emergency Guidance**: Step-by-step instructions for common medical emergencies
-- **Learning Center**: Educational content on first aid practices
-- **Interactive Quiz**: Test and improve first aid knowledge
-- **Text-to-Speech**: Audio guidance for accessibility during emergencies
-- **Location Sharing**: Share location with emergency contacts
-- **Contact Management**: Quick access to emergency contacts
-- **First Aid Kit Tracker**: Organize and manage emergency supplies
-- **PWA Installation**: Install as a native app on iOS and Android
-- **Security Headers**: Industry-standard security configurations
+## Key Features
 
-## 🛠️ Tech Stack
+- **Offline-First PWA**: Pre-renders all 14 emergency guidance routes at build time (`generateStaticParams`) and caches core assets via Service Worker (`public/sw.js`).
+- **14+ Emergency Scenarios**: Step-by-step action cards with Do's, Don'ts, and kit checklists for Snake Bite, Burns, Heart Attack, Choking, Fractures, Electric Shock, Drowning, Heatstroke, Bleeding, Stroke, Seizures, Fainting, Dehydration, and Fatigue.
+- **Multi-Language Support**: Instant switching between **English (`en`)**, **Hindi (`hi`)**, and **Marathi (`mr`)** with persisted preference.
+- **Text-to-Speech (TTS)**: Hands-free audio guidance with adjustable playback speed.
+- **One-Tap SOS & Location Sharing**: Share live GPS coordinates via WhatsApp, SMS, or clipboard, plus direct `tel:` dialing (`112`, `102`, `100`).
+- **Interactive Learning & Quiz (`Knowledge Forge`)**: Searchable learning hub and category-based quizzes with explanations.
+- **First-Aid Kit Tracker**: Filterable supply checklist with persistent packed-item tracking in `localStorage`.
+- **Accessible & Battery-Conscious UI**: `100dvh` responsive layouts (`max-w-7xl`), safe-area support, `prefers-reduced-motion` compliance, custom `404` (`not-found.tsx`), and root/global error boundaries (`error.tsx`, `global-error.tsx`).
 
-- **Framework**: [Next.js 16](https://nextjs.org) with React 19
-- **Language**: TypeScript
+---
+
+## Routes Overview
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Landing page with Canvas 2D pulse hero, offline benefits, features, and trust disclaimer |
+| `/home` | Central app hub with live online/offline status, stats, quick-access cards, and 112 dialer |
+| `/emergency` | Searchable emergency scenario selector with panic protocol & direct helplines |
+| `/emergency/[type]` | Pre-rendered step-by-step guidance with TTS, Do/Don't tabs, and kit checklist |
+| `/learn` | Searchable educational library across all 14 first-aid scenarios |
+| `/quiz` | Interactive 10-question quizzes by topic or full challenge |
+| `/kit` | First-aid kit planner with category filters and persistent packed state |
+| `/contacts` | Local trusted emergency contacts with direct WhatsApp location sharing |
+| `/share-location` | Dedicated SOS location broadcaster (WhatsApp, SMS, Copy) |
+| `/settings` | Language, TTS speed, high-contrast/font preferences, and data reset |
+| `/_offline` | Offline fallback page when an uncached route is requested |
+
+---
+
+## Tech Stack
+
+- **Framework**: Next.js 16 (App Router) + React 19
+- **Language**: TypeScript 5
 - **Styling**: Tailwind CSS v4
-- **PWA**: Custom Service Worker (SW) for offline functionality
-- **Animations**: Framer Motion
+- **Animations**: Framer Motion (with `useReducedMotion()`) + Canvas 2D
 - **Icons**: Lucide React
-- **Architecture**: Client-side data storage with Service Workers
+- **Offline & Storage**: Service Worker (`public/sw.js`), Web App Manifest (`public/manifest.json`), `localStorage`
 
-## 📋 Project Structure
+---
 
-```
-src/
-├── app/                    # Next.js App Router pages
-│   ├── emergency/          # Emergency guidance pages
-│   ├── home/              # Home/dashboard page
-│   ├── learn/             # Learning content
-│   ├── quiz/              # Quiz pages
-│   ├── contacts/          # Contact management
-│   ├── kit/               # First aid kit tracker
-│   ├── settings/          # User settings
-│   └── share-location/    # Location sharing
-├── components/            # React components
-│   ├── landing/           # Landing page sections
-│   ├── ui/                # Reusable UI components
-│   └── ServiceWorker*     # PWA service worker components
-├── hooks/                 # Custom React hooks
-│   ├── useEmergencyMode   # Emergency mode state
-│   ├── useContacts        # Contact management
-│   ├── useLanguage        # Multi-language support
-│   ├── useLocation        # Geolocation access
-│   ├── useOffline         # Offline status detection
-│   ├── useTTS             # Text-to-speech
-│   └── usePagePreload     # Page preloading
-├── lib/                   # Utility functions
-│   ├── offline-cache      # Cache management
-│   ├── storage            # Local storage utilities
-│   ├── location           # Location services
-│   ├── tts                # Speech synthesis
-│   └── analytics          # Analytics tracking
-├── data/                  # Content data
-│   ├── emergencies/       # Emergency guidance (multi-language)
-│   ├── learn/             # Learning content (multi-language)
-│   └── quiz/              # Quiz questions (multi-language)
-├── locales/               # i18n translation files
-├── contexts/              # React contexts
-└── types/                 # TypeScript type definitions
-public/
-├── sw.js                  # Custom service worker
-└── manifest.json          # PWA manifest
-```
-
-## 🚀 Getting Started
+## Getting Started
 
 ### Prerequisites
-- Node.js 18+ and npm/yarn
 
-### Installation
+- Node.js 18+ and npm
+
+### Installation & Local Development
 
 ```bash
-# Clone the repository
-git clone <repository-url>
-cd offline-first-aid
-
-# Install dependencies
+git clone https://github.com/pal-adarsh/First-aid-Offline.git
+cd First-aid-Offline
 npm install
-```
-
-### Development
-
-```bash
-# Start the development server
 npm run dev
 ```
 
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### Build & Production
+> **Note:** On Windows environments where native SWC bindings fall back to WASM, run `npx next dev --webpack`.
 
-```bash
-# Build for production
-npm run build
-
-# Start production server
-npm start
-```
-
-### Testing
-
-```bash
-# Test offline functionality
-npm run test:offline
-```
-
-## 📱 PWA Installation
-
-1. Open the app in a supported browser (Chrome, Edge, Safari on iOS 16+)
-2. Look for the install prompt or use the browser's menu
-3. Select "Install" or "Add to Home Screen"
-4. Access the app with offline capability
-
-## 🌍 Multi-Language Support
-
-The app supports three languages with complete translations:
-- **English** (en)
-- **Hindi** (hi)
-- **Marathi** (mr)
-
-Language selection is cached and persists across sessions.
-
-## 🔒 Security Features
-
-- HSTS (HTTP Strict Transport Security)
-- X-Frame-Options protection
-- Content Security Policy headers
-- XSS Protection
-- Secure referrer policy
-- Prefetch DNS for external resources
-
-## 📦 Dependencies
-
-**Core**: Next.js 16, React 19, React DOM 19
-**PWA**: Custom service worker (@ducanh2912/next-pwa removed due to Turbopack incompatibility)
-**UI**: Tailwind CSS 4, Framer Motion, Lucide React, clsx
-**Dev**: TypeScript, ESLint
-
-## 🔧 Available Scripts
+### Available Scripts
 
 | Command | Purpose |
-|---------|---------|
-| `npm run dev` | Start development server |
-| `npm run build` | Build for production |
-| `npm start` | Run production server |
-| `npm run test:offline` | Test offline functionality |
-| `npm run lint` | Run ESLint |
+| --- | --- |
+| `npm run dev` | Start Next.js development server |
+| `npm run build` | Create optimized production build & static SSG routes |
+| `npm start` | Serve production build |
+| `npm run lint` | Run ESLint checks |
+| `npm run test:offline` | Run offline readiness checks (`scripts/test-offline.js`) |
 
-## 📚 Documentation
+---
 
-See the [docs/](docs/) folder for detailed documentation, including RapidAid Healthcare information.
+## Medical Disclaimer
 
-## 🤝 Contributing
-
-Contributions are welcome! Please ensure:
-- Code follows ESLint rules
-- TypeScript types are properly defined
-- Components are well-documented
-- Offline functionality is tested
-
-## ⚖️ Medical Disclaimer
-
-**Important**: First Aid Help is an educational tool and does not replace professional medical advice. Always seek immediate professional medical help in life-threatening emergencies by calling your local emergency number (911 in the US, 112 in India, etc.).
-
-The guidance provided in this application should be used as a supplementary aid only.
-
-## 📄 License
-
-[Add your license information here]
-
-## 🙏 Acknowledgments
-
-- Emergency guidance based on standardized first aid protocols
-- Built with modern web technologies for optimal offline performance
-- Icons from Lucide React
+**First Aid Help** is an educational and emergency-support tool and does not replace professional medical care. In any life-threatening emergency, contact local emergency services immediately (e.g., **112** in India, **911** in the US, **999** in the UK).
