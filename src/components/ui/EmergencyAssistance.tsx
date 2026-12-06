@@ -155,7 +155,7 @@ export function EmergencyAssistance() {
       </div>
 
       {/* Emergency Panel */}
-      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} size="xl">
+      <Modal isOpen={isOpen} onClose={() => setIsOpen(false)} size="3xl" showCloseButton={false}>
         <div className="bg-white dark:bg-slate-900 overflow-hidden flex flex-col max-h-[85vh]">
 
           {/* Header - Medical Dashboard Style */}

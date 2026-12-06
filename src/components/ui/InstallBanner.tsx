@@ -15,34 +15,37 @@ interface InstallBannerProps {
   onInstall?: () => void;
 }
 
+interface BeforeInstallPromptEvent extends Event {
+  prompt: () => Promise<void>;
+  userChoice: Promise<{ outcome: 'accepted' | 'dismissed' }>;
+}
+
 export function InstallBanner() {
   const [isVisible, setIsVisible] = useState(false);
-  const [deferredPrompt, setDeferredPrompt] = useState<any>(null);
-  const [isIOS, setIsIOS] = useState(false);
-  const [isStandalone, setIsStandalone] = useState(false);
+  const [showManualHint, setShowManualHint] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [isIOS] = useState(() =>
+    typeof window !== 'undefined' &&
+    /iPad|iPhone|iPod/.test(navigator.userAgent) &&
+    !(window as Window & { MSStream?: unknown }).MSStream
+  );
+  const [isStandalone] = useState(() =>
+    typeof window !== 'undefined' &&
+    (window.matchMedia('(display-mode: standalone)').matches ||
+      Boolean((navigator as Navigator & { standalone?: boolean }).standalone))
+  );
 
   useEffect(() => {
     // Only show on landing page
     const isLandingPage = window.location.pathname === '/' || window.location.pathname === '';
     if (!isLandingPage) return;
 
-    // Detect iOS
-    const isIOSDevice = /iPad|iPhone|iPod/.test(navigator.userAgent) && !(window as any).MSStream;
-    setIsIOS(isIOSDevice);
-
-    // Detect standalone mode
-    const isStandaloneMode = window.matchMedia('(display-mode: standalone)').matches || (navigator as any).standalone;
-    setIsStandalone(isStandaloneMode);
-
-    // Check if user has already dismissed or seen the banner
     const hasSeenBanner = localStorage.getItem('hasSeenInstallBanner');
 
-    // Listen for install prompt
-    const handleBeforeInstallPrompt = (e: any) => {
+    const handleBeforeInstallPrompt = (e: Event) => {
       e.preventDefault();
-      setDeferredPrompt(e);
-      // Show banner after a short delay, but only if not seen before
-      if (!isStandaloneMode && !hasSeenBanner) {
+      setDeferredPrompt(e as BeforeInstallPromptEvent);
+      if (!isStandalone && !hasSeenBanner) {
         const timer = setTimeout(() => {
           setIsVisible(true);
           localStorage.setItem('hasSeenInstallBanner', 'true');
@@ -55,9 +58,9 @@ export function InstallBanner() {
 
     // For iOS and other browsers where prompt doesn't fire, 
     // we can still show a banner after some time if not installed
-    if (!isStandaloneMode && !deferredPrompt && !hasSeenBanner) {
+    if (!isStandalone && !deferredPrompt && !hasSeenBanner) {
       const timer = setTimeout(() => {
-        if (!isStandaloneMode) {
+        if (!isStandalone) {
           setIsVisible(true);
           localStorage.setItem('hasSeenInstallBanner', 'true');
         }
@@ -68,18 +71,18 @@ export function InstallBanner() {
     return () => {
       window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
     };
-  }, [deferredPrompt]);
+  }, [deferredPrompt, isStandalone]);
 
   const handleInstall = async () => {
     if (deferredPrompt) {
-      deferredPrompt.prompt();
+      await deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
       if (outcome === 'accepted') {
         setDeferredPrompt(null);
         setIsVisible(false);
       }
-    } else if (isIOS) {
-      alert("To install: Tap the share button (square with arrow) and select 'Add to Home Screen'.");
+    } else {
+      setShowManualHint((prev) => !prev);
     }
   };
 
@@ -132,12 +135,24 @@ export function InstallBanner() {
               </div>
               
               <button
+                type="button"
                 onClick={handleInstall}
-                className="w-full py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold font-rajdhani uppercase tracking-widest transition-all shadow-lg shadow-red-600/20 active:scale-95 flex items-center justify-center gap-2"
+                className="w-full min-h-11 py-3 bg-red-600 hover:bg-red-700 text-white rounded-xl font-bold font-rajdhani uppercase tracking-widest transition-all shadow-lg shadow-red-600/20 active:scale-95 flex items-center justify-center gap-2 cursor-pointer touch-manipulation"
               >
-                <Download className="w-5 h-5" />
-                {isIOS ? 'Show How to Install' : 'Install Now'}
+                <Download className="w-5 h-5" aria-hidden="true" />
+                <span>{isIOS ? 'Show How to Install' : 'Install Now'}</span>
               </button>
+
+              {showManualHint && (
+                <p
+                  role="status"
+                  className="mt-3 p-3 rounded-xl bg-slate-800 border border-slate-700 text-slate-200 text-xs leading-relaxed"
+                >
+                  {isIOS
+                    ? "Tap Safari's Share button (square with arrow) and choose 'Add to Home Screen'."
+                    : "Your browser hasn't triggered the one-click prompt yet. Click the Install icon in the address bar (⊕) or open the browser menu (⋮) → 'Install First Aid Help'."}
+                </p>
+              )}
             </div>
           </div>
         </div>

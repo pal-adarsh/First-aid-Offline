@@ -1,5 +1,6 @@
 'use client';
 
+import React from 'react';
 import { motion } from 'framer-motion';
 import { clsx } from 'clsx';
 import { EmergencyData } from '@/types';
@@ -63,7 +64,9 @@ export function EmergencyCategoryCard({
           shadow-inner 
           border border-white/30
         ">
-          <Icon className="w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 text-white drop-shadow-2xl transition-all group-hover:rotate-12" />
+          {React.createElement(Icon, {
+            className: "w-8 h-8 sm:w-10 sm:h-10 md:w-14 md:h-14 text-white drop-shadow-2xl transition-all group-hover:rotate-12",
+          })}
         </div>
       </div>
 
