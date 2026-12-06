@@ -38,7 +38,9 @@ export function useTTS(language: SupportedLanguage = 'en'): UseTTSReturn {
   });
   
   const currentLanguageRef = useRef(language);
-  currentLanguageRef.current = language;
+  useEffect(() => {
+    currentLanguageRef.current = language;
+  }, [language]);
   
   // Initialize TTS and check support
   useEffect(() => {
@@ -60,15 +62,7 @@ export function useTTS(language: SupportedLanguage = 'en'): UseTTSReturn {
       tts.stop();
     };
   }, [language]);
-  
-  // Update voice when language changes
-  useEffect(() => {
-    if (state.isSupported) {
-      const voice = tts.getBestVoice(language);
-      setState(prev => ({ ...prev, voice }));
-    }
-  }, [language, state.isSupported]);
-  
+
   const speak = useCallback(async (text: string, options?: { onEnd?: () => void }) => {
     if (!state.isSupported) return;
     

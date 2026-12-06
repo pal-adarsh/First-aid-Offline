@@ -29,15 +29,10 @@ interface LanguageProviderProps {
 }
 
 export function LanguageProvider({ children }: LanguageProviderProps) {
-  const [language, setLanguageState] = useState<SupportedLanguage>(DEFAULT_LANGUAGE);
-  const [isLoading, setIsLoading] = useState(true);
-  
-  // Load saved language on mount
-  useEffect(() => {
-    const savedLanguage = getLanguage();
-    setLanguageState(savedLanguage);
-    setIsLoading(false);
-  }, []);
+  const [language, setLanguageState] = useState<SupportedLanguage>(() =>
+    typeof window !== 'undefined' ? getLanguage() : DEFAULT_LANGUAGE
+  );
+  const [isLoading] = useState(false);
   
   // Change language and persist
   const setLanguage = useCallback((lang: SupportedLanguage) => {

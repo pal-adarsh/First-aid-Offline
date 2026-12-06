@@ -13,8 +13,9 @@
  * - https://www.pwabuilder.com/imageGenerator
  */
 
-const fs = require('fs');
-const path = require('path');
+/* eslint-disable @typescript-eslint/no-require-imports */
+const fs = require('fs'); // eslint-disable-line @typescript-eslint/no-unused-vars
+const path = require('path'); // eslint-disable-line @typescript-eslint/no-unused-vars
 
 // Icon sizes needed for PWA
 const sizes = [72, 96, 128, 144, 152, 192, 384, 512];

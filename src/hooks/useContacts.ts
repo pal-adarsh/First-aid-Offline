@@ -27,8 +27,10 @@ interface UseContactsReturn {
  * Hook for managing emergency contacts
  */
 export function useContacts(): UseContactsReturn {
-  const [contacts, setContacts] = useState<EmergencyContact[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [contacts, setContacts] = useState<EmergencyContact[]>(() =>
+    typeof window !== 'undefined' ? storage.getContacts() : []
+  );
+  const [isLoading, setIsLoading] = useState(false);
   
   // Load contacts
   const refreshContacts = useCallback(() => {
@@ -37,11 +39,8 @@ export function useContacts(): UseContactsReturn {
     setIsLoading(false);
   }, []);
   
-  // Load contacts on mount and sync across tabs
+  // Sync across tabs
   useEffect(() => {
-    refreshContacts();
-    
-    // Support cross-tab synchronization for the PWA
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === 'firstaid_contacts') {
         refreshContacts();

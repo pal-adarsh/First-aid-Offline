@@ -19,21 +19,12 @@ interface UseOfflineReturn extends OfflineState {
  * Hook for monitoring offline status
  */
 export function useOffline(): UseOfflineReturn {
-  const [state, setState] = useState<OfflineState>({
-    isOnline: true,
+  const [state, setState] = useState<OfflineState>(() => ({
+    isOnline: typeof navigator !== 'undefined' ? navigator.onLine : true,
     lastOnline: null,
-  });
+  }));
   
   useEffect(() => {
-    // Set initial state
-    if (typeof navigator !== 'undefined') {
-      setState(prev => ({
-        ...prev,
-        isOnline: navigator.onLine,
-        lastOnline: navigator.onLine ? Date.now() : prev.lastOnline,
-      }));
-    }
-    
     const handleOnline = () => {
       setState({
         isOnline: true,

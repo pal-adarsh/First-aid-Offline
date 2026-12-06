@@ -10,17 +10,13 @@
 import { useEffect, useState } from 'react';
 
 export function ServiceWorkerMonitor() {
-  const [swStatus, setSWStatus] = useState<'checking' | 'registered' | 'not-supported' | 'error'>('checking');
+  const [swStatus, setSWStatus] = useState<'checking' | 'registered' | 'not-supported' | 'error'>(() =>
+    typeof window !== 'undefined' && !('serviceWorker' in navigator) ? 'not-supported' : 'checking'
+  );
   const [errorMessage, setErrorMessage] = useState<string>('');
 
   useEffect(() => {
-    if (typeof window === 'undefined') return;
-
-    // Check if service workers are supported
-    if (!('serviceWorker' in navigator)) {
-      setSWStatus('not-supported');
-      return;
-    }
+    if (typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
 
     // Check registration status
     navigator.serviceWorker.ready

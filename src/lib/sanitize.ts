@@ -129,7 +129,7 @@ export function truncateText(text: string, maxLength: number): string {
 /**
  * Validate and sanitize JSON string
  */
-export function sanitizeJson(jsonString: string): any {
+export function sanitizeJson(jsonString: string): unknown {
   try {
     return JSON.parse(jsonString);
   } catch {

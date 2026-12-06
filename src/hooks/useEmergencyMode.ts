@@ -35,13 +35,13 @@ interface UseEmergencyModeReturn extends EmergencyModeState {
  * @param initialEmergency - Optional emergency type to start with
  */
 export function useEmergencyMode(initialEmergency?: EmergencyCategory): UseEmergencyModeReturn {
-  const [state, setState] = useState<EmergencyModeState>({
+  const [state, setState] = useState<EmergencyModeState>(() => ({
     isActive: !!initialEmergency,
     selectedEmergency: initialEmergency || null,
     currentStep: 0,
     startTime: initialEmergency ? Date.now() : null,
     activeTimers: [],
-  });
+  }));
   
   const [completedSteps, setCompletedSteps] = useState<number[]>([]);
   
